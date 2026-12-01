@@ -2336,7 +2336,8 @@
       const base = COL[f.c] || '#cccccc';
       if (white) g.fillStyle = '#fff';
       else if (f.c === 'e' || f.c === 'm') g.fillStyle = base;
-      else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); if (f.c === 'g') { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } else { gr.addColorStop(0, shade(base, f.lum * 1.22)); gr.addColorStop(1, shade(base, f.lum * 0.72)); } g.fillStyle = gr; }
+      else if (f.c !== 'g') g.fillStyle = shade(base, f.lum); // flat shading, one tone per face as in the consoles of that time: a gradient on each face drew a line where a dark bottom met the next face's light top
+      else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } g.fillStyle = gr; } // the glass keeps its sheen
       g.fill(); g.strokeStyle = g.fillStyle; g.stroke(); // the face's own paint over its rim: no edge shows, and no gap opens between faces
       if (!white && f.c !== 'e' && f.c !== 'm' && f.sp > 0.04) { g.fillStyle = `rgba(255,255,255,${Math.min(0.8, f.sp * 0.9).toFixed(3)})`; g.fill(); } // the gloss
     }
