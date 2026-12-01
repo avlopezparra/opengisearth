@@ -345,7 +345,7 @@
     fetch(`https://meri.digitraffic.fi/api/ais/v1/locations?latitude=${la.toFixed(2)}&longitude=${lo.toFixed(2)}&radius=60`).then((r) => r.json()).then((j) => {
       const t0 = performance.now(), far = (f) => Math.hypot((f.geometry.coordinates[0] - lo) * Math.cos(s.lat), f.geometry.coordinates[1] - la), near = j.features.filter((f) => f.properties.sog > 0.5 && !sunk.has(f.mmsi)).sort((x, y) => far(x) - far(y)).slice(0, 6); // the six nearest that are under way
       objs = objs.filter((o) => !(o.kind === 'ship' && o.mmsi)); // the fresh positions replace the old ones
-      for (const f of near) { const [x, y] = f.geometry.coordinates; objs.push({ kind: 'ship', mmsi: f.mmsi, p: C.Cartesian3.fromDegrees(x, y, 15), lon0: rad(x), lat0: rad(y), cog: rad(f.properties.cog), sog: f.properties.sog, t0, size: 320, hp: 4, next: t0 + 2000 }); }
+      for (const f of near) { const [x, y] = f.geometry.coordinates; objs.push({ kind: 'ship', mmsi: f.mmsi, p: C.Cartesian3.fromDegrees(x, y, 15), lon0: rad(x), lat0: rad(y), cog: rad(f.properties.cog), sog: f.properties.sog, t0, size: 320, hp: 3, next: t0 + 2000 }); }
     }).catch(() => { /* no live ships: the generated ones remain */ });
   }
   let hum = null; // the engine: two detuned oscillators through a filter that opens with the gas and the turbo
@@ -520,7 +520,7 @@
     if (!auto) return OGE.toast(T('El escudo antiasteroides es del piloto automático.'));
     if (auto.shield >= 4) return OGE.toast(T('El escudo antiasteroides está entero.'));
     if (coins < 20) return OGE.toast(`${T('Una capa del escudo antiasteroides cuesta 20 monedas: tienes')} ${coins}.`);
-    coins -= 20; auto.shield++; sfx('achieve'); OGE.toast(T('Capa del escudo antiasteroides comprada por 20 monedas.'));
+    coins -= 20; auto.shield++; auto.shieldT = performance.now() + 25000; sfx('achieve'); OGE.toast(T('Capa del escudo antiasteroides comprada por 20 monedas.'));
   }
   function buyRepair() { // coins mend the ship in flight: 20 for half its life
     if (!on || !arcade || paused) return;
@@ -557,10 +557,10 @@
       if (!race && mpMode === 'solo' && !p2) { // alone and not racing: the flight waits, paused, and trying again goes on from here, with no new start and no map to load again
         if (lostAsk) return; lostAsk = true; paused = true; // the ranking comes only if the pilot gives up: stop() saves the score then
         const ask = () => { if (document.querySelector('dialog[open]')) return setTimeout(ask, 300);
-          const canPay = !!adv && coins >= CONTINUE, how = adv ? [{ id: 'how', label: 'Cómo seguir', type: 'select', value: canPay ? 'pay' : 'restart', options: [...(canPay ? [['pay', `${T('Continuar aquí sin perder las banderas')}: ${CONTINUE} ${T('monedas')}`]] : []), ['restart', T('Reiniciar la etapa: vuelves al inicio y se recogen sus banderas otra vez')]] }] : [];
-          OGE.ask({ title: T('Nave destruida'), ok: T('Reintentar'), help: `${score} ${T('puntos')} · ${coins} ${T('monedas')}. ${adv && !canPay ? `${T('Con')} ${CONTINUE} ${T('monedas podrías continuar sin perder las banderas.')} ` : ''}${T('¿Lo intentas otra vez?')}`, fields: how, extra: donateLink() }).then((v) => { lostAsk = false; if (!on) return;
+          const canPay = coins >= CONTINUE, how = [{ id: 'how', label: 'Cómo seguir', type: 'select', value: canPay ? 'pay' : adv ? 'restart' : 'away', options: [...(canPay ? [['pay', `${T(adv ? 'Continuar aquí sin perder las banderas' : 'Revivir aquí')}: ${CONTINUE} ${T('monedas')}`]] : []), adv ? ['restart', T('Reiniciar la etapa: vuelves al inicio y se recogen sus banderas otra vez')] : ['away', T('Reaparecer en otro punto del mapa')]] }];
+          OGE.ask({ title: T('Nave destruida'), ok: T('Reintentar'), help: `${score} ${T('puntos')} · ${coins} ${T('monedas')}. ${!canPay ? `${T('Con')} ${CONTINUE} ${T(adv ? 'monedas podrías continuar sin perder las banderas.' : 'monedas podrías revivir aquí.')} ` : ''}${T('¿Lo intentas otra vez?')}`, fields: how, extra: donateLink() }).then((v) => { lostAsk = false; if (!on) return;
             if (!v) { if (adv) advForget(); return stop(msg, true); } // giving up an adventure stage also leaves its flags to do again
-            if (adv && v.how === 'pay' && coins >= CONTINUE) coins -= CONTINUE; // paid: the flight goes on from here with all it had
+            if (v.how === 'pay' && coins >= CONTINUE) coins -= CONTINUE; // paid: the flight goes on from here with all it had
             else if (adv) { score = coins = 0; advRestart(); }
             else { const a = Math.random() * 2 * Math.PI, d = (300e3 + Math.random() * 500e3) / scene.globe.ellipsoid.maximumRadius; // free play: the penalty is the place. 300 to 800 km away, any way
               s.lat = clamp(s.lat + d * Math.cos(a), rad(-80), rad(80)); s.lon = C.Math.negativePiToPi(s.lon + (d * Math.sin(a)) / Math.cos(s.lat)); s.alt = Math.max(s.alt, 6000); s.pitch = s.roll = 0;
@@ -636,7 +636,7 @@
         const lon = e.lon ?? (e.center && e.center.lon), lat = e.lat ?? (e.center && e.center.lat);
         if (lon == null || objs.some((o) => o.kind === 'aa' && o.osm === e.id)) continue;
         const gh = scene.globe.getHeight(C.Cartographic.fromDegrees(lon, lat)) || 0, t = e.tags || {};
-        objs.push({ kind: 'aa', osm: e.id, lon, lat, p: C.Cartesian3.fromDegrees(lon, lat, gh + 40), size: 300, hp: 2, next: performance.now() + 2000 + Math.random() * 3000,
+        objs.push({ kind: 'aa', osm: e.id, lon, lat, p: C.Cartesian3.fromDegrees(lon, lat, gh + 40), size: 300, hp: 4, next: performance.now() + 2000 + Math.random() * 3000,
           label: T('Base militar') });
       }
     } catch { /* no data: the flight goes on without them */ }
@@ -752,13 +752,14 @@
       const panels = boss && o.type === 'face' && (o.volley = (o.volley || 0) + 1) % 2 === 1; // the stone face spits panels one volley, fires lasers the next
       const n = boss ? (o.rage ? 8 : panels ? 7 : BOSSES[o.type].shots + (o.fin ? o.stage : 0)) : 1; // a volley fans out sideways (a raging beacon fires eight)
       if (boss || o.kind === 'aa' || o.kind === 'octo' || o.kind === 'ship') o.spat = now;
+      if (boss && o.fin && ROCKET_FINALS.has(o.name) && now > (o.misT || 0) && d < 6e4) { o.misT = now + 7000 / (o.stage || 1); fireRocket(o.p, { me: true }, 18, false, true); } // more often in each phase
       for (let i = 0; i < n; i++) {
         const spread = 0, lag = 1 / (1 + 0.16 * i), aim = C.Cartesian3.add(target, C.Cartesian3.multiplyByScalar(o.rage && i % 2 ? cam.upWC : cam.rightWC, (i ? Math.ceil(i / 2) * (i % 2 ? 1 : -1) : 0) * d * spread, new C.Cartesian3()), new C.Cartesian3()); // lag: each shot of a volley a little slower than the one before, so they arrive in a row
-        incoming.push({ p: C.Cartesian3.clone(o.p), vel: C.Cartesian3.multiplyByScalar(C.Cartesian3.subtract(aim, o.p, t), lag / tt, new C.Cartesian3()), home: boss, t: now, color: boss ? BOSSES[o.type].color : o.kind === 'octo' ? '#2b1640' : o.kind === 'ship' ? '#ffb300' : '#ff2df5', dmg: o.kind === 'ship' ? 14 : 8, ink: o.kind === 'octo', panel: panels, fire: boss && o.type === 'dragon', spin: Math.random() * 6, from: o });
+        incoming.push({ p: C.Cartesian3.clone(o.p), vel: C.Cartesian3.multiplyByScalar(C.Cartesian3.subtract(aim, o.p, t), lag / tt, new C.Cartesian3()), home: boss ? 1.4 : 0.9, t: now, color: boss ? BOSSES[o.type].color : o.kind === 'octo' ? '#2b1640' : o.kind === 'ship' ? '#ffb300' : '#ff2df5', dmg: o.kind === 'ship' ? 14 : 8, ink: o.kind === 'octo', panel: panels, fire: boss && o.type === 'dragon', spin: Math.random() * 6, from: o });
       }
     }
     incoming = incoming.filter((b) => {
-      if (b.fire || b.home) { const sp = C.Cartesian3.magnitude(b.vel), to = C.Cartesian3.normalize(C.Cartesian3.subtract(cam.positionWC, b.p, new C.Cartesian3()), new C.Cartesian3()), cur = C.Cartesian3.normalize(b.vel, new C.Cartesian3()); C.Cartesian3.lerp(cur, to, Math.min(1, (b.fire ? 2.2 : 1.4) * dt), cur); C.Cartesian3.multiplyByScalar(C.Cartesian3.normalize(cur, cur), sp, b.vel); } // fireballs turn towards the ship
+      if (b.fire || b.home) { const sp = C.Cartesian3.magnitude(b.vel), to = C.Cartesian3.normalize(C.Cartesian3.subtract(cam.positionWC, b.p, new C.Cartesian3()), new C.Cartesian3()), cur = C.Cartesian3.normalize(b.vel, new C.Cartesian3()); C.Cartesian3.lerp(cur, to, Math.min(1, (b.fire ? 2.2 : b.home) * dt), cur); C.Cartesian3.multiplyByScalar(C.Cartesian3.normalize(cur, cur), sp, b.vel); } // fireballs turn towards the ship
       C.Cartesian3.add(b.p, C.Cartesian3.multiplyByScalar(b.vel, dt, t), b.p);
       const bd = C.Cartesian3.distance(b.p, cam.positionWC);
       if (rolling && !b.off && bd < 320 + slack * 2) { // a barrel roll bats away any shot that comes near, whatever fired it: it flies off, harmless
@@ -768,7 +769,7 @@
       if (b.off) for (const o of objs) { if (!['enemy', 'boss', 'airliner', 'aa', 'octo', 'ship', 'wall'].includes(o.kind)) continue; const boss = o.kind === 'boss';
         if (C.Cartesian3.distance(b.p, boss ? o.wp || o.p : o.p) < (boss ? (o.wp ? o.wr : o.size) : o.size * 1.5) + C.Cartesian3.magnitude(b.vel) * dt) { strike(o, 2); return false; } }
       if (bd < 40 + slack * 1.5) { if (!rolling && !b.off) hurt(b.dmg || 8); return false; }
-      return now - b.t < 8000;
+      return now - b.t < (b.off ? 8000 : 40000); // a shot sent back fades; one coming for the ship keeps coming
     });
     rockets = rockets.filter((r) => {
       const tp = rocketAim(r.to), k = Math.min(1, (now - r.t) / r.T); if (!tp) return false;
@@ -1017,7 +1018,7 @@
   let caps = null, capsBusy = false; // [{ name, lon, lat, cont, p }]
   const got = new Set((() => { try { return JSON.parse(localStorage.getItem(CAPS)) || []; } catch { return []; } })()), capId = (c) => c.name + '|' + c.cont;
   let capKey = CAPS; // where the capitals won are kept: the free game's collection, or the adventure's own
-  const syncCaps = () => { const key = adv ? SK(CAPS + '.adv') : CAPS; if (key === capKey) return; capKey = key; got.clear(); try { for (const x of JSON.parse(localStorage.getItem(key)) || []) got.add(x); } catch { /* an empty collection */ } };
+  const syncCaps = () => { const key = adv ? SK(CAPS + '.adv') : FK(CAPS); if (key === capKey) return; capKey = key; got.clear(); try { for (const x of JSON.parse(localStorage.getItem(key)) || []) got.add(x); } catch { /* an empty collection */ } };
   const OWED = 'oge.crestsOwed', owed = new Set((() => { try { return JSON.parse(localStorage.getItem(OWED)) || []; } catch { return []; } })()); // capitals whose boss is beaten and whose coat of arms was never picked up
   const owe = (c, yes) => { if (yes) owed.add(capId(c)); else owed.delete(capId(c)); localStorage.setItem(OWED, JSON.stringify([...owed])); };
   const dropCrest = (c) => { const fl = flagMap && flagMap.get(c.a3); objs.push({ kind: 'crest', cap: c, img: fl && fl.arms ? Object.assign(new Image(), { src: fl.arms }) : null, p: C.Cartesian3.fromDegrees(c.lon, c.lat, 5500), size: 900, next: 1e15 }); };
@@ -1158,7 +1159,7 @@
   let regs = null, regsBusy = false; // [{ id, name, a3, country, cont, p, img }]
   const gotReg = new Set((() => { try { return JSON.parse(localStorage.getItem(REGS)) || []; } catch { return []; } })());
   let regKey = REGS; // where the flags are kept: the free game's collection, or the adventure's own
-  const syncRegs = () => { const key = adv ? SK(REGS + '.adv') : REGS; if (key === regKey) return; regKey = key; gotReg.clear(); try { for (const x of JSON.parse(localStorage.getItem(key)) || []) gotReg.add(x); } catch { /* an empty collection */ } };
+  const syncRegs = () => { const key = adv ? SK(REGS + '.adv') : FK(REGS); if (key === regKey) return; regKey = key; gotReg.clear(); try { for (const x of JSON.parse(localStorage.getItem(key)) || []) gotReg.add(x); } catch { /* an empty collection */ } };
   async function loadRegs() {
     if (OGE.body) regs = regs || (OGE.body === 'moon' ? moonFlags() : OGE.body === 'mars' ? marsFlags() : []);
     if (regs || regsBusy) return;
@@ -1237,12 +1238,12 @@
       if (d < 3e5) { g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '600 11px sans-serif'; g.fillText(r.name, q.x, q.y + h / 2 + (sub ? sh + 2 : 0) + 12); }
       g.restore();
     }
-    if (OGE.body === 'moon') { // no minimap here: an arrow and the distance to the nearest flag still to find
+    if (OGE.body === 'moon' || OGE.body === 'mars') { // an arrow and the distance to the nearest flag still to find
       let best = null, bd = Infinity;
       for (const r of regs) { if (gotReg.has(r.id)) continue; const d = C.Cartesian3.distance(r.p, cam); if (d < bd) { bd = d; best = r; } }
       if (best) {
         const la = rad(best.lat), dl = rad(best.lon) - s.lon, brg = Math.atan2(Math.sin(dl) * Math.cos(la), Math.cos(s.lat) * Math.sin(la) - Math.sin(s.lat) * Math.cos(la) * Math.cos(dl)), x = hud.clientWidth / 2;
-        g.save(); g.fillStyle = '#ffd60a'; g.shadowColor = '#000'; g.shadowBlur = 4; g.textAlign = 'center'; g.font = '600 13px sans-serif'; g.fillText(`${best.name} · ${Math.round(bd / 3670)} km`, x, 124); // the globe is drawn Earth-sized: distances are scaled back to the Moon's
+        g.save(); g.fillStyle = '#ffd60a'; g.shadowColor = '#000'; g.shadowBlur = 4; g.textAlign = 'center'; g.font = '600 13px sans-serif'; g.fillText(`${best.name} · ${Math.round(bd / (OGE.body === 'mars' ? 1880 : 3670))} km`, x, 124); // the globe is drawn Earth-sized: distances are scaled back to the Moon's
         g.translate(x, 98); g.rotate(C.Math.negativePiToPi(brg - s.heading)); g.beginPath(); g.moveTo(0, -12); g.lineTo(8, 8); g.lineTo(0, 3); g.lineTo(-8, 8); g.closePath(); g.fill(); g.restore();
       }
     }
@@ -1680,13 +1681,24 @@
     'Sudeste asiático': ['MMR', 'THA', 'LAO', 'KHM', 'VNM', 'MYS', 'IDN', 'PHL'], 'Oceanía': ['AUS', 'NZL', 'PNG'],
     'Ultramar': ['GRL', 'FRO', 'BMU', 'PRI', 'ABW', 'CUW', 'CYM', 'NCL', 'PYF', 'GUM'] }; // territories of other countries, a campaign of their own
   // The final boss of each campaign: [name, boss kind, lon, lat]. A creature of the region's legends at a place of its own, played by one of the boss kinds above.
+  const ROCKET_FINALS = new Set(['Ave Piasa', 'Camazotz', 'Lusca', 'Tiamat', 'Bakunawa', 'Kraken']); // the final bosses that fire missiles as well
   const FINALS = { 'Sudamérica': ['Amaru', 'snake', -72.545, -13.163, 1], 'Norteamérica': ['Ave Piasa', 'raptor', -90.19, 38.89, 2], 'Centroamérica': ['Camazotz', 'saucer', -89.623, 17.222, 3], 'Caribe': ['Lusca', 'beacon', -77.5, 24.4, 4],
-    'Europa': ['Medusa', 'face', 25.0, 38.4, 5], 'Magreb': ['Anteo', 'golem', -5.8, 35.78, 6], 'Sahel': ['Bida', 'snake', -7.97, 15.77, 7], 'África subsahariana': ['Mokele-mbembe', 'fortress', 17.15, 1.35, 8], 'África del Sur': ['Adamastor', 'face', 18.47, -34.36, 14],
-    'Medio Oriente': ['Tiamat', 'dragon', 50.5, 27.5, 9], 'Asia central': ['Zhalmauyz Kempir', 'hive', 79.08, 43.35, 10], 'Asia del Sur': ['Makara', 'crystal', 88.0, 17.0, 13], 'Asia oriental': ['Yamata no Orochi', 'snake', 132.75, 35.4, 11],
+    'Europa': ['Medusa', 'face', 24.47, 37.16, 5], 'Magreb': ['Anteo', 'golem', -5.8, 35.78, 6], 'Sahel': ['Bida', 'snake', -7.97, 15.77, 7], 'África subsahariana': ['Mokele-mbembe', 'fortress', 17.15, 1.35, 8], 'África del Sur': ['Adamastor', 'face', 18.47, -34.36, 14],
+    'Medio Oriente': ['Tiamat', 'dragon', 44.42, 32.54, 9], 'Asia central': ['Zhalmauyz Kempir', 'hive', 79.08, 43.35, 10], 'Asia del Sur': ['Makara', 'crystal', 86.09, 19.89, 13], 'Asia oriental': ['Yamata no Orochi', 'snake', 132.75, 35.4, 11],
     'Sudeste asiático': ['Bakunawa', 'saucer', 124.5, 11.5, 12], 'Oceanía': ['Bunyip', 'golem', 142.0, -34.2, 15], 'Ultramar': ['Kraken', 'hive', -8.0, 63.5, 16] };
   // The adventure has three saved games. The first keeps the keys the game always used; the others add their number to them (SK)
   let advSlot = Math.min(3, Math.max(1, +localStorage.getItem('oge.advSlot') || 1));
   const SK = (key, n = advSlot) => (n > 1 ? key + '~' + n : key);
+  let freeSlot = Math.min(3, Math.max(1, +localStorage.getItem('oge.freeSlot') || 1)); // the free game's three saved games: the first keeps the keys it always used
+  const FK = (key, n = freeSlot) => (n > 1 ? key + '~' + n : key);
+  const listLen = (k) => { try { return (JSON.parse(localStorage.getItem(k)) || []).length; } catch { return 0; } };
+  async function pickFreeSlot() { // which saved game of the free game to play; false: cancelled
+    const v = await OGE.ask({ title: 'Partida libre: elegir partida', ok: 'Jugar', help: 'Tres partidas guardadas, cada una con sus banderas y sus capitales.',
+      fields: [{ id: 'slot', label: 'Partida guardada', type: 'select', value: String(freeSlot), options: [1, 2, 3].map((i) => [String(i), `${T('Partida')} ${i} — ${listLen(FK(REGS, i))} ${T('banderas')} · ${listLen(FK(CAPS, i))} ${T('capitales')}`]) }] });
+    if (!v) return false;
+    freeSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.freeSlot', String(freeSlot)); regKey = capKey = null; // read again when the game starts
+    return true;
+  }
   let advCont = ROUTES[localStorage.getItem(SK('oge.advCont'))] ? localStorage.getItem(SK('oge.advCont')) : 'Sudamérica';
   const route = () => ROUTES[advCont], advKey = () => SK(advCont === 'Sudamérica' ? 'oge.adventure' : 'oge.adventure.' + advCont);
   // Places some stages ask you to reach before the boss (within ~30 km): Chile's islands and its Antarctic territory
@@ -1913,7 +1925,7 @@
           x.save(); x.transform(u.x - o.x, u.y - o.y, v.x - o.x, v.y - o.y, o.x, o.y); x.drawImage(painted(im, f.lum), (1 - iw) / 2, (1 - ih) / 2, iw, ih); x.restore(); continue;
         }
         const base = COL[f.c] || '#cccccc'; x.beginPath(); f.idx.forEach((q, j) => (j ? x.lineTo(S[q].x, S[q].y) : x.moveTo(S[q].x, S[q].y))); x.closePath();
-        x.fillStyle = f.c === 'e' ? base : shade(base, f.lum * (f.c === 'g' ? 1.15 : 1)); x.fill(); x.strokeStyle = shade(base, f.lum * 0.55); x.stroke();
+        x.fillStyle = f.c === 'e' ? base : shade(base, f.lum * (f.c === 'g' ? 1.15 : 1)); x.fill(); x.strokeStyle = x.fillStyle; x.stroke();
       }
     };
     requestAnimationFrame(draw);
@@ -2190,7 +2202,7 @@
   const ROCKET = meshOf((m) => { lathe(m, [[62, 0.6], [44, 9], [-44, 9], [-52, 6]], 8, 'hs'); lathe(m, [[30, 9.4, 'w'], [22, 9.4, 'w']], 8, 'w'); // a missile, nose up: its body, a red band and four fins
     for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) m.poly('w', [x * 9, -28, z * 9], [x * 24, -54, z * 24], [x * 9, -50, z * 9]); });
   const rocketAim = (to) => (to.me ? C.Cartesian3.fromRadians(s.lon, s.lat, s.alt) : to.cpu ? cpuPos(to.cpu) : to.remote ? remote && remote.p : to.obj.p); // where its target is now
-  function fireRocket(from, to, dmg = 0, own = false) { const tp = rocketAim(to); if (!tp) return; rockets.push({ from: C.Cartesian3.clone(from), to, dmg, own, t: performance.now(), T: clamp(C.Cartesian3.distance(from, tp) / 7, 1400, 3200) }); } // fast: a second and a half to three, by the distance
+  function fireRocket(from, to, dmg = 0, own = false, fast = false) { const tp = rocketAim(to); if (!tp) return; const d = C.Cartesian3.distance(from, tp); rockets.push({ from: C.Cartesian3.clone(from), to, dmg, own, t: performance.now(), T: fast ? clamp(d / 16, 700, 1600) : clamp(d / 7, 1400, 3200) }); } // fast: a boss's, under a second and a half // fast: a second and a half to three, by the distance
   const BOMB = meshOf((m) => { lathe(m, [[30, 5], [24, 19], [9, 30], [-9, 30], [-24, 19], [-30, 5]], 8, 'hs'); lathe(m, [[40, 7, 'w'], [29, 7, 'w']], 6, 'w'); m.poly('e', [-3, 40, 0], [3, 40, 0], [7, 51, 0], [0, 46, 0], [-7, 51, 0]); }); // the bomb pickup: a ball, its neck and a spark
   const HIVE = meshOf((m) => { // seven hexagonal cells; the middle one is the core
     const hex = (cx, cy, r, z) => Array.from({ length: 6 }, (_, j) => [cx + r * Math.cos((j * Math.PI) / 3 + Math.PI / 6), cy + r * Math.sin((j * Math.PI) / 3 + Math.PI / 6), z]);
@@ -2328,8 +2340,7 @@
       else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); if (f.c === 'g') { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } else { gr.addColorStop(0, shade(base, f.lum * 1.22)); gr.addColorStop(1, shade(base, f.lum * 0.72)); } g.fillStyle = gr; }
       g.fill(); g.shadowBlur = 0;
       if (!white && f.c !== 'e' && f.c !== 'm' && f.sp > 0.04) { g.fillStyle = `rgba(255,255,255,${Math.min(0.8, f.sp * 0.9).toFixed(3)})`; g.fill(); } // the gloss
-      g.strokeStyle = white ? '#ddd' : shade(base, f.c === 'e' ? 0.8 : f.lum * 0.5); g.stroke();
-      if (real && !white && f.idx.length === 4 && 'hds'.includes(f.c)) { const mx = (i, j) => (S[f.idx[i]].x + S[f.idx[j]].x) / 2, my = (i, j) => (S[f.idx[i]].y + S[f.idx[j]].y) / 2; g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(mx(0, 1), my(0, 1)); g.lineTo(mx(2, 3), my(2, 3)); g.stroke(); } // a panel line across each plate
+      g.strokeStyle = white ? '#ddd' : shade(base, f.c === 'e' ? 1 : f.lum); g.stroke(); // its own colour: it closes the gaps between faces without drawing their edges
     }
     g.restore();
   }
@@ -2344,6 +2355,16 @@
   }
   const meshScale = (p, px, h) => (px * C.Cartesian3.distance(p, viewer.camera.positionWC)) / (h / 2 / Math.tan((viewer.camera.frustum.fovy || rad(60)) / 2)) / 50; // so that 50 mesh units span px pixels on screen
   const WEAK = { fortress: 'e', face: 'm', hive: 'm', beacon: 'e', snake: 'e', dragon: 'e', raptor: 'c', saucer: 'g', golem: 'e', dread: 'm', station: 'm' }; // the colour of each boss's weak part in its mesh (the crystal's core and the hand's palm are their middles)
+  function crystalBall(x, y, R, rgb, rim = 2) { // a shield: a crystal ball, clear in the middle, tinted and brighter towards its rim, with the light it catches
+    g.save(); g.shadowBlur = 0;
+    const body = g.createRadialGradient(x, y, R * 0.35, x, y, R); body.addColorStop(0, `rgba(${rgb},0)`); body.addColorStop(0.72, `rgba(${rgb},.07)`); body.addColorStop(0.93, `rgba(${rgb},.3)`); body.addColorStop(1, `rgba(${rgb},.6)`);
+    g.fillStyle = body; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = rim; g.stroke(); // a thin bright rim, thicker with more layers
+    const shine = g.createRadialGradient(x - R * 0.42, y - R * 0.48, 0, x - R * 0.42, y - R * 0.48, R * 0.5); shine.addColorStop(0, 'rgba(255,255,255,.6)'); shine.addColorStop(0.35, 'rgba(255,255,255,.18)'); shine.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = shine; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); // the highlight, up and to the left
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = R * 0.035; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, R * 0.86, 0.45, 1.25); g.stroke(); // light coming through, low on the other side
+    g.restore();
+  }
   function drawBoss3D(o, x, y, R, now) { // every boss as a lit low-poly solid
     const k = o.type, sc = meshScale(o.p, R * 1.35, hud.clientHeight), white = now - (o.hitT || 0) < 90, col = BOSSES[k].color, t = now / 1000, open = shieldOpen(o, now);
     const dm = (M, ax, COL, wh, scale, aura) => { drawMesh(M, ax, COL, wh, scale, aura); const key = WEAK[k]; if (!key) return; // the weak point: the middle of the faces of that colour, and a radius that covers them
@@ -2360,7 +2381,7 @@
       const close = o.held || o.phase === 'stun' ? 1 : o.phase === 'windup' ? 0 : o.phase === 'lunge' ? 0.6 : 0.25 + 0.2 * Math.sin(now / 250);
       if (o.phase === 'windup' || o.phase === 'lunge') { g.save(); g.shadowBlur = 0; g.fillStyle = 'rgba(255,40,40,.3)'; g.beginPath(); g.arc(x, y, R * (1.8 + 0.2 * Math.sin(now / 50)), 0, 7); g.fill(); g.restore(); } // about to grab
       dm(handMesh(close, o.mirror < 0 ? -1 : 1), foeAxes(o.p, Math.sin(now / 900) * 0.35), o.from ? { h: '#f0c648', d: '#8f6410', s: '#ffe690' } : { h: '#ffd2a6', d: '#a8714a', s: '#e0a678' }, white, sc * 1.1, null); // a face's hands are of its own gold
-      if (o.phase === 'stun') { g.save(); g.shadowBlur = 0; const gr = g.createRadialGradient(x - R * 0.5, y - R * 0.5, R * 0.1, x, y, R * 1.7); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.35, 'rgba(140,210,255,.22)'); gr.addColorStop(1, 'rgba(90,170,255,.38)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, R * 1.7, 0, 7); g.fill(); g.strokeStyle = 'rgba(200,235,255,.8)'; g.lineWidth = 2; g.stroke(); g.restore(); } // closed into a fist, a shield covers it
+      if (o.phase === 'stun') crystalBall(x, y, R * 1.7, '140,210,255', 2); // closed into a fist, a shield covers it
       if (o.phase === 'windup') { const k = Math.min(1, (now - o.pt) / 2500); glow(g, x, y, R * (0.35 + 0.5 * k) * (1 + 0.15 * Math.sin(now / 40)), k < 0.7 ? '#ffd60a' : '#ff2d55'); g.save(); g.shadowBlur = 0; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, R * 0.5, 0, 7); g.stroke(); g.restore(); } // the weak point in its palm: the ray charging there, redder as it fills
       if (now - (o.beamT || 0) < 350) { g.save(); g.strokeStyle = g.shadowColor = '#ff2d55'; g.shadowBlur = 24; g.lineWidth = 14 * (1 - (now - o.beamT) / 350) + 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(hud.clientWidth / 2, hud.clientHeight * 0.8); g.stroke(); g.restore(); } // the ray, from the palm to the ship
       if (o.held) { g.save(); g.shadowBlur = 0; g.fillStyle = 'rgba(255,0,0,.25)'; g.beginPath(); g.arc(x, y, R * 1.6, 0, 7); g.fill(); g.restore(); }
@@ -2380,11 +2401,11 @@
     else if (k === 'dread') { const lit = (n) => (n <= 3 - (o.stage || 1) ? '#39ff14' : '#1c2a1c'); dm(dreadMesh(open ? 1 : 0), foeAxes(o.p, Math.sin(t * 0.6) * 0.45), { h: '#aeb6c4', s: '#7c8596', d: '#474e5c', e: '#6ee7ff', w: '#59616f', m: open ? (Math.sin(now / 60) > 0 ? '#ff2d55' : '#ffd0d8') : '#141820', a: lit(0), b: lit(1), c: lit(2) }, white, sc, null); }
     else dm(STATION, foeAxes(o.p, Math.sin(t * 0.5) * 0.8), { h: '#dfe5ee', s: '#aab3c2', d: '#5d6678', w: '#2f6fd8', p: '#1f4fa8', m: open ? '#ff2d55' : '#33415c' }, white, sc * 0.9, null); // the orbital station
     if (k === 'crystal' || k === 'hand') { o.wp = o.p; o.wr = o.size * (k === 'hand' ? 0.5 : 0.4); } // the core in its middle, the palm
-    if (!open && !BOSSES[k].weak && k !== 'face' && k !== 'hand') { g.save(); g.shadowBlur = 0; g.strokeStyle = 'rgba(160,230,255,.8)'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, R * 1.55, 0, 7); g.stroke(); g.restore(); } // the shield, while it is closed
+    if (!open && !BOSSES[k].weak && k !== 'face' && k !== 'hand') crystalBall(x, y, R * 1.55, '120,200,255', 3); // the shield, while it is closed
     if (o.wp) { const q = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(scene, o.wp); // the weak point, marked: red and beating while it can be hurt, covered in blue while it cannot
       if (q) { const rr = Math.max(9, (o.wr / C.Cartesian3.distance(o.wp, viewer.camera.positionWC)) * (hud.clientHeight / 2 / Math.tan((viewer.camera.frustum.fovy || rad(60)) / 2))), live = open && !(BOSSES[k].spawns && escortsUp(o) >= 2); g.save(); g.shadowBlur = 0; g.lineWidth = 2.5;
         if (live) { const pr = rr * (1.15 + 0.12 * Math.sin(now / 90)); g.strokeStyle = now % 360 < 180 ? '#ff2d55' : '#ffe0e6'; g.beginPath(); g.arc(q.x, q.y, pr, 0, 7); for (let n = 0; n < 4; n++) { const a2 = n * Math.PI / 2; g.moveTo(q.x + Math.cos(a2) * pr * 0.75, q.y + Math.sin(a2) * pr * 0.75); g.lineTo(q.x + Math.cos(a2) * pr * 1.35, q.y + Math.sin(a2) * pr * 1.35); } g.stroke(); }
-        else if (k !== 'hand') { g.fillStyle = 'rgba(110,185,255,.42)'; g.strokeStyle = 'rgba(205,235,255,.85)'; g.beginPath(); g.arc(q.x, q.y, rr * 1.2, 0, 7); g.fill(); g.stroke(); }
+        else if (k !== 'hand') crystalBall(q.x, q.y, rr * 1.35, '110,185,255', 2);
         g.restore(); } }
   }
   const FLAME = ['#ff6a1a', '#ff9d0a', '#ffd60a', '#fff1a8', '#bfe9ff', '#7fd4ff', '#3d9bff', '#6f78ff', '#b06bff', '#ff5cf0']; // one colour per turbo level, hyper turbo included
@@ -2398,15 +2419,7 @@
     const mid = toWin(scene, ax.P);
     if (mid && man && man.type === 'roll') { const k = (performance.now() - man.t0) / man.dur; g.save(); g.globalAlpha = 0.35; glow(g, mid.x, mid.y, px * 58, '#7fd4ff'); g.globalAlpha = 1; g.strokeStyle = 'rgba(225,245,255,.85)'; g.lineWidth = 3; g.lineCap = 'round';
       for (const n of [0, 1, 2]) { const a = k * 5 * Math.PI * man.dir + n * 2.09; g.beginPath(); g.arc(mid.x, mid.y, px * (50 + 7 * n), a, a + 1.2); g.stroke(); } g.restore(); }
-    if (mid && (shields || (auto && auto.shield))) { // the shield around it: a crystal ball, clear in the middle, tinted and brighter towards its rim, with the light it catches (blue; green for the autopilot's)
-      const R = px * 62, rgb = shields ? '90,170,255' : '70,220,120', x = mid.x, y = mid.y; g.save();
-      const body = g.createRadialGradient(x, y, R * 0.35, x, y, R); body.addColorStop(0, `rgba(${rgb},0)`); body.addColorStop(0.72, `rgba(${rgb},.07)`); body.addColorStop(0.93, `rgba(${rgb},.3)`); body.addColorStop(1, `rgba(${rgb},.6)`);
-      g.fillStyle = body; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
-      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1 + (shields || auto.shield) * 0.6; g.stroke(); // a thin bright rim, thicker with more layers
-      const shine = g.createRadialGradient(x - R * 0.42, y - R * 0.48, 0, x - R * 0.42, y - R * 0.48, R * 0.5); shine.addColorStop(0, 'rgba(255,255,255,.6)'); shine.addColorStop(0.35, 'rgba(255,255,255,.18)'); shine.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = shine; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); // the highlight, up and to the left
-      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = R * 0.035; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, R * 0.86, 0.45, 1.25); g.stroke(); // light coming through, low on the other side
-      g.restore(); }
+    if (mid && (shields || (auto && auto.shield))) crystalBall(mid.x, mid.y, px * 62, shields ? '90,170,255' : '70,220,120', 1 + (shields || auto.shield) * 0.6); // the shield around it (blue; green for the autopilot's), thicker at the rim with more layers
     // twin reticles on the line of the nose: what is under the far one gets hit
     const near = toWin(scene, shipPoint(ax, 0, 0, 1800)), far = toWin(scene, shipPoint(ax, 0, 0, 5200));
     g.save(); g.strokeStyle = '#39ff14'; g.shadowColor = '#000'; g.shadowBlur = 3; g.lineWidth = 2;
@@ -2626,6 +2639,24 @@
     if (desk()) { pauseUp = open; $('flyKeys').hidden = true; $('flyRules').hidden = true; } else $('flyBtns').classList.toggle('more', open || !!localStorage.getItem('oge.flyMore'));
     if (open && !paused && !(p2 || ws || remote)) { paused = pad.held = true; } else if (!open && pad.held) { pad.held = paused = false; last = performance.now(); }
   }
+  addEventListener('keydown', (e) => {
+    const dlg = [...document.querySelectorAll('dialog[open]')].pop(), pm = $('flyPause'), root = dlg || (pm && !pm.hidden ? pm : null);
+    if (!root || e.ctrlKey || e.altKey || e.metaKey) return;
+    const a = document.activeElement, typing = !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'button', 'submit', 'color'].includes(a.type)));
+    const k = e.key.toLowerCase(), dir = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[k];
+    if (typing && k !== 'arrowup' && k !== 'arrowdown') return; // a text field keeps its letters, its Space and its left and right arrows
+    const els = [...root.querySelectorAll('button, select, input, textarea, a.btn')].filter((x) => !x.disabled && x.offsetParent && x.type !== 'hidden'), cur = els.includes(a) ? a : null;
+    if (k === ' ' || k === 'enter') { if (cur && !typing && (cur.tagName === 'BUTTON' || cur.tagName === 'A' || cur.type === 'checkbox' || cur.type === 'radio')) { e.preventDefault(); e.stopImmediatePropagation(); cur.click(); } return; }
+    if (!dir) return;
+    e.preventDefault(); e.stopImmediatePropagation(); // the flight under the menu does not get them
+    if (!cur) return padFocus(els[0]);
+    if ((dir === 'l' || dir === 'r') && cur.tagName === 'SELECT') { cur.selectedIndex = clamp(cur.selectedIndex + (dir === 'r' ? 1 : -1), 0, cur.options.length - 1); cur.dispatchEvent(new Event('change', { bubbles: true })); return; }
+    if ((dir === 'l' || dir === 'r') && cur.type === 'range') { if (dir === 'r') cur.stepUp(); else cur.stepDown(); cur.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    const r0 = cur.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2; let best = null, bs = Infinity; // the nearest one that way, on the screen
+    for (const x of els) { if (x === cur) continue; const r = x.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, main = dir === 'u' ? -dy : dir === 'd' ? dy : dir === 'l' ? -dx : dx, side = dir === 'u' || dir === 'd' ? Math.abs(dx) : Math.abs(dy);
+      if (main > 2 && main + side * 2 < bs) { bs = main + side * 2; best = x; } }
+    if (best) padFocus(best);
+  }, true);
   function padUI(dlg, hit, lx, ly) { // the pad in a menu or a dialog: d-pad or left stick move the focus (left / right change a list or a number), A presses, B or Back close
     const els = [...(dlg || (desk() ? $('flyPause') : $('flyExtra'))).querySelectorAll('button, select, input, textarea')].filter((e) => !e.disabled && e.offsetParent), now = performance.now();
     const tilt = now > pad.navT, dir = (i, v) => hit(i) || (tilt && v), up = dir(12, ly < -0.6), dn = dir(13, ly > 0.6), lf = dir(14, lx < -0.6), rt = dir(15, lx > 0.6);
@@ -2851,7 +2882,7 @@
     if (arcade) drawArcade(w, h, text);
     if (A.ship && !OGE.body) moonHud(w, h);
     if (nav) text(`${T('PILOTO AUTOMÁTICO AL PUNTO DEL MINIMAPA')} · ${Math.round(nav.left / 1000).toLocaleString(OGE_LANG)} km`, cx, cy - r - 28, 14);
-    if (auto) text(`${T('PILOTO AUTOMÁTICO A')} ${T(PLACES[auto.to] || 'la superficie').toUpperCase()} · ${T('dispara o esquiva (A D W S) · escudo contra asteroides')} ${auto.shield}/4${auto.real || auto.to === 'down' ? '' : ' · ' + Math.max(0, Math.ceil((TRIP_MS - (performance.now() - auto.t0)) / 1000)) + ' s'}`, cx, cy - r - 28, 14);
+    if (auto) text(`${T('PILOTO AUTOMÁTICO A')} ${T(PLACES[auto.to] || 'la superficie').toUpperCase()} · ${T('dispara o esquiva (A D W S) · escudo contra asteroides')} ${auto.shield}/4${auto.shield ? ' (' + Math.max(0, Math.ceil((auto.shieldT - performance.now()) / 1000)) + ' s)' : ''}${auto.real || auto.to === 'down' ? '' : ' · ' + Math.max(0, Math.ceil((TRIP_MS - (performance.now() - auto.t0)) / 1000)) + ' s'}`, cx, cy - r - 28, 14);
     const tp3 = tps() && !loading ? drawShip3D(w, h) : null; // while loading the chase camera has not pulled back yet // third person: the ship in 3D and its reticles
     if (p2 || remote) mpDraw(w, h, text);
     if (tut) drawTutorial(w);
@@ -2955,6 +2986,7 @@
     readPad(); // every frame, paused or not: the pad can resume the game and work the menus
     if (loading && (race || tut || t > loading || (t > loading - LOADMS + 800 && scene.globe.tilesLoaded && (regs || !arcade)))) { loading = 0; graceT = Math.max(graceT, t + 3000); } // the start waits for the terrain in view and the flags: at least 0.8 s, at most 6 s (a race or the tutorial start at once)
     if (!paused && !loading) step(dt);
+    else if (paused && auto) { auto.t0 += dt * 1000; auto.shieldT += dt * 1000; } // a paused trip waits: neither the way nor the shield run on
     if (on) draw();
   });
 
@@ -3107,7 +3139,7 @@
     if (auto) { endAuto(); return OGE.toast(T('Piloto automático apagado.')); }
     if (s.alt <= SPACE || landing) return OGE.toast(T('El piloto automático se enciende fuera de la atmósfera.'));
     man = null; incoming = []; objs = objs.filter((o) => o.kind === 'boss' || o.kind === 'crest');
-    auto = { to, real: to === 'moon' && !OGE.body, t0: performance.now(), ox: 0, oy: 0, next: performance.now() + 3500, warp0: warp, shield: 4 }; setWarp(HYPER[HYPER.length - 1]);
+    auto = { to, real: to === 'moon' && !OGE.body, t0: performance.now(), ox: 0, oy: 0, next: performance.now() + 3500, warp0: warp, shield: 4, shieldT: performance.now() + 25000 }; setWarp(HYPER[HYPER.length - 1]);
     OGE.toast(`${T('Piloto automático a')} ${T(PLACES[to] || 'la superficie')}: ${T('dispara o esquiva a los enemigos (A D W S); el escudo frena los asteroides. La misma tecla lo apaga.')}`);
   }
   function autoStep(dt) {
@@ -3133,6 +3165,7 @@
       return false;
     });
     const done = auto.to === 'down' ? s.alt < 4e4 : auto.real ? C.Cartesian3.distance(P1, moonPos()) < 2e7 : now - auto.t0 > TRIP_MS, dest = auto.to;
+    if (auto.shield && now > auto.shieldT) { auto.shield = 0; sfx('shieldBreak'); OGE.toast(T('El escudo antiasteroides se agotó: la tecla 6 compra una capa nueva por 20 monedas.')); }
     if (rocks) { const took = Math.min(rocks, auto.shield); auto.shield -= took; hits += rocks - took; broke = hit = now; sfx('shieldBreak'); if (took && !auto.shield) OGE.toast(T('El escudo antiasteroides se rompió: la tecla 6 repone una capa por 20 monedas.')); } // each layer of the trip's shield takes one asteroid; without it they hurt as the enemies do
     if (hits) { if (hp - 15 * hits * DIFF[diff].hurt > 1) hurt(15 * hits); else hit = now; } // enemies hurt, but the trip is never the end of the ship
     if (done && on && !paused) { endAuto(); if (dest === 'down') { s.pitch = s.roll = 0; s.v = Math.min(s.v, A.v0 || 600); OGE.toast(T('De vuelta en la atmósfera.')); } else arrive(dest); } // down: levelled out at 40 km, the flight goes on
@@ -3143,7 +3176,8 @@
     const cam = viewer.camera, k = clamp((performance.now() - auto.t0) / TRIP_MS, 0, 1); if (C.Cartesian3.dot(auto.dir, cam.directionWC) <= 0) return;
     const q = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(scene, C.Cartesian3.add(cam.positionWC, C.Cartesian3.multiplyByScalar(auto.dir, 1e9, new C.Cartesian3()), new C.Cartesian3())); if (!q) return;
     const r = 6 + Math.min(w, h) * 0.36 * k ** 2.2, [lit, dark, cap] = WORLD[auto.to]; // a dot at first, a third of the view on arrival
-    if (auto.to === 'earth') { const im = tripHud.im || (tripHud.im = Object.assign(new Image(), { src: 'data/earth_disc.webp' })); // the Earth as it is seen from far away: a photograph of its whole disc, shaded a little towards one edge
+    const DISC = { earth: 'data/earth_disc.webp', mars: 'data/mars_disc.webp' }, ims = (tripHud.ims = tripHud.ims || {});
+    if (DISC[auto.to]) { const im = ims[auto.to] || (ims[auto.to] = Object.assign(new Image(), { src: DISC[auto.to] })); // the Earth as it is seen from far away: a photograph of its whole disc, shaded a little towards one edge
       if (im.complete && im.naturalWidth) { g.save(); g.drawImage(im, q.x - r, q.y - r, 2 * r, 2 * r); const sh = g.createRadialGradient(q.x - r * 0.35, q.y - r * 0.35, r * 0.55, q.x, q.y, r); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,20,.5)'); g.fillStyle = sh; g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fill(); g.restore(); return; } } // until it arrives, the drawn ball below
     g.save(); g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.clip();
     const gr = g.createRadialGradient(q.x - r * 0.4, q.y - r * 0.4, r * 0.1, q.x, q.y, r * 1.2); gr.addColorStop(0, lit); gr.addColorStop(0.7, dark); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(q.x - r, q.y - r, 2 * r, 2 * r); // a ball lit from one side
@@ -3206,10 +3240,14 @@
   $('flyLift').onclick = () => { if (!on || !A.ship) return; landing = 'up'; sfx('liftoff'); };
   $('advBtn').onclick = () => { if (on) stop(); pickAdventure(); };
   $('raceBtn').onclick = () => { if (on) stop(); raceMode(); };
-  $('flyReset').onclick = async () => { // start the collection again: flags and capitals collected so far are forgotten
+  $('flyReset').onclick = async () => { // start a collection again: the flags and capitals of one saved game are forgotten
     paused = true;
-    const v = await OGE.ask({ title: 'Reiniciar la colección', ok: 'Reiniciar', help: 'Se olvidan las banderas de regiones y las capitales conseguidas. Los puntajes no se borran.', fields: [] });
-    if (v) { gotReg.clear(); got.clear(); owed.clear(); localStorage.removeItem(regKey); localStorage.removeItem(capKey); localStorage.removeItem(OWED); OGE.toast('Colección reiniciada.'); }
+    const opts = [...[1, 2, 3].map((i) => ['free|' + i, `${T('Partida libre')} ${i}: ${listLen(FK(REGS, i))} ${T('banderas')} · ${listLen(FK(CAPS, i))} ${T('capitales')}`]), ...[1, 2, 3].map((i) => ['adv|' + i, `${T('Aventura')} ${i}: ${listLen(SK(REGS + '.adv', i))} ${T('banderas')} · ${listLen(SK(CAPS + '.adv', i))} ${T('capitales')}`])];
+    const v = await OGE.ask({ title: 'Reiniciar la colección', ok: 'Reiniciar', help: 'Se olvidan las banderas de regiones y las capitales conseguidas en la partida elegida. Los puntajes no se borran.', fields: [{ id: 'which', label: 'Qué colección', type: 'select', value: adv ? 'adv|' + advSlot : 'free|' + freeSlot, options: opts }] });
+    if (v) { const [m, i] = String(v.which).split('|'), keys = m === 'adv' ? [SK(REGS + '.adv', +i), SK(CAPS + '.adv', +i)] : [FK(REGS, +i), FK(CAPS, +i)];
+      for (const k of keys) localStorage.removeItem(k); owed.clear(); localStorage.removeItem(OWED);
+      if (keys.includes(regKey)) gotReg.clear(); if (keys.includes(capKey)) got.clear(); // the one being played: emptied now too
+      OGE.toast('Colección reiniciada.'); }
     paused = false; last = performance.now();
   };
   $('flyHelp').onclick = () => showKeys($('flyKeys').hidden);
@@ -3292,7 +3330,7 @@
     if (DIFF[v.diff]) { diff = v.diff; localStorage.setItem('oge.diff', diff); }
     if (SHIPS[v.model]) localStorage.setItem('oge.shipModel', v.model);
     if (OGE.body && /^adventure|^race/.test(v.mode)) { OGE.toast(T('La aventura y las carreras son de la Tierra: aquí, partida libre.')); v.mode = 'arcade'; }
-    if (v.mode === 'adventure') { if (await pickSlot()) pickAdventure(); } else if (v.mode === 'race') raceMode(); else quickShip(v.mode);
+    if (v.mode === 'adventure') { if (await pickSlot()) pickAdventure(); } else if (v.mode === 'race') raceMode(); else if (v.mode === 'arcade') { if (await pickFreeSlot()) quickShip('arcade'); } else quickShip(v.mode);
   };
   OGE.flight = { start, stop, maneuver, hitBoss, hurt, fireRocket, ships: SHIPS, state: () => s, flying: () => on, game: () => ({ score, coins, objs, hp, bombs, incoming, shields, regs, tut: tut && tut.i, p2, remote, race }) };
 })();
