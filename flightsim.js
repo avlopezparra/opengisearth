@@ -2304,7 +2304,7 @@
     if (!lit[key]) { const cv = Object.assign(document.createElement('canvas'), { width: im.naturalWidth, height: im.naturalHeight }), x = cv.getContext('2d'), k = key / 10; x.drawImage(im, 0, 0, cv.width, cv.height); x.globalCompositeOperation = 'source-atop'; x.fillStyle = k < 1 ? `rgba(0,0,0,${((1 - k) * 0.85).toFixed(2)})` : `rgba(255,255,255,${((k - 1) * 0.5).toFixed(2)})`; x.fillRect(0, 0, cv.width, cv.height); lit[key] = cv; }
     return lit[key]; };
   // Draws a mesh placed with axes { P, F, R, U }: far faces first, each one lit, shaded from top to bottom and with a glossy highlight where it catches the light.
-  function drawMesh(M, ax, COL, white = false, scale = 1, aura = null, real = false) { // real: harder light and panel lines (ships, satellites)
+  function drawMesh(M, ax, COL, white = false, scale = 1, aura = null, real = false) { // real: harder light (ships, satellites). aura is no longer drawn: the solids have no outline
     const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, cam = viewer.camera, cp = cam.positionWC;
     const W = M.V.map(([x, y, z]) => shipPoint(ax, x * scale, y * scale, z * scale)), S = W.map((p) => toWin(scene, p));
     const L = C.Cartesian3.normalize(new C.Cartesian3(cam.upWC.x * 0.75 - cam.directionWC.x * 0.6 - cam.rightWC.x * 0.25, cam.upWC.y * 0.75 - cam.directionWC.y * 0.6 - cam.rightWC.y * 0.25, cam.upWC.z * 0.75 - cam.directionWC.z * 0.6 - cam.rightWC.z * 0.25), new C.Cartesian3());
@@ -2334,13 +2334,11 @@
       let y0 = Infinity, y1 = -Infinity;
       g.beginPath(); f.idx.forEach((k, q) => { const p = S[k]; if (q) g.lineTo(p.x, p.y); else g.moveTo(p.x, p.y); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }); g.closePath();
       const base = COL[f.c] || '#cccccc';
-      g.shadowColor = aura || 'transparent'; g.shadowBlur = aura ? 7 : 0;
       if (white) g.fillStyle = '#fff';
       else if (f.c === 'e' || f.c === 'm') g.fillStyle = base;
       else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); if (f.c === 'g') { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } else { gr.addColorStop(0, shade(base, f.lum * 1.22)); gr.addColorStop(1, shade(base, f.lum * 0.72)); } g.fillStyle = gr; }
-      g.fill(); g.shadowBlur = 0;
+      g.fill(); g.strokeStyle = g.fillStyle; g.stroke(); // the face's own paint over its rim: no edge shows, and no gap opens between faces
       if (!white && f.c !== 'e' && f.c !== 'm' && f.sp > 0.04) { g.fillStyle = `rgba(255,255,255,${Math.min(0.8, f.sp * 0.9).toFixed(3)})`; g.fill(); } // the gloss
-      g.strokeStyle = white ? '#ddd' : shade(base, f.c === 'e' ? 1 : f.lum); g.stroke(); // its own colour: it closes the gaps between faces without drawing their edges
     }
     g.restore();
   }
