@@ -7,7 +7,7 @@ Open-source 3D globe and GIS editor, designed as an alternative to the Google Ea
 **Use it in the browser:** https://opengisearth.com · **Play OpenStarshipEarth:** https://opengisearth.com/starship/ · **Windows app:** [Releases](https://github.com/avlopezparra/opengisearth/releases/latest)
 
 - Globe with 3D terrain, open base maps, clouds, international borders, disputed boundaries, regional boundaries, streets, parks and 3D buildings.
-- Country, province/region and historical-country layers, each with optional area coloring; historical maps by year.
+- Country, province/region and historical-country layers, each with optional area coloring; historical maps by year from [historical-basemaps](https://github.com/aourednik/historical-basemaps) by André Ourednik (GPL-3.0).
 - Placemarks, paths, polygons and image overlays; editing with snapping and topology.
 - Opens and saves KML, KMZ, GeoJSON, Shapefile, GeoPackage, SVG, GPX and CSV.
 - More than 100 geoprocessing tools equivalent to those in QGIS and ArcGIS: see [TOOLS.md](TOOLS.md).

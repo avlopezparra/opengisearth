@@ -792,7 +792,8 @@
     const lines = viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance() }));
     return { set show(v) { lines.show = v; labels.show = v; } };
   }
-  // ---------- Historical countries: borders and names for a chosen year (avlopezparra/historical-basemaps fork) ----------
+  // ---------- Historical countries: borders and names for a chosen year, from historical-basemaps by André Ourednik (GPL-3.0) ----------
+  const HB = 'aourednik/historical-basemaps', HB_CREDIT = new C.Credit(`${T('Mapas históricos')}: <a href="https://github.com/${HB}" target="_blank" rel="noopener">historical-basemaps</a> · André Ourednik (GPL-3.0)`, true); // shown under the map while a year is on it
   const YEARS = [-123000, -10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1279, 1300, 1400,
     1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1815, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1945, 1960, 1994, 2000, 2010];
   const sel = $('historyYear'), en = OGE_LANG === 'en';
@@ -814,8 +815,8 @@
     e.target.value = '';
     pick(best);
   };
-  fill(YEARS); // fallback list; replaced by the live file list of the fork, so new files show up without rebuilding
-  fetch('https://api.github.com/repos/avlopezparra/historical-basemaps/contents/geojson').then((r) => (r.ok ? r.json() : [])).then((files) => {
+  fill(YEARS); // fallback list; replaced by the live file list of the repository, so new files show up without rebuilding
+  fetch(`https://api.github.com/repos/${HB}/contents/geojson`).then((r) => (r.ok ? r.json() : [])).then((files) => {
     const ys = files.map((f) => /^world_(bc)?(\d+)\.geojson$/.exec(f.name)).filter(Boolean).map((m) => (m[1] ? -m[2] : +m[2])).sort((x, y) => x - y);
     if (ys.length) fill(ys);
   }).catch(() => {});
@@ -831,6 +832,7 @@
   cbL.addEventListener('change', syncHistFill);
   function clearHist() {
     if (!hist) return;
+    viewer.creditDisplay.removeStaticCredit(HB_CREDIT);
     viewer.scene.groundPrimitives.remove(hist.lines);
     if (hist.fill) viewer.imageryLayers.remove(hist.fill);
     viewer.scene.primitives.remove(hist.labels);
@@ -883,7 +885,7 @@
     if (!y) return;
     OGE.toast('Cargando el mapa histórico…');
     try {
-      const res = await fetch(`https://raw.githubusercontent.com/avlopezparra/historical-basemaps/master/geojson/world_${+y < 0 ? 'bc' + -y : y}.geojson`, { cache: 'no-cache' }); // always ask the fork for the current version
+      const res = await fetch(`https://raw.githubusercontent.com/${HB}/master/geojson/world_${+y < 0 ? 'bc' + -y : y}.geojson`, { cache: 'no-cache' }); // always ask for the current version
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const gj = await res.json();
       if (mine !== token) return; // another year was chosen meanwhile
@@ -907,8 +909,8 @@
       const tick = () => { occluder.cameraPosition = viewer.camera.positionWC; for (let i = 0; i < labels.length; i++) { const l = labels.get(i); l.show = occluder.isPointVisible(l.position); } };
       viewer.scene.preRender.addEventListener(tick);
       hist = { lines: viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance() })), labels: viewer.scene.primitives.add(labels), tick, gj };
-      syncHistFill();
-      OGE.toast(`Mapa histórico de ${sel.selectedOptions[0].textContent}: ${gj.features.length} territorios. Los nombres vienen en inglés.`);
+      syncHistFill(); viewer.creditDisplay.addStaticCredit(HB_CREDIT);
+      OGE.toast(`Mapa histórico de ${sel.selectedOptions[0].textContent}: ${gj.features.length} territorios. Los nombres vienen en inglés. ${T('Fuente: historical-basemaps, de André Ourednik (GPL-3.0).')}`);
     } catch (e) { OGE.toast('No se pudo cargar el mapa histórico: ' + e.message, true); }
   });
 
