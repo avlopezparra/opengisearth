@@ -7,20 +7,51 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
-/** The whole app: one full-screen WebView on the game. Touches reach the page as they are (several fingers at once), as do gamepads. */
+/**
+ * The whole app: one full-screen WebView on the game. The game itself (its code, models, music and sounds) comes inside the app, in assets/web,
+ * served at an address of its own that never leaves the phone; the map of the Earth, the relief, the flags and the country data still come from the internet.
+ * Touches reach the page as they are (several fingers at once), as do gamepads.
+ */
 public class MainActivity extends Activity {
-    private static final String HOST = "opengisearth.com", HOME = "https://" + HOST + "/?play";
-    private static final String OFFLINE = "<body style='background:#0b2a4a;color:#fff;font-family:sans-serif;text-align:center;padding-top:30vh'>"
-        + "<h2>OpenStarshipEarth</h2><p>Sin conexi&oacute;n / No connection</p><p><a style='color:#7fd4ff;font-size:20px' href='" + HOME + "'>Reintentar / Retry</a></p></body>";
+    private static final String LOCAL = "appassets.androidplatform.net", HOME = "https://" + LOCAL + "/index.html?play"; // the host Android sets aside for an app's own files
+    private static final Map<String, String> TYPES = new HashMap<>();
+    static {
+        String[][] t = { { "html", "text/html" }, { "js", "text/javascript" }, { "mjs", "text/javascript" }, { "css", "text/css" }, { "json", "application/json" },
+            { "webmanifest", "application/manifest+json" }, { "geojson", "application/geo+json" }, { "png", "image/png" }, { "jpg", "image/jpeg" }, { "jpeg", "image/jpeg" },
+            { "webp", "image/webp" }, { "svg", "image/svg+xml" }, { "ico", "image/x-icon" }, { "gif", "image/gif" }, { "ogg", "audio/ogg" }, { "mp3", "audio/mpeg" },
+            { "wav", "audio/wav" }, { "wasm", "application/wasm" }, { "glb", "model/gltf-binary" }, { "gltf", "model/gltf+json" }, { "ktx2", "image/ktx2" },
+            { "xml", "application/xml" }, { "txt", "text/plain" }, { "csv", "text/csv" }, { "woff", "font/woff" }, { "woff2", "font/woff2" }, { "ttf", "font/ttf" } };
+        for (String[] p : t) TYPES.put(p[0], p[1]);
+    }
     private WebView web;
     private long backAt;
+
+    /** A file of the game, from the app's assets; anything else (or a path that tries to leave web/) is not there. */
+    private WebResourceResponse local(Uri u) {
+        String path = u.getPath() == null || u.getPath().equals("/") ? "index.html" : u.getPath().substring(1);
+        Map<String, String> head = new HashMap<>();
+        head.put("Access-Control-Allow-Origin", "*");
+        if (path.contains("..")) return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", head, new ByteArrayInputStream(new byte[0]));
+        int dot = path.lastIndexOf('.');
+        String type = TYPES.get(dot < 0 ? "" : path.substring(dot + 1).toLowerCase());
+        if (type == null) type = "application/octet-stream";
+        try {
+            return new WebResourceResponse(type, type.startsWith("text/") || type.endsWith("json") || type.endsWith("javascript") ? "utf-8" : null, 200, "OK", head, getAssets().open("web/" + path));
+        } catch (IOException e) {
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", head, new ByteArrayInputStream(new byte[0]));
+        }
+    }
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -33,14 +64,14 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false); s.setBuiltInZoomControls(false); s.setDisplayZoomControls(false); // two fingers are two controls, never a zoom
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                return LOCAL.equals(r.getUrl().getHost()) ? local(r.getUrl()) : null; // the game's own files from inside the app; the rest from the internet
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if (HOST.equals(u.getHost())) return false; // the game stays in the app; any other link opens in the browser
+                if (LOCAL.equals(u.getHost())) return false; // the game stays in the app; any other link (the donation page...) opens in the browser
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* nothing on the phone opens it */ }
                 return true;
-            }
-            @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame()) v.loadDataWithBaseURL(null, OFFLINE, "text/html", "utf-8", null);
             }
         });
         setContentView(web);

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OpenStarshipEarth for Android: a full-screen, landscape window on the game at opengisearth.com (nothing is bundled: the app always plays the current version). -->
+<!-- OpenStarshipEarth for Android: a full-screen, landscape window on the game, which comes inside the app (assets/web); the map of the Earth, the relief and the flags come from the internet. versionCode and versionName are set by build.sh on every build. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.opengisearth.starship" android:versionCode="1" android:versionName="1.0.0">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
   <uses-permission android:name="android.permission.INTERNET" />
