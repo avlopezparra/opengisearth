@@ -1920,10 +1920,9 @@
       const a = performance.now() / 1700, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(big ? 0.45 : 0.6), st = Math.sin(big ? 0.45 : 0.6), k = big ? 2.9 : 1.3;
       const P = M.V.map(([px, py, pz]) => { const rx = px * ca + pz * sa, rz = pz * ca - px * sa; return [rx, py * ct - rz * st, py * st + rz * ct]; }); // [across, up, towards the viewer], seen from above
       const S = P.map((p) => ({ x: W / 2 - p[0] * k, y: H / 2 - p[1] * k })), depth = []; // across is flipped on the screen: the mesh has its right wing at +x, as the pilot sees it
-      const CN = smoothNormals(M), LP = [-0.3, 0.75, 0.59].map((q) => q / Math.hypot(0.3, 0.75, 0.59)), turn = ([nx, ny, nz]) => { const rx = nx * ca + nz * sa, rz = nz * ca - nx * sa; return [rx, ny * ct - rz * st, ny * st + rz * ct]; };
       const faces = M.F.map(([idx, c, par, side], fi) => { const p0 = P[idx[0]], u = P[idx[1]].map((q, j) => q - p0[j]), v = P[idx[2]].map((q, j) => q - p0[j]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], len = Math.hypot(...n) || 1;
         depth[fi] = par != null && depth[par] != null ? depth[par] + 0.01 : idx.reduce((sum, q) => sum + P[q][2], 0) / idx.length;
-        return { idx, c, side, fi, d: depth[fi], front: n[2] > 0, lum: 0.4 + 0.6 * Math.abs(-0.3 * n[0] + 0.75 * n[1] + 0.59 * n[2]) / len, B: CN[fi].map((m) => metal(turn(m).map((q) => (n[2] < 0 ? -q : q)), LP, [0, 0, 1], [0, 1, 0], true)) }; }).sort((p, q) => p.d - q.d || p.fi - q.fi);
+        return { idx, c, side, fi, d: depth[fi], front: n[2] > 0, lum: 0.4 + 0.6 * Math.abs(-0.3 * n[0] + 0.75 * n[1] + 0.59 * n[2]) / len }; }).sort((p, q) => p.d - q.d || p.fi - q.fi);
       x.clearRect(0, 0, W, H); x.lineJoin = 'round'; x.lineWidth = 0.7;
       for (const f of faces) {
         if ('ijOI'.includes(f.c)) { // what the ship wears, painted on the side it faces
@@ -1933,7 +1932,6 @@
           x.save(); x.transform(u.x - o.x, u.y - o.y, v.x - o.x, v.y - o.y, o.x, o.y); x.drawImage(painted(im, f.lum), (1 - iw) / 2, (1 - ih) / 2, iw, ih); x.restore(); continue;
         }
         const base = COL[f.c] || '#cccccc';
-        if (!'egm'.includes(f.c)) { gouraud(x, f.idx.map((q) => S[q]), f.B, base); continue; }
         x.beginPath(); f.idx.forEach((q, j) => (j ? x.lineTo(S[q].x, S[q].y) : x.moveTo(S[q].x, S[q].y))); x.closePath();
         x.fillStyle = f.c === 'e' ? base : shade(base, f.lum * (f.c === 'g' ? 1.15 : 1)); x.fill(); x.strokeStyle = x.fillStyle; x.stroke();
       }
@@ -2322,37 +2320,15 @@
     const fn = M.F.map(([idx]) => un(cr(sub(M.V[idx[1]], M.V[idx[0]]), sub(M.V[idx[2]], M.V[idx[0]])))), key = (p) => Math.round(p[0] * 50) + ',' + Math.round(p[1] * 50) + ',' + Math.round(p[2] * 50), at = new Map();
     M.F.forEach(([idx], fi) => { for (const k of idx) { const kk = key(M.V[k]); if (!at.has(kk)) at.set(kk, []); at.get(kk).push(fi); } });
     return (M.cn = M.F.map(([idx, c], fi) => idx.map((k) => { const n0 = fn[fi], s = [0, 0, 0];
-      for (const o of at.get(key(M.V[k]))) { if (M.F[o][1] !== c) continue; const d = n0[0] * fn[o][0] + n0[1] * fn[o][1] + n0[2] * fn[o][2]; if (Math.abs(d) < 0.3) continue; const sg = d < 0 ? -1 : 1; s[0] += fn[o][0] * sg; s[1] += fn[o][1] * sg; s[2] += fn[o][2] * sg; } // faces wound the other way count turned over
+      for (const o of at.get(key(M.V[k]))) { if (M.F[o][1] !== c) continue; const d = n0[0] * fn[o][0] + n0[1] * fn[o][1] + n0[2] * fn[o][2]; if (Math.abs(d) < 0.7) continue; const sg = d < 0 ? -1 : 1; s[0] += fn[o][0] * sg; s[1] += fn[o][1] * sg; s[2] += fn[o][2] * sg; } // faces wound the other way count turned over
       return un(s); })));
   };
-  // Polished metal at a corner: a little diffuse light, the sky mirrored on what faces up, a bright rim at grazing angles and a soft, wide highlight.
-  // n (turned towards the eye), l (to the light), v (to the eye), u (up): unit vectors [x, y, z]. Above 1 the colour runs on towards white (metalTone).
-  const metal = (n, l, v, u, real) => { const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2], nv = Math.min(1, Math.abs(dot(n, v)));
-    const h = [l[0] + v[0], l[1] + v[1], l[2] + v[2]], hl = Math.hypot(h[0], h[1], h[2]) || 1, spec = Math.max(0, dot(n, h) / hl) ** 28;
-    return Math.min(1.9, (real ? 0.2 : 0.32) + 0.5 * Math.max(0, dot(n, l)) + 0.24 * (0.5 + 0.5 * dot(n, u)) + 0.22 * (1 - nv) ** 2 + (real ? 1.1 : 0.6) * spec); };
-  const metalTone = (hex, b) => { if (b <= 1) return shade(hex, b); const n = parseInt(hex.slice(1), 16), w = Math.min(1, b - 1), c = (x) => Math.round(x + (255 - x) * w); return `rgb(${c((n >> 16) & 255)},${c((n >> 8) & 255)},${c(n & 255)})`; };
-  // A face lit at its corners, cut into triangles, each filled with the exact plane of light across it: two faces meet in the same metalTone along the edge they share
-  function gouraud(c, P, B, hex) {
-    for (let i = 1; i + 1 < P.length; i++) {
-      const p = [P[0], P[i], P[i + 1]], b = [B[0], B[i], B[i + 1]];
-      c.beginPath(); c.moveTo(p[0].x, p[0].y); c.lineTo(p[1].x, p[1].y); c.lineTo(p[2].x, p[2].y); c.closePath();
-      const x1 = p[1].x - p[0].x, y1 = p[1].y - p[0].y, x2 = p[2].x - p[0].x, y2 = p[2].y - p[0].y, den = x1 * y2 - x2 * y1, lo = Math.min(...b), hi = Math.max(...b);
-      const gx = ((b[1] - b[0]) * y2 - (b[2] - b[0]) * y1) / (den || 1), gy = ((b[2] - b[0]) * x1 - (b[1] - b[0]) * x2) / (den || 1), g2 = gx * gx + gy * gy;
-      if (Math.abs(den) < 0.5 || hi - lo < 0.01 || g2 < 1e-9) c.fillStyle = metalTone(hex, (lo + hi) / 2);
-      else {
-        const at = (bv) => [p[0].x + (gx * (bv - b[0])) / g2, p[0].y + (gy * (bv - b[0])) / g2], s = at(lo), e = at(hi), gr = c.createLinearGradient(s[0], s[1], e[0], e[1]);
-        gr.addColorStop(0, metalTone(hex, lo)); if (lo < 1 && hi > 1) gr.addColorStop((1 - lo) / (hi - lo), metalTone(hex, 1)); gr.addColorStop(1, metalTone(hex, hi)); c.fillStyle = gr; // a stop at 1, where the colour turns towards white
-      }
-      c.fill(); c.strokeStyle = c.fillStyle; c.stroke(); // the same paint over its rim: no hairline between triangles
-    }
-  }
   function drawMesh(M, ax, COL, white = false, scale = 1, aura = null, real = false) { // real: harder light (ships, satellites). aura is no longer drawn: the solids have no outline
     const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, cam = viewer.camera, cp = cam.positionWC;
     const W = M.V.map(([x, y, z]) => shipPoint(ax, x * scale, y * scale, z * scale)), S = W.map((p) => toWin(scene, p));
     const L = C.Cartesian3.normalize(new C.Cartesian3(cam.upWC.x * 0.75 - cam.directionWC.x * 0.6 - cam.rightWC.x * 0.25, cam.upWC.y * 0.75 - cam.directionWC.y * 0.6 - cam.rightWC.y * 0.25, cam.upWC.z * 0.75 - cam.directionWC.z * 0.6 - cam.rightWC.z * 0.25), new C.Cartesian3());
     const a = new C.Cartesian3(), b = new C.Cartesian3(), n = new C.Cartesian3(), v = new C.Cartesian3(), hv = new C.Cartesian3(), faces = [];
-    const dist = []; let fi = -1; const CN = smoothNormals(M), Lv = [L.x, L.y, L.z], Uv = [cam.upWC.x, cam.upWC.y, cam.upWC.z];
-    const world = (m, k) => [k * (ax.R.x * m[0] + ax.U.x * m[1] + ax.F.x * m[2]), k * (ax.R.y * m[0] + ax.U.y * m[1] + ax.F.y * m[2]), k * (ax.R.z * m[0] + ax.U.z * m[1] + ax.F.z * m[2])]; // a corner's normal in the world, k turns it towards the eye
+    const dist = []; let fi = -1; const CN = smoothNormals(M), lit = (m) => (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs((ax.R.x * m[0] + ax.U.x * m[1] + ax.F.x * m[2]) * L.x + (ax.R.y * m[0] + ax.U.y * m[1] + ax.F.y * m[2]) * L.y + (ax.R.z * m[0] + ax.U.z * m[1] + ax.F.z * m[2]) * L.z); // the light at a corner
     for (const [idx, c, par, side] of M.F) {
       fi++;
       const mark = 'ijOI'.includes(c), worn = (k) => [side > 0 && COL[k + 'R'], COL[k]].find((x) => x && x.complete && x.naturalWidth), flag = mark && worn('j'); // the insignia or the flag of that side, once its image has arrived
@@ -2365,7 +2341,7 @@
       const mid = idx.reduce((mm, k) => C.Cartesian3.add(mm, W[k], mm), new C.Cartesian3()); C.Cartesian3.multiplyByScalar(mid, 1 / idx.length, mid);
       C.Cartesian3.normalize(C.Cartesian3.subtract(cp, mid, v), v); C.Cartesian3.normalize(C.Cartesian3.add(L, v, hv), hv);
       if (mark && C.Cartesian3.dot(n, v) * MARKSIDE > 0) continue; // a mark is paint on one side of its plate: seen from the other side it is not there
-      faces.push({ idx, c, im, lum: (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs(C.Cartesian3.dot(n, L)), sp: Math.abs(C.Cartesian3.dot(n, hv)) ** 40, lums: CN[fi].map((m) => metal(world(m, C.Cartesian3.dot(n, v) < 0 ? -1 : 1), Lv, [v.x, v.y, v.z], Uv, real)), d: (dist[fi] = par != null && dist[par] != null ? dist[par] : C.Cartesian3.distance(cp, mid)), o: fi });
+      faces.push({ idx, c, im, lum: (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs(C.Cartesian3.dot(n, L)), sp: Math.abs(C.Cartesian3.dot(n, hv)) ** 40, lums: CN[fi].map(lit), d: (dist[fi] = par != null && dist[par] != null ? dist[par] : C.Cartesian3.distance(cp, mid)), o: fi });
     }
     faces.sort((x, y) => y.d - x.d || x.o - y.o); // far to near; a detail right after the face it lies on
     g.save(); g.lineJoin = 'round'; g.lineWidth = 0.8;
@@ -2377,11 +2353,15 @@
       let y0 = Infinity, y1 = -Infinity;
       g.beginPath(); f.idx.forEach((k, q) => { const p = S[k]; if (q) g.lineTo(p.x, p.y); else g.moveTo(p.x, p.y); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }); g.closePath();
       const base = COL[f.c] || '#cccccc';
-      if (!white && !'egm'.includes(f.c)) { gouraud(g, f.idx.map((k) => S[k]), f.lums, base); continue; } // polished metal, smooth across its faces
       if (white) g.fillStyle = '#fff';
       else if (f.c === 'e' || f.c === 'm') g.fillStyle = base;
+      else if (f.c !== 'g') { // the light runs across the face from its darkest corner to its brightest, as the corners' own light says: neighbouring faces meet in the same tone, so no edge shows
+        let lo = 0, hi = 0; f.lums.forEach((l, q) => { if (l < f.lums[lo]) lo = q; if (l > f.lums[hi]) hi = q; }); const A = S[f.idx[lo]], B = S[f.idx[hi]];
+        if (f.lums[hi] - f.lums[lo] < 0.03 || Math.hypot(B.x - A.x, B.y - A.y) < 1) g.fillStyle = shade(base, (f.lums[lo] + f.lums[hi]) / 2);
+        else { const gr = g.createLinearGradient(A.x, A.y, B.x, B.y); gr.addColorStop(0, shade(base, f.lums[lo])); gr.addColorStop(1, shade(base, f.lums[hi])); g.fillStyle = gr; } }
       else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } g.fillStyle = gr; } // the glass keeps its sheen
       g.fill(); g.strokeStyle = g.fillStyle; g.stroke(); // the face's own paint over its rim: no edge shows, and no gap opens between faces
+      if (!white && f.c !== 'e' && f.c !== 'm' && f.sp > 0.04) { g.fillStyle = `rgba(255,255,255,${Math.min(0.8, f.sp * 0.9).toFixed(3)})`; g.fill(); } // the gloss
     }
     g.restore();
   }
@@ -2654,10 +2634,9 @@
   // ---------- Controls ----------
   // Gamepad, Xbox 360 layout by default (browsers report XInput pads in the 'standard' mapping):
   // left stick steers, right stick aims; A fire · B bomb · X barrel roll · Y loop · LB / RB turbo − / + · LT stop · RT turbo burst
-  // Back controls · Start pause · L3 turn back · R3 camera · D-pad ↑ climb · ↓ land · ← race item · → take off
   // XInput pad, standard layout. Buttons that stand for a key: A turbo burst · B turn back · X barrel roll · Y loop · LB race item · RB bomb · RT fire with auto-aim (held: charge)
-  // Start pause · L3 stop · d-pad up take off, down land, left / right turbo. By hand below: LT fire where it points, Back the options menu, R3 lock-on or free aim, the right stick.
-  const PAD = ['e', 'f', 'r', 'x', null, null, null, 'b', null, 'enter', 'q', null, 'c', 'z', 'shift', ' ']; // 'shift' stands for the left Shift: turbo down
+  // Start pause · L3 and d-pad right stop · d-pad up / down turbo + / − · d-pad left lands, and pressed again takes off. By hand below: LT fire where it points, Back the options menu, R3 lock-on or free aim, the right stick.
+  const PAD = ['e', 'f', 'r', 'x', null, null, null, 'b', null, 'enter', 'q', null, ' ', 'shift', null, 'q']; // 'shift' stands for the left Shift: turbo down; the d-pad's left is read by hand (readPad)
   const padPrev = [], pad = { x: 0, y: 0, on: false, free: false, flick: false, menu: false, navT: 0, el: null };
   let padLock = null; // the enemy the right stick picked: the auto-aim fires at it
   const LOCKABLE = ['enemy', 'boss', 'airliner', 'aa', 'octo', 'ship'];
@@ -2732,6 +2711,7 @@
       if (down(4) && down(5)) { if (!pad.combo) { pad.combo = true; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'y' })); } } // both bumpers together: first or third person
       else { for (const [i, key] of [[4, 'u'], [5, 'v']]) if (padPrev[i] && !down(i) && !pad.combo) { document.dispatchEvent(new KeyboardEvent('keydown', { key })); document.dispatchEvent(new KeyboardEvent('keyup', { key })); } // alone, a bumper acts as it is let go (LB the race item, RB the bomb): pressed, it could still become the pair
         if (!down(4) && !down(5)) pad.combo = false; }
+      if (hit(14)) for (const type of ['keydown', 'keyup']) document.dispatchEvent(new KeyboardEvent(type, { key: A && A.ship && landing ? 'c' : 'z' })); // d-pad left: Z lands, pressed again C takes off
       if (hit(6)) trigger(false); // LT: fires where the ship (or the free crosshair) points; held, it charges
       if (!down(6) && padPrev[6]) letGo();
       PAD.forEach((key, i) => {
