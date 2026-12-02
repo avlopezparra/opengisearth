@@ -341,7 +341,7 @@
 
   // ---------- Wikidata facts of a country, a capital or a city, like Wikipedia's infobox; a click on its name, flag or symbol opens them ----------
   const FACTS = {
-    country: [['capital', 'Capital', 'P36'], ['pop', 'Población', 'P1082'], ['area', 'Superficie', 'P2046'], ['currency', 'Moneda', 'P38'], ['lang', 'Idioma oficial', 'P37'], ['religion', 'Religión oficial', 'P3075'], ['worldview', 'Religión o creencia', 'P140'], ['spoken', 'Idioma más hablado', 'P2936'], ['hos', 'Jefe de Estado', 'P35'], ['hog', 'Jefe de Gobierno', 'P6'],
+    country: [['official', 'Nombre oficial', 'P1448'], ['capital', 'Capital', 'P36'], ['pop', 'Población', 'P1082'], ['area', 'Superficie', 'P2046'], ['currency', 'Moneda', 'P38'], ['lang', 'Idioma oficial', 'P37'], ['religion', 'Religión oficial', 'P3075'], ['worldview', 'Religión o creencia', 'P140'], ['spoken', 'Idioma más hablado', 'P2936'], ['hos', 'Jefe de Estado', 'P35'], ['hog', 'Jefe de Gobierno', 'P6'],
       ['gov', 'Forma de gobierno', 'P122'], ['gdp', 'PIB nominal', 'P2131'], ['hdi', 'Índice de desarrollo humano', 'P1081'], ['inception', 'Fundación', 'P571'], ['code', 'Prefijo telefónico', 'P474'], ['tld', 'Dominio de internet', 'P78'], ['cont', 'Continente', 'P30'], ['anthem', 'Himno nacional', 'P85']],
     region: [['country', 'País', 'P17'], ['capital', 'Capital', 'P36'], ['pop', 'Población', 'P1082'], ['area', 'Superficie', 'P2046'], ['hog', 'Gobernador o jefe de gobierno', 'P6'], ['inception', 'Fundación', 'P571'], ['tz', 'Zona horaria', 'P421'], ['web', 'Sitio web', 'P856']],
     place: [['country', 'País', 'P17'], ['admin', 'Región', 'P131'], ['pop', 'Población', 'P1082'], ['area', 'Superficie', 'P2046'], ['elev', 'Altitud', 'P2044'], ['inception', 'Fundación', 'P571'], ['hog', 'Alcalde o jefe de gobierno', 'P6'], ['tz', 'Zona horaria', 'P421'], ['web', 'Sitio web', 'P856']],
@@ -353,14 +353,20 @@
       const facts = FACTS[id.oge];
       // one branch per fact (a UNION), so that multi-valued facts do not multiply each other; the anthem's recording is a qualifier of the country's anthem statement, or comes through the anthem's own item
       const sparql = `SELECT ?k ?v ?vLabel ?when ?pp WHERE { ${facts.map(([k, , p]) => `{ BIND("${k}" AS ?k) wd:${id.q} ${k === 'cont' ? `p:${p}/ps:${p}` : `wdt:${p}`} ?v }`).join(' UNION ')} UNION { BIND("audio" AS ?k) { wd:${id.q} p:P85 ?ast . ?ast pq:P51 ?v } UNION { wd:${id.q} wdt:P85 ?a . ?a wdt:P51 ?v } } ${id.oge === 'country' ? ['hos:P35', 'hog:P6'].map((x) => { const [k, p] = x.split(':'); const all = `wd:${id.q} wdt:${p} ?h . ?h p:P102 ?st . ?st ps:P102 ?pt . OPTIONAL { ?st pq:P580 ?from } OPTIONAL { ?st pq:P582 ?to }`; // every party the leader has belonged to, with its dates
-          return `UNION { BIND("${k}Party" AS ?k) ${all} BIND(?pt AS ?v) BIND(COALESCE(?to, ?from) AS ?when) BIND(IF(BOUND(?to), "past", "now") AS ?pp) } UNION { BIND("${k}Pos" AS ?k) ${all} ?pt wdt:P1387 ?v }`; }).join(' ') : ''} UNION { BIND("flag" AS ?k) wd:${id.q} wdt:P41 ?v } UNION { BIND("arms" AS ?k) wd:${id.q} wdt:P94 ?v } UNION { BIND("banner" AS ?k) wd:${id.q} wdt:P948 ?v } SERVICE wikibase:label { bd:serviceParam wikibase:language "${OGE_LANG},en". } }`;
+          return `UNION { BIND("${k}Party" AS ?k) ${all} BIND(?pt AS ?v) BIND(COALESCE(?to, ?from) AS ?when) BIND(IF(BOUND(?to), "past", "now") AS ?pp) } UNION { BIND("${k}Pos" AS ?k) ${all} ?pt wdt:P1387 ?v }`; }).join(' ') : ''} UNION { BIND("flag" AS ?k) wd:${id.q} wdt:P41 ?v } UNION { BIND("arms" AS ?k) wd:${id.q} wdt:P94 ?v } UNION { BIND("banner" AS ?k) wd:${id.q} wdt:P948 ?v } UNION { BIND("wiki" AS ?k) ?v schema:about wd:${id.q} ; schema:isPartOf <https://${OGE_LANG}.wikipedia.org/> } SERVICE wikibase:label { bd:serviceParam wikibase:language "${OGE_LANG},en". } }`;
       const res = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sparql));
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const rows = (await res.json()).results.bindings, num = (v) => Number(v).toLocaleString(OGE_LANG);
       const fmt = { pop: (v) => num(v), area: (v) => num(v) + ' km²', elev: (v) => num(v) + ' m', gdp: (v) => 'US$ ' + num(Math.round(v)), inception: (v) => String(new Date(v).getUTCFullYear()), hdi: (v) => String(v), web: (v) => v };
+      let offWiki = null; // the official name as the encyclopedia words it ("Chile, oficialmente República de Chile, ..."): Wikidata often has only the short name
+      if (id.oge === 'country') try { const art = rows.find((r) => r.k.value === 'wiki');
+        if (art) { const ex = (await (await fetch(`https://${OGE_LANG}.wikipedia.org/api/rest_v1/page/summary/` + art.v.value.split('/wiki/')[1])).json()).extract || '';
+          const m = /(?:oficialmente|formalmente|officially|formally)(?: (?:llamad[oa]|denominad[oa]|siendo|known as|called))? (?:la |el |the )?([^,;()]+)/i.exec(ex); if (m && m[1].trim().length < 90) offWiki = m[1].trim(); } } catch { /* Wikidata's, then */ }
       const table = [];
       for (const [k, label] of facts) {
-        const vals = [...new Set(rows.filter((r) => r.k.value === k).map((r) => (fmt[k] ? fmt[k](r.v.value) : r.vLabel.value)))].slice(0, fmt[k] ? 1 : 6);
+        const offs = k === 'official' ? rows.filter((r) => r.k.value === k) : null, mine = offs && offs.filter((r) => r.v['xml:lang'] === OGE_LANG); // the official name: in the interface's language, or as the country writes it
+        const vals = offs && offWiki ? [offWiki] : offs ? [...new Set((mine.length ? mine : offs).map((r) => r.v.value + (mine.length ? '' : ` (${r.v['xml:lang']})`)))].slice(0, 2)
+          : [...new Set(rows.filter((r) => r.k.value === k).map((r) => (fmt[k] ? fmt[k](r.v.value) : r.vLabel.value)))].slice(0, fmt[k] ? 1 : 6);
         const lab = (kk) => [...new Set(rows.filter((r) => r.k.value === kk).map((r) => r.vLabel.value))].slice(0, 2);
         // the leader's current party (or the latest one, if none is current) and the left-right position of every party he or she belonged to
         const parties = rows.filter((r) => r.k.value === k + 'Party'), isIndep = (r) => /independ/i.test(r.vLabel.value);
@@ -844,10 +850,10 @@
   let histWas = null, histPlay = null;
   const bar = Object.assign(document.createElement('div'), { id: 'histBar', hidden: true });
   bar.innerHTML = `<b class="ht">OpenHistoryTimeLine</b><button data-s="-5" title="${T('Retroceder varios años')}">◀◀</button><button data-s="-1" title="${T('Año anterior')}">◀</button>`
-    + `<span class="hy"></span><button data-s="1" title="${T('Año siguiente')}">▶</button><button data-s="5" title="${T('Avanzar varios años')}">▶▶</button>`
+    + `<span class="hy"></span><span class="hl" hidden>${T('Cargando…')}</span><button data-s="1" title="${T('Año siguiente')}">▶</button><button data-s="5" title="${T('Avanzar varios años')}">▶▶</button>`
     + `<button class="hp" title="${T('Reproducir: avanza solo')}">${T('Reproducir')}</button><input class="hr" type="range" min="1" step="1"><button class="hx" title="${T('Salir de OpenHistoryTimeLine')}">✕</button>`;
   viewer.container.appendChild(bar);
-  const hy = bar.querySelector('.hy'), hr = bar.querySelector('.hr'), hp = bar.querySelector('.hp');
+  const hy = bar.querySelector('.hy'), hr = bar.querySelector('.hr'), hp = bar.querySelector('.hp'), hl = bar.querySelector('.hl'), busy = (on) => { hl.hidden = !on; };
   const showYear = () => { hr.max = sel.options.length - 1; hr.value = Math.max(1, sel.selectedIndex); hy.textContent = sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '—'; };
   bar.querySelectorAll('[data-s]').forEach((b) => (b.onclick = () => pick(Math.max(1, sel.selectedIndex + +b.dataset.s))));
   hr.oninput = () => pick(+hr.value);
@@ -859,7 +865,7 @@
   sel.addEventListener('change', showYear);
   function historyMode(on) {
     document.body.classList.toggle('history-mode', on); bar.hidden = !on;
-    const flip = (id, v) => { const c = $(id); if (c && c.checked !== v) { c.checked = v; c.dispatchEvent(new Event('change')); } };
+    const flip = (id, v) => { const c = $(id); if (c && c.checked !== v) { c.checked = v; OGE.layerTemp = true; c.dispatchEvent(new Event('change')); OGE.layerTemp = false; } }; // the timeline's own switching is not saved
     if (on) {
       histWas = Object.fromEntries([...MODERN, 'fillHistory', 'histLines'].map((id) => [id, !!($(id) && $(id).checked)])); // the user's layers, given back on leaving
       for (const id of MODERN) flip(id, false);
@@ -871,6 +877,7 @@
       if (histPlay) hp.onclick();
       if (histWas) for (const [id, v] of Object.entries(histWas)) flip(id, v);
       histWas = null;
+      if (sel.selectedIndex > 0) { sel.selectedIndex = 0; sel.dispatchEvent(new Event('change')); } // the historical names go with it
       flip('fillHistory', false); flip('histLines', false); // closing the timeline always takes its countries and borders off the map, even if they were on before or the page was reloaded with it open
     }
     showYear();
@@ -879,15 +886,22 @@
   bar.querySelector('.hx').onclick = () => historyMode(false);
   $('histBtn').onclick = () => historyMode(!document.body.classList.contains('history-mode'));
   if (new URLSearchParams(location.search).has('history')) setTimeout(() => historyMode(true), 1200); // opengisearth.com/history opens it directly
+  const hbCache = new Map(); // year -> its GeoJSON on the way: the next years are fetched ahead while one is on the map, so stepping or playing through them does not wait
+  const hbGet = (y) => {
+    if (!hbCache.has(y)) hbCache.set(y, fetch(`https://raw.githubusercontent.com/${HB}/master/geojson/world_${+y < 0 ? 'bc' + -y : y}.geojson`, { cache: 'no-cache' }) // always ask for the current version
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch((e) => { hbCache.delete(y); throw e; }));
+    while (hbCache.size > 8) hbCache.delete(hbCache.keys().next().value); // the oldest go: a few years are enough
+    return hbCache.get(y);
+  };
+  const hbAhead = () => { for (let k = 1; k <= 3; k++) { const o = sel.options[sel.selectedIndex + k]; if (o && o.value) hbGet(o.value).catch(() => {}); } }; // the three years after the one on screen
   sel.addEventListener('change', async () => {
     const y = sel.value, mine = ++token;
-    clearHist();
+    clearHist(); busy(!!y);
     if (!y) return;
     OGE.toast('Cargando el mapa histórico…');
     try {
-      const res = await fetch(`https://raw.githubusercontent.com/${HB}/master/geojson/world_${+y < 0 ? 'bc' + -y : y}.geojson`, { cache: 'no-cache' }); // always ask for the current version
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const gj = await res.json();
+      const gj = await hbGet(y);
+      await new Promise((r) => setTimeout(r, 30)); // the notice is painted before the borders are built (that holds the page a moment)
       if (mine !== token) return; // another year was chosen meanwhile
       const PINK = C.Color.fromCssColorString('#ff80ab'), inst = [], labels = new C.BillboardCollection();
       for (const f of gj.features) {
@@ -910,8 +924,9 @@
       viewer.scene.preRender.addEventListener(tick);
       hist = { lines: viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance() })), labels: viewer.scene.primitives.add(labels), tick, gj };
       syncHistFill(); viewer.creditDisplay.addStaticCredit(HB_CREDIT);
+      const drawn = () => { if (mine !== token) return; if (hist && hist.lines.ready) busy(false); else setTimeout(drawn, 150); }; drawn(); hbAhead(); // the lines are built in the background: «loading» stays until they are on the map
       OGE.toast(`Mapa histórico de ${sel.selectedOptions[0].textContent}: ${gj.features.length} territorios. Los nombres vienen en inglés. ${T('Fuente: historical-basemaps, de André Ourednik (GPL-3.0).')}`);
-    } catch (e) { OGE.toast('No se pudo cargar el mapa histórico: ' + e.message, true); }
+    } catch (e) { if (mine === token) busy(false); OGE.toast('No se pudo cargar el mapa histórico: ' + e.message, true); }
   });
 
   // ---------- Subnational boundaries (states, provinces, regions) as blue lines, like Google Earth ----------

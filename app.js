@@ -9,6 +9,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
 
   // The Layers checkboxes remember their state between sessions (restored before each module reads them).
   if (matchMedia('(pointer: coarse)').matches && !localStorage.getItem('oge.fix.satsPhone')) { localStorage.removeItem('oge.ui.layerSats'); localStorage.setItem('oge.fix.satsPhone', '1'); } // phones: satellites off (left on by earlier versions)
+  if (!localStorage.getItem('oge.fix.namesOn')) { for (const k of ['borders', 'layerNames', 'layerFlags']) localStorage.removeItem('oge.ui.' + k); localStorage.setItem('oge.fix.namesOn', '1'); } // once: the game used to leave these saved as off
   if (!localStorage.getItem('oge.fix.liveOff')) { localStorage.removeItem('oge.ui.layerSats'); localStorage.removeItem('oge.ui.layerPlanes'); localStorage.setItem('oge.fix.liveOff', '1'); }
   // Another world instead of the Earth (?body=moon or ?body=mars): NASA Solar System Treks imagery on the globe; the Earth's layers stay off and are not saved.
   const BODIES = {
@@ -25,7 +26,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
     if (BODY && c.id !== 'layerMinimap') { if (c.type === 'checkbox') c.checked = false; c.disabled = true; return; } // the minimap serves every world
     const key = 'oge.ui.' + c.id, saved = localStorage.getItem(key);
     if (saved !== null) { if (c.type === 'checkbox') c.checked = saved === '1'; else c.value = saved; }
-    c.addEventListener('change', () => localStorage.setItem(key, c.type === 'checkbox' ? (c.checked ? '1' : '0') : c.value));
+    c.addEventListener('change', () => { if (!OGE.layerTemp) localStorage.setItem(key, c.type === 'checkbox' ? (c.checked ? '1' : '0') : c.value); }); // OGE.layerTemp: switched for a while by the game or the timeline, not by the user
   });
 
   // Layers that can slow the app down: marked "pesada", they ask before switching on, and one button switches them all off

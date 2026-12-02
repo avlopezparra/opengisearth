@@ -95,7 +95,7 @@ dialog [hidden] { display: none; }
 #tableBody tr.click { cursor: pointer; }
 #tableBody tr.click:hover { background: rgba(255, 255, 255, .08); }
 #tableBody canvas { width: 100%; background: #1e1e22; border-radius: 4px; }
-#credits { margin-top: 14px; border-top: 1px solid #555; padding-top: 8px; } #credits a { color: #9cf; }
+#credits { margin: 0 0 10px; border-bottom: 1px solid #555; padding-bottom: 8px; } /* first in the side panel */ #credits a { color: #9cf; }
 #credits a.donate { color: #fff; background: #e08a1e; text-decoration: none; display: inline-block; margin-top: 6px; }
 
 /* Phones: the panel slides over the map instead of taking half the screen; the bars use the full width. */
@@ -306,6 +306,8 @@ body.flying #flyBtns.touch { display: grid; grid-template-columns: auto 48px 48p
 #histBar .ht { color: #1c7fc2; white-space: nowrap; }
 #histBar .hy { min-width: 7em; text-align: center; font-size: 22px; font-weight: 700; color: #0b3d6b; }
 #histBar .hr { flex: 1; min-width: 80px; }
+#histBar .hl { color: #c45a00; font-weight: 700; white-space: nowrap; animation: histBusy .8s ease-in-out infinite alternate; } /* while a year's map loads */
+@keyframes histBusy { to { opacity: .35; } }
 #histBar button { padding: 4px 9px; }
 body.history-mode .cesium-viewer-bottom { display: none; }
 @media (max-width: 700px) { #histBar { flex-wrap: wrap; bottom: 8px; } #histBar .ht { width: 100%; text-align: center; } }

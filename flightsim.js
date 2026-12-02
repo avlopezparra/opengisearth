@@ -982,11 +982,13 @@
     if (A.ship && OGE.minimap.open) OGE.minimap.open(); // every world has its map
     arcade = !!A.ship && !!useArcade;
     autoOn = !arcade || OGE.body ? [] : ['layerSats', ...(window.__TAURI__ ? ['layerPlanes'] : []), ...(localStorage.getItem('oge.flyClouds') !== '0' ? ['layerClouds'] : [])].filter((id) => $(id) && !$(id).checked); // for this flight only: nearby satellites, region names to find the way, live aircraft (desktop)
+    OGE.layerTemp = true; // what the flight switches on or off for itself is not saved as the user's choice
     if (autoOn.includes('layerSats') && $('layerSatsNear')) { $('layerSatsNear').checked = true; $('layerSatsNear').dispatchEvent(new Event('change')); } // only the nearby ones: light
     for (const id of autoOn) { $(id).checked = true; $(id).dispatchEvent(new Event('change')); }
     syncWx(); // rain, snow and storms: those of the place in the game, none in the free flight, unless the pilot chose otherwise
     autoOff = !arcade ? [] : ['layerRegionNames', 'layerFlags', 'layerFlagsDep', ...(localStorage.getItem('oge.flyClouds') === '0' ? ['layerClouds'] : [])].filter((id) => $(id) && $(id).checked); // the atlas labels and flags confuse in the game: off for the flight
     for (const id of autoOff) { $(id).checked = false; $(id).dispatchEvent(new Event('change')); } // live satellites and aircraft join the arcade
+    OGE.layerTemp = false;
     if (!document.body.classList.contains('noside')) { sideWas = true; OGE.hideSide(true); } // more room for the flight; it comes back afterwards
     stopped = false;
     if (arcade && !airports && !airBusy && !OGE.body) { airBusy = true; fetch(NE + '10m_cultural/ne_10m_airports.shp').then((r) => r.arrayBuffer()).then((b) => { airports = shp.parseShp(b).filter((g) => g && g.type === 'Point').map((g) => g.coordinates); }).catch(() => {}).finally(() => { airBusy = false; }); } // 25 KB: only the points
@@ -1974,8 +1976,8 @@
   let sideWas = false;
   function stop(msg, error) {
     if (sideWas) { sideWas = false; OGE.hideSide(false); }
-    for (const id of autoOn) { $(id).checked = false; $(id).dispatchEvent(new Event('change')); } autoOn = [];
-    for (const id of autoOff) { $(id).checked = true; $(id).dispatchEvent(new Event('change')); } autoOff = [];
+    OGE.layerTemp = true; for (const id of autoOn) { $(id).checked = false; $(id).dispatchEvent(new Event('change')); } autoOn = [];
+    for (const id of autoOff) { $(id).checked = true; $(id).dispatchEvent(new Event('change')); } autoOff = []; OGE.layerTemp = false;
     engineHum(0); scene.globe.maximumScreenSpaceError = 2; OGE.fxForce = false; OGE.fxPick = null; if (!matchMedia('(pointer: coarse)').matches) fsSet(false);
     on = false; if (race && race.vBase) A.vMax = race.vBase; race = null; raceLimits(); raceTrail(); if (cup && !cup.pending) cup = null; if (msg && adv) { adv = null; advShape = null; } tut = null; // a crash ends the stage
     music(false); atlasMusic();
