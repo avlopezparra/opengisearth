@@ -2409,7 +2409,7 @@
     } else if (k === 'face') { // the stone face: its mouth opens when it spits
       const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); // wide open for most of a second, then it shuts
       dm(faceMesh(gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#f0c648', d: '#8f6410', s: '#ffe690', e: col, m: gape > 0.05 ? col : '#2a1c04' }, white, sc, null);
-    } else if (k === 'hive') dm(HIVE, foeAxes(o.p, Math.sin(t) * 0.5), { h: '#e8ad2a', s: '#c98a00', d: '#6e4a00', m: escortsUp(o) >= 2 ? '#7a5200' : '#ff2d55' }, white, sc * 0.85, col); // the core shows red when it can be hurt
+    } else if (k === 'hive') dm(HIVE, foeAxes(o.p, Math.sin(t) * 0.5), { h: '#ffd24a', s: '#f0a81c', d: '#c88a14', m: escortsUp(o) >= 2 ? '#9a6a10' : '#ff2d55' }, white, sc * 0.85, col); // the core shows red when it can be hurt
     else if (k === 'beacon') {
       const ang = t * (o.rage ? 6 : 1.5), ly = y - R * 1.2; g.save(); g.shadowBlur = 0; g.fillStyle = o.rage ? 'rgba(255,60,60,.35)' : 'rgba(255,240,150,.3)';
       for (const a of [ang, ang + Math.PI]) { g.beginPath(); g.moveTo(x, ly); g.arc(x, ly, R * 3, a - 0.18, a + 0.18); g.closePath(); g.fill(); } g.restore(); // the sweeping beams of its lamp
