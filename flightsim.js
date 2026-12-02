@@ -2306,12 +2306,23 @@
     if (!lit[key]) { const cv = Object.assign(document.createElement('canvas'), { width: im.naturalWidth, height: im.naturalHeight }), x = cv.getContext('2d'), k = key / 10; x.drawImage(im, 0, 0, cv.width, cv.height); x.globalCompositeOperation = 'source-atop'; x.fillStyle = k < 1 ? `rgba(0,0,0,${((1 - k) * 0.85).toFixed(2)})` : `rgba(255,255,255,${((k - 1) * 0.5).toFixed(2)})`; x.fillRect(0, 0, cv.width, cv.height); lit[key] = cv; }
     return lit[key]; };
   // Draws a mesh placed with axes { P, F, R, U }: far faces first, each one lit, shaded from top to bottom and with a glossy highlight where it catches the light.
+  // Smooth shading (Gouraud, as the consoles of that time did): each corner of a face gets the normal of the faces of its own part that meet there at less than
+  // some 45 degrees, found by position (faces that do not share their points still blend). Kept on the mesh; a mesh rebuilt every frame gets it again.
+  const smoothNormals = (M) => {
+    if (M.cn) return M.cn;
+    const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]], cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], un = (p) => { const l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; };
+    const fn = M.F.map(([idx]) => un(cr(sub(M.V[idx[1]], M.V[idx[0]]), sub(M.V[idx[2]], M.V[idx[0]])))), key = (p) => Math.round(p[0] * 50) + ',' + Math.round(p[1] * 50) + ',' + Math.round(p[2] * 50), at = new Map();
+    M.F.forEach(([idx], fi) => { for (const k of idx) { const kk = key(M.V[k]); if (!at.has(kk)) at.set(kk, []); at.get(kk).push(fi); } });
+    return (M.cn = M.F.map(([idx, c], fi) => idx.map((k) => { const n0 = fn[fi], s = [0, 0, 0];
+      for (const o of at.get(key(M.V[k]))) { if (M.F[o][1] !== c) continue; const d = n0[0] * fn[o][0] + n0[1] * fn[o][1] + n0[2] * fn[o][2]; if (Math.abs(d) < 0.7) continue; const sg = d < 0 ? -1 : 1; s[0] += fn[o][0] * sg; s[1] += fn[o][1] * sg; s[2] += fn[o][2] * sg; } // faces wound the other way count turned over
+      return un(s); })));
+  };
   function drawMesh(M, ax, COL, white = false, scale = 1, aura = null, real = false) { // real: harder light (ships, satellites). aura is no longer drawn: the solids have no outline
     const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, cam = viewer.camera, cp = cam.positionWC;
     const W = M.V.map(([x, y, z]) => shipPoint(ax, x * scale, y * scale, z * scale)), S = W.map((p) => toWin(scene, p));
     const L = C.Cartesian3.normalize(new C.Cartesian3(cam.upWC.x * 0.75 - cam.directionWC.x * 0.6 - cam.rightWC.x * 0.25, cam.upWC.y * 0.75 - cam.directionWC.y * 0.6 - cam.rightWC.y * 0.25, cam.upWC.z * 0.75 - cam.directionWC.z * 0.6 - cam.rightWC.z * 0.25), new C.Cartesian3());
     const a = new C.Cartesian3(), b = new C.Cartesian3(), n = new C.Cartesian3(), v = new C.Cartesian3(), hv = new C.Cartesian3(), faces = [];
-    const dist = []; let fi = -1;
+    const dist = []; let fi = -1; const CN = smoothNormals(M), lit = (m) => (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs((ax.R.x * m[0] + ax.U.x * m[1] + ax.F.x * m[2]) * L.x + (ax.R.y * m[0] + ax.U.y * m[1] + ax.F.y * m[2]) * L.y + (ax.R.z * m[0] + ax.U.z * m[1] + ax.F.z * m[2]) * L.z); // the light at a corner
     for (const [idx, c, par, side] of M.F) {
       fi++;
       const mark = 'ijOI'.includes(c), worn = (k) => [side > 0 && COL[k + 'R'], COL[k]].find((x) => x && x.complete && x.naturalWidth), flag = mark && worn('j'); // the insignia or the flag of that side, once its image has arrived
@@ -2324,7 +2335,7 @@
       const mid = idx.reduce((mm, k) => C.Cartesian3.add(mm, W[k], mm), new C.Cartesian3()); C.Cartesian3.multiplyByScalar(mid, 1 / idx.length, mid);
       C.Cartesian3.normalize(C.Cartesian3.subtract(cp, mid, v), v); C.Cartesian3.normalize(C.Cartesian3.add(L, v, hv), hv);
       if (mark && C.Cartesian3.dot(n, v) * MARKSIDE > 0) continue; // a mark is paint on one side of its plate: seen from the other side it is not there
-      faces.push({ idx, c, im, lum: (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs(C.Cartesian3.dot(n, L)), sp: Math.abs(C.Cartesian3.dot(n, hv)) ** 40, d: (dist[fi] = par != null && dist[par] != null ? dist[par] : C.Cartesian3.distance(cp, mid)), o: fi });
+      faces.push({ idx, c, im, lum: (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs(C.Cartesian3.dot(n, L)), sp: Math.abs(C.Cartesian3.dot(n, hv)) ** 40, lums: CN[fi].map(lit), d: (dist[fi] = par != null && dist[par] != null ? dist[par] : C.Cartesian3.distance(cp, mid)), o: fi });
     }
     faces.sort((x, y) => y.d - x.d || x.o - y.o); // far to near; a detail right after the face it lies on
     g.save(); g.lineJoin = 'round'; g.lineWidth = 0.8;
@@ -2338,7 +2349,10 @@
       const base = COL[f.c] || '#cccccc';
       if (white) g.fillStyle = '#fff';
       else if (f.c === 'e' || f.c === 'm') g.fillStyle = base;
-      else if (f.c !== 'g') g.fillStyle = shade(base, f.lum); // flat shading, one tone per face as in the consoles of that time: a gradient on each face drew a line where a dark bottom met the next face's light top
+      else if (f.c !== 'g') { // the light runs across the face from its darkest corner to its brightest, as the corners' own light says: neighbouring faces meet in the same tone, so no edge shows
+        let lo = 0, hi = 0; f.lums.forEach((l, q) => { if (l < f.lums[lo]) lo = q; if (l > f.lums[hi]) hi = q; }); const A = S[f.idx[lo]], B = S[f.idx[hi]];
+        if (f.lums[hi] - f.lums[lo] < 0.03 || Math.hypot(B.x - A.x, B.y - A.y) < 1) g.fillStyle = shade(base, (f.lums[lo] + f.lums[hi]) / 2);
+        else { const gr = g.createLinearGradient(A.x, A.y, B.x, B.y); gr.addColorStop(0, shade(base, f.lums[lo])); gr.addColorStop(1, shade(base, f.lums[hi])); g.fillStyle = gr; } }
       else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } g.fillStyle = gr; } // the glass keeps its sheen
       g.fill(); g.strokeStyle = g.fillStyle; g.stroke(); // the face's own paint over its rim: no edge shows, and no gap opens between faces
       if (!white && f.c !== 'e' && f.c !== 'm' && f.sp > 0.04) { g.fillStyle = `rgba(255,255,255,${Math.min(0.8, f.sp * 0.9).toFixed(3)})`; g.fill(); } // the gloss
@@ -2647,6 +2661,7 @@
     const k = e.key.toLowerCase(), dir = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[k];
     if (typing && k !== 'arrowup' && k !== 'arrowdown') return; // a text field keeps its letters, its Space and its left and right arrows
     const els = [...root.querySelectorAll('button, select, input, textarea, a.btn')].filter((x) => !x.disabled && x.offsetParent && x.type !== 'hidden'), cur = els.includes(a) ? a : null;
+    if (k === 'enter' && !dlg) return; // in the pause menu Enter is the way out, whatever button has the focus
     if (k === ' ' || k === 'enter') { if (cur && !typing && (cur.tagName === 'BUTTON' || cur.tagName === 'A' || cur.type === 'checkbox' || cur.type === 'radio')) { e.preventDefault(); e.stopImmediatePropagation(); cur.click(); } return; }
     if (!dir) return;
     e.preventDefault(); e.stopImmediatePropagation(); // the flight under the menu does not get them
@@ -2658,7 +2673,8 @@
       if (main > 2 && main + side * 2 < bs) { bs = main + side * 2; best = x; } }
     if (best) padFocus(best);
   }, true);
-  function padUI(dlg, hit, lx, ly) { // the pad in a menu or a dialog: d-pad or left stick move the focus (left / right change a list or a number), A presses, B or Back close
+  function padUI(dlg, hit, lx, ly) {
+    if (!dlg && hit(9)) { padFocus(null); return resumeFlight(); } // Start leaves the pause menu, as Enter does // the pad in a menu or a dialog: d-pad or left stick move the focus (left / right change a list or a number), A presses, B or Back close
     const els = [...(dlg || (desk() ? $('flyPause') : $('flyExtra'))).querySelectorAll('button, select, input, textarea')].filter((e) => !e.disabled && e.offsetParent), now = performance.now();
     const tilt = now > pad.navT, dir = (i, v) => hit(i) || (tilt && v), up = dir(12, ly < -0.6), dn = dir(13, ly > 0.6), lf = dir(14, lx < -0.6), rt = dir(15, lx > 0.6);
     if (up || dn || lf || rt) pad.navT = now + 220; // a held stick steps four times a second
