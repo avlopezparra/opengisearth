@@ -2062,7 +2062,7 @@
   // Low-poly meshes of our own: x right, y up, z forward (about 100 units across). poly() adds a face, sym() adds it and its mirror,
   // hull() a faceted body from rings [z, half-width, height above, depth below]. Face letters pick the colour: h light hull, d dark hull, s skin, w accent, g glass, e glow, m mouth.
   const meshOf = (build) => {
-    const V = [], F = [];
+    const V = [], F = [], S = new Set(); // S: the faces of closed solids (boxes), never seen from behind
     const poly = (c, ...pts) => F.push([pts.map((p) => V.push(p) - 1), c]) - 1; // returns the face's index
     const on = (par, c, ...pts) => { F.push([pts.map((p) => V.push(p) - 1), c, par]); }; // a detail lying on face par: drawn right after it
     const sym = (c, ...pts) => { poly(c, ...pts); poly(c, ...pts.map(([x, y, z]) => [-x, y, z])); };
@@ -2073,8 +2073,8 @@
       for (let r = 0; r + 1 < R.length; r++) for (let k = 0; k < n; k++) poly(col(k), R[r][k], R[r + 1][k], R[r + 1][(k + 1) % n], R[r][(k + 1) % n]);
       poly(cap, ...R[R.length - 1]);
     };
-    build({ poly, sym, hull, on });
-    return { V, F };
+    build({ poly, sym, hull, on, solid: (...i) => i.forEach((k) => S.add(k)) });
+    return { V, F, S };
   };
   const canopy = (m, zf, zb, y, hgt, wd) => { const top = [0, y + hgt, (zf + zb) / 2 - 2], l = [-wd, y + hgt * 0.55, zb], r = [wd, y + hgt * 0.55, zb]; m.poly('g', [0, y, zf], l, top); m.poly('g', [0, y, zf], top, r); m.poly('g', l, r, top); };
   const SHIPS = { // tip: where the lasers leave (right wing; the left one is mirrored) · tail: where the engine flame is
@@ -2180,8 +2180,9 @@
   };
   const ballAt = (m, cx, cy, cz, r, cols) => lathe(m, [[cy + r, 1], [cy + r * 0.5, r * 0.87], [cy - r * 0.5, r * 0.87], [cy - r, 1]], 6, cols, cx, cz);
   const boxM = (m, x0, y0, z0, x1, y1, z1, c = 'hsd') => { // a box: c is the colour of its front and top, of its sides, and of its back and bottom
-    m.poly(c[0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]); m.poly(c[2], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]); m.poly(c[1], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]);
-    m.poly(c[1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]); m.poly(c[0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]); m.poly(c[2], [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]);
+    const f = [m.poly(c[0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]), m.poly(c[2], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]), m.poly(c[1], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]),
+      m.poly(c[1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]), m.poly(c[0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]), m.poly(c[2], [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1])];
+    if (m.solid) m.solid(...f); // its far side is not drawn: the painter's order cannot then lay it over a part in front
   };
   const WARSHIP = meshOf((m) => { m.hull(62, [[34, 9, 7, 6], [-40, 12, 7, 6], [-58, 9, 7, 5]], 6, 'e'); // the hull, bow forward
     boxM(m, -6, 7, -26, 6, 19, 4); boxM(m, -3, 19, -18, 3, 28, -10, 'ddd'); boxM(m, -0.8, 19, -4, 0.8, 38, -2, 'ddd'); // the bridge, the funnel, the mast
@@ -2323,11 +2324,21 @@
       for (const o of at.get(key(M.V[k]))) { if (M.F[o][1] !== c) continue; const d = n0[0] * fn[o][0] + n0[1] * fn[o][1] + n0[2] * fn[o][2]; if (Math.abs(d) < 0.7) continue; const sg = d < 0 ? -1 : 1; s[0] += fn[o][0] * sg; s[1] += fn[o][1] * sg; s[2] += fn[o][2] * sg; } // faces wound the other way count turned over
       return un(s); })));
   };
+  // Rough stone, made once: grains, pits and a few cracks around a light grey, multiplied into a face's colour
+  const STONE = (() => { const N = 96, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), x = cv.getContext('2d'), im = x.createImageData(N, N); let sd = 7; const rnd = () => { sd = (sd + 0x6d2b79f5) | 0; let q = Math.imul(sd ^ (sd >>> 15), 1 | sd); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; }; // mulberry32: the same stone every time
+    const val = new Float32Array(N * N); for (const [cell, amp] of [[24, 50], [12, 34], [6, 22], [2, 14]]) { const G = Array.from({ length: (N / cell + 1) ** 2 }, rnd), w = N / cell + 1; // value noise in four octaves, wrapping at the edges
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const gx = i / cell, gy = j / cell, x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0, at = (a, b) => G[(b % (w - 1)) * w + (a % (w - 1))], sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+        val[j * N + i] += amp * ((at(x0, y0) * (1 - sx) + at(x0 + 1, y0) * sx) * (1 - sy) + (at(x0, y0 + 1) * (1 - sx) + at(x0 + 1, y0 + 1) * sx) * sy - 0.5); } }
+    for (let k = 0; k < N * N; k++) { const v = 228 + val[k] + (rnd() - 0.5) * 30 - (rnd() < 0.03 ? 50 : 0); im.data[k * 4] = im.data[k * 4 + 1] = im.data[k * 4 + 2] = Math.max(0, Math.min(255, v)); im.data[k * 4 + 3] = 255; }
+    x.putImageData(im, 0, 0); x.strokeStyle = 'rgba(40,34,28,.5)'; x.lineWidth = 1.3; // cracks: short broken walks
+    for (let c = 0; c < 3; c++) { let px = rnd() * N, py = rnd() * N, a = rnd() * 6.3; x.beginPath(); x.moveTo(px, py); for (let s2 = 0; s2 < 9; s2++) { a += (rnd() - 0.5) * 0.7; px += Math.cos(a) * 5; py += Math.sin(a) * 5; x.lineTo(px, py); } x.stroke(); }
+    return cv; })();
   function drawMesh(M, ax, COL, white = false, scale = 1, aura = null, real = false) { // real: harder light (ships, satellites). aura is no longer drawn: the solids have no outline
     const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, cam = viewer.camera, cp = cam.positionWC;
     const W = M.V.map(([x, y, z]) => shipPoint(ax, x * scale, y * scale, z * scale)), S = W.map((p) => toWin(scene, p));
     const L = C.Cartesian3.normalize(new C.Cartesian3(cam.upWC.x * 0.75 - cam.directionWC.x * 0.6 - cam.rightWC.x * 0.25, cam.upWC.y * 0.75 - cam.directionWC.y * 0.6 - cam.rightWC.y * 0.25, cam.upWC.z * 0.75 - cam.directionWC.z * 0.6 - cam.rightWC.z * 0.25), new C.Cartesian3());
     const a = new C.Cartesian3(), b = new C.Cartesian3(), n = new C.Cartesian3(), v = new C.Cartesian3(), hv = new C.Cartesian3(), faces = [];
+    const hand = C.Cartesian3.dot(C.Cartesian3.cross(ax.R, ax.U, new C.Cartesian3()), ax.F) < 0 ? -1 : 1; // these axes may be of either hand (the ship's are left-handed, a foe's are not): it turns the faces' normals over
     const dist = []; let fi = -1; const CN = smoothNormals(M), lit = (m) => (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs((ax.R.x * m[0] + ax.U.x * m[1] + ax.F.x * m[2]) * L.x + (ax.R.y * m[0] + ax.U.y * m[1] + ax.F.y * m[2]) * L.y + (ax.R.z * m[0] + ax.U.z * m[1] + ax.F.z * m[2]) * L.z); // the light at a corner
     for (const [idx, c, par, side] of M.F) {
       fi++;
@@ -2340,7 +2351,8 @@
       C.Cartesian3.normalize(n, n);
       const mid = idx.reduce((mm, k) => C.Cartesian3.add(mm, W[k], mm), new C.Cartesian3()); C.Cartesian3.multiplyByScalar(mid, 1 / idx.length, mid);
       C.Cartesian3.normalize(C.Cartesian3.subtract(cp, mid, v), v); C.Cartesian3.normalize(C.Cartesian3.add(L, v, hv), hv);
-      if (mark && C.Cartesian3.dot(n, v) * MARKSIDE > 0) continue; // a mark is paint on one side of its plate: seen from the other side it is not there
+      if (mark && C.Cartesian3.dot(n, v) * MARKSIDE > 0) continue;
+      if (M.S && M.S.has(fi) && C.Cartesian3.dot(n, v) * hand < 0) continue; // the far side of a box // a mark is paint on one side of its plate: seen from the other side it is not there
       faces.push({ idx, c, im, lum: (real ? 0.3 : 0.45) + (real ? 0.7 : 0.55) * Math.abs(C.Cartesian3.dot(n, L)), sp: Math.abs(C.Cartesian3.dot(n, hv)) ** 40, lums: CN[fi].map(lit), d: (dist[fi] = par != null && dist[par] != null ? dist[par] : C.Cartesian3.distance(cp, mid)), o: fi });
     }
     faces.sort((x, y) => y.d - x.d || x.o - y.o); // far to near; a detail right after the face it lies on
@@ -2361,6 +2373,10 @@
         else { const gr = g.createLinearGradient(A.x, A.y, B.x, B.y); gr.addColorStop(0, shade(base, f.lums[lo])); gr.addColorStop(1, shade(base, f.lums[hi])); g.fillStyle = gr; } }
       else { const gr = g.createLinearGradient(0, y0, 0, y1 + 0.01); { gr.addColorStop(0, '#f4fdff'); gr.addColorStop(0.45, base); gr.addColorStop(1, shade(base, 0.4)); } g.fillStyle = gr; } // the glass keeps its sheen
       g.fill(); g.strokeStyle = g.fillStyle; g.stroke(); // the face's own paint over its rim: no edge shows, and no gap opens between faces
+      if (COL.tex && !white && f.idx.length === 4 && COL.texOn.includes(f.c)) { // a texture stuck to the face: tiles of about 34 units, so that a big face is not one stretched stone
+        const o = S[f.idx[0]], u = S[f.idx[1]], w2 = S[f.idx[3]], V0 = M.V[f.idx[0]], nu = Math.max(1, Math.round(Math.hypot(...M.V[f.idx[1]].map((q, j) => q - V0[j])) / 34)), nv = Math.max(1, Math.round(Math.hypot(...M.V[f.idx[3]].map((q, j) => q - V0[j])) / 34));
+        g.save(); g.clip(); g.shadowBlur = 0; g.shadowColor = 'transparent'; g.globalCompositeOperation = 'multiply'; g.transform(u.x - o.x, u.y - o.y, w2.x - o.x, w2.y - o.y, o.x, o.y);
+        for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) g.drawImage(COL.tex, a / nu, b / nv, 1 / nu + 0.002, 1 / nv + 0.002); g.restore(); }
       if (!white && f.c !== 'e' && f.c !== 'm' && f.sp > 0.04) { g.fillStyle = `rgba(255,255,255,${Math.min(0.8, f.sp * 0.9).toFixed(3)})`; g.fill(); } // the gloss
     }
     g.restore();
@@ -2418,7 +2434,7 @@
     else if (k === 'dragon') dm(dragonMesh(t, now - (o.spat || 0) < 400), foeAxes(o.p, 0.4), { h: '#ff8a3c', s: '#d6451f', d: '#7a1f12', w: '#ffd23a', e: '#fff07a' }, white, sc * 0.95, null);
     else if (k === 'raptor') dm(raptorMesh(t), foeAxes(o.p, Math.sin(t * 0.7) * 0.35), { h: '#4a4f5c', s: '#2f333d', d: '#1a1c22', w: '#e9edf2', e: '#ffc21a', c: '#e0303a' }, white, sc, null);
     else if (k === 'saucer') dm(SAUCER, foeAxes(o.p, t * 1.5), { h: '#e6e9f0', s: '#aeb5c4', d: '#565d70', g: '#7fdcff', e: col }, white, sc * 0.9, col);
-    else if (k === 'golem') dm(golemMesh(t), foeAxes(o.p, Math.sin(t * 0.8) * 0.5), { h: '#b9aa94', s: '#8c7d69', d: '#544a3d', e: col }, white, sc * 0.9, null);
+    else if (k === 'golem') dm(golemMesh(t), foeAxes(o.p, Math.sin(t * 0.8) * 0.5), { h: '#ddd2bf', s: '#b3a691', d: '#7d7162', e: col, tex: STONE, texOn: 'hsd' }, white, sc * 0.9, null);
     else if (k === 'dread') { const lit = (n) => (n <= 3 - (o.stage || 1) ? '#39ff14' : '#1c2a1c'); dm(dreadMesh(open ? 1 : 0), foeAxes(o.p, Math.sin(t * 0.6) * 0.45), { h: '#aeb6c4', s: '#7c8596', d: '#474e5c', e: '#6ee7ff', w: '#59616f', m: open ? (Math.sin(now / 60) > 0 ? '#ff2d55' : '#ffd0d8') : '#141820', a: lit(0), b: lit(1), c: lit(2) }, white, sc, null); }
     else dm(STATION, foeAxes(o.p, Math.sin(t * 0.5) * 0.8), { h: '#dfe5ee', s: '#aab3c2', d: '#5d6678', w: '#2f6fd8', p: '#1f4fa8', m: open ? '#ff2d55' : '#33415c' }, white, sc * 0.9, null); // the orbital station
     if (k === 'crystal' || k === 'hand') { o.wp = o.p; o.wr = o.size * (k === 'hand' ? 0.5 : 0.4); } // the core in its middle, the palm
