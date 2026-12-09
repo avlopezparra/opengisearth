@@ -421,8 +421,11 @@
     golem: { name: 'Gólem de piedra', hp: 50, every: 2400, shots: 3, color: '#ffb347', sway: 0 },
     dread: { name: 'Acorazado', hp: 8, every: 1700, shots: 2, color: '#ff2d55', sway: 1200, weak: true }, // only its reactor can be hurt, while the bow doors are open: 3 hits, 3 more, then 2
     station: { name: 'Estación orbital', hp: 28, every: 1500, shots: 2, color: '#6ee7ff', sway: 600, shield: true }, // its shield opens like the crystal's
+    inca: { name: 'Amaru', hp: 40, every: 1500, shots: 2, color: '#ffc21a', sway: 0, fin: true }, // final bosses of their own, never a capital's
+    medusa: { name: 'Medusa', hp: 45, every: 2200, shots: 3, color: '#7dff6a', sway: 0, fin: true },
+    orochi: { name: 'Yamata no Orochi', hp: 42, every: 1400, shots: 2, color: '#ff2d2d', sway: 800, fin: true },
   };
-  const SOLO = Object.keys(BOSSES).filter((k) => k !== 'hand'); // the hands come with the stone face
+  const SOLO = Object.keys(BOSSES).filter((k) => k !== 'hand' && !BOSSES[k].fin); // the hands come with the stone face
   const bossKind = (name) => SOLO[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % SOLO.length];
   const drawBoss = (o, x, y, R, now) => drawBoss3D(o, x, y, R, now); // every boss is a lit low-poly solid
   function lift(p, kind, size) { // never underground; rings keep a good margin over the terrain so their lower edge can be flown
@@ -1689,9 +1692,9 @@
     'Ultramar': ['GRL', 'FRO', 'BMU', 'PRI', 'ABW', 'CUW', 'CYM', 'NCL', 'PYF', 'GUM'] }; // territories of other countries, a campaign of their own
   // The final boss of each campaign: [name, boss kind, lon, lat]. A creature of the region's legends at a place of its own, played by one of the boss kinds above.
   const ROCKET_FINALS = new Set(['Ave Piasa', 'Camazotz', 'Lusca', 'Tiamat', 'Bakunawa', 'Kraken']); // the final bosses that fire missiles as well
-  const FINALS = { 'Sudamérica': ['Amaru', 'snake', -72.545, -13.163, 1], 'Norteamérica': ['Ave Piasa', 'raptor', -90.19, 38.89, 2], 'Centroamérica': ['Camazotz', 'saucer', -89.623, 17.222, 3], 'Caribe': ['Lusca', 'beacon', -77.5, 24.4, 4],
-    'Europa': ['Medusa', 'face', 24.47, 37.16, 5], 'Magreb': ['Anteo', 'golem', -5.8, 35.78, 6], 'Sahel': ['Bida', 'snake', -7.97, 15.77, 7], 'África subsahariana': ['Mokele-mbembe', 'fortress', 17.15, 1.35, 8], 'África del Sur': ['Adamastor', 'face', 18.47, -34.36, 14],
-    'Medio Oriente': ['Tiamat', 'dragon', 44.42, 32.54, 9], 'Asia central': ['Zhalmauyz Kempir', 'hive', 79.08, 43.35, 10], 'Asia del Sur': ['Makara', 'crystal', 86.09, 19.89, 13], 'Asia oriental': ['Yamata no Orochi', 'snake', 132.75, 35.4, 11],
+  const FINALS = { 'Sudamérica': ['Amaru', 'inca', -72.545, -13.163, 1], 'Norteamérica': ['Ave Piasa', 'raptor', -90.19, 38.89, 2], 'Centroamérica': ['Camazotz', 'saucer', -89.623, 17.222, 3], 'Caribe': ['Lusca', 'beacon', -77.5, 24.4, 4],
+    'Europa': ['Medusa', 'medusa', 25.1, 35.62, 5], 'Magreb': ['Anteo', 'golem', -5.8, 35.78, 6], 'Sahel': ['Bida', 'snake', -7.97, 15.77, 7], 'África subsahariana': ['Mokele-mbembe', 'fortress', 17.15, 1.35, 8], 'África del Sur': ['Adamastor', 'face', 18.47, -34.36, 14],
+    'Medio Oriente': ['Tiamat', 'dragon', 44.42, 32.54, 9], 'Asia central': ['Zhalmauyz Kempir', 'hive', 79.08, 43.35, 10], 'Asia del Sur': ['Makara', 'crystal', 86.09, 19.89, 13], 'Asia oriental': ['Yamata no Orochi', 'orochi', 132.75, 35.4, 11],
     'Sudeste asiático': ['Bakunawa', 'saucer', 124.5, 11.5, 12], 'Oceanía': ['Bunyip', 'golem', 142.0, -34.2, 15], 'Ultramar': ['Kraken', 'hive', -8.0, 63.5, 16] };
   // The adventure has three saved games. The first keeps the keys the game always used; the others add their number to them (SK)
   let advSlot = Math.min(3, Math.max(1, +localStorage.getItem('oge.advSlot') || 1));
@@ -1772,7 +1775,7 @@
     start('ship', true, true, true, false);
     graceT = now + 6000;
     const base = C.Cartesian3.fromDegrees(lon, lat, (scene.globe.getHeight(C.Cartographic.fromDegrees(lon, lat)) || 0) + 6000), hp = Math.ceil(B.hp * 2.5 * DIFF[diff].boss); // far tougher than a capital's boss
-    objs.push({ kind: 'boss', born: now, type, cap: null, fin: true, name: nm, stage: 1, base, p: C.Cartesian3.clone(base), east: C.Cartesian3.normalize(C.Cartesian3.cross(C.Cartesian3.UNIT_Z, base, new C.Cartesian3()), new C.Cartesian3()), size: 1000, hp, max: hp, next: now + 8000 });
+    objs.push({ kind: 'boss', born: now, type, cap: null, fin: true, name: nm, stage: 1, base, p: C.Cartesian3.clone(base), east: C.Cartesian3.normalize(C.Cartesian3.cross(C.Cartesian3.UNIT_Z, base, new C.Cartesian3()), new C.Cartesian3()), size: 1600, hp, max: hp, next: now + 8000 }); // bigger than any capital's boss
     OGE.toast(`${T('Jefe final')}: ${T(nm)}. ${T('Tiene tres fases: en cada una ataca con más fuerza.')}`);
   }
   async function adventure(stage = advDone()) {
@@ -1984,7 +1987,7 @@
     if (sideWas) { sideWas = false; OGE.hideSide(false); }
     OGE.layerTemp = true; for (const id of autoOn) { $(id).checked = false; $(id).dispatchEvent(new Event('change')); } autoOn = [];
     for (const id of autoOff) { $(id).checked = true; $(id).dispatchEvent(new Event('change')); } autoOff = []; OGE.layerTemp = false;
-    engineHum(0); scene.globe.maximumScreenSpaceError = 2; OGE.fxForce = false; OGE.fxPick = null; if (!matchMedia('(pointer: coarse)').matches) fsSet(false);
+    engineHum(0); scene.globe.maximumScreenSpaceError = COARSE ? 4 : 2; OGE.fxForce = false; OGE.fxPick = null; if (!matchMedia('(pointer: coarse)').matches) fsSet(false);
     on = false; if (race && race.vBase) A.vMax = race.vBase; race = null; raceLimits(); raceTrail(); if (cup && !cup.pending) cup = null; if (msg && adv) { adv = null; advShape = null; } tut = null; // a crash ends the stage
     music(false); atlasMusic();
     if (arcade && !msg && score) msg = `Vuelo terminado: ${score} puntos y ${coins} monedas.`;
@@ -2299,6 +2302,36 @@
     crystal: { col: { h: '#f0fcff', d: '#3f8fb8', s: '#9fe8ff', w: '#ffffff', g: '#9fe8ff', e: '#ff2d55' }, mesh: meshOf((m) => { const ring = Array.from({ length: 6 }, (_, k) => [36 * Math.cos((k * Math.PI) / 3), 0, 36 * Math.sin((k * Math.PI) / 3)]);
       for (let k = 0; k < 6; k++) { m.poly(k % 2 ? 'h' : 's', [0, 60, 0], ring[k], ring[(k + 1) % 6]); m.poly(k % 2 ? 'd' : 's', [0, -60, 0], ring[(k + 1) % 6], ring[k]); } }) },
   };
+  const incaMesh = (t) => meshOf((m) => { // Amaru at Machu Picchu: Inti, the Inca sun, in gold over a stepped altar of the citadel's stone, arched over by the two-headed serpent
+    const ring = (r, z, a0 = 0) => Array.from({ length: 12 }, (_, k) => { const a = (2 * Math.PI * k) / 12 + a0; return [r * Math.cos(a), 20 + r * Math.sin(a), z]; });
+    const F0 = ring(20, 4), B0 = ring(20, -4), front = m.poly('h', ...F0);
+    m.on(front, 'e', ...ring(10, 4.4)); // the sun's face: the weak point
+    for (const e of [-1, 1]) m.on(front, 'd', [e * 6 - 2.5, 22, 4.8], [e * 6 + 2.5, 22, 4.8], [e * 6 + 2.5, 25, 4.8], [e * 6 - 2.5, 25, 4.8]); // its eyes
+    m.on(front, 'd', [-5, 14, 4.8], [5, 14, 4.8], [5, 16.5, 4.8], [-5, 16.5, 4.8]); // its mouth
+    m.poly('d', ...[...B0].reverse()); for (let k = 0; k < 12; k++) m.poly('s', F0[k], B0[k], B0[(k + 1) % 12], F0[(k + 1) % 12]);
+    for (let k = 0; k < 16; k++) { const a = (2 * Math.PI * k) / 16 + t * 0.4, r = k % 2 ? 29 : 35, p = (b, rr) => [rr * Math.cos(b), 20 + rr * Math.sin(b), 0]; m.poly(k % 2 ? 'w' : 'h', p(a - 0.13, 20), p(a, r), p(a + 0.13, 20)); } // its rays, turning
+    boxM(m, -34, -44, -16, 34, -34, 16, 'abb'); boxM(m, -25, -34, -12, 25, -24, 12, 'abb'); boxM(m, -16, -24, -8, 16, -14, 8, 'abb'); boxM(m, -4, -14, -3, 4, 0, 3, 'abb'); // the stepped altar and the stone post the sun is tied to
+    for (let i = 0; i <= 12; i++) { const a = Math.PI * (i / 12), cx = -46 * Math.cos(a), cy = 14 + 46 * Math.sin(a), cz = Math.sin(t * 3 + i * 0.8) * 4; ballAt(m, cx, cy, cz, i % 12 ? 5.5 : 7, i % 2 ? 'gc' : 'cg'); // the serpent's body, in turquoise and red
+      if (i % 12 === 0) { const e = i ? 1 : -1; m.poly('g', [cx, cy + 5, cz + 3], [cx + e * 15, cy - 1, cz + 3], [cx, cy - 4, cz + 3]); m.poly('y', [cx + e * 2, cy + 2, cz + 6.2], [cx + e * 5, cy + 2, cz + 6.2], [cx + e * 3.5, cy + 4.5, cz + 6.2]); // a head at each end, with its eye
+        m.poly('c', [cx + e * 14, cy - 1, cz + 3], [cx + e * 22, cy + Math.sin(t * 12) * 2, cz + 3], [cx + e * 21, cy - 3 + Math.sin(t * 12) * 2, cz + 3]); } } }); // and its tongue
+  const medusaMesh = (t, gape) => meshOf((m) => { // Medusa of the Greek myths, risen from the sea off Crete: a pale face with a crown of writhing snakes; her mouth is the weak point
+    const f = faceMesh(gape); for (const [idx, c] of f.F) m.poly(c, ...idx.map((i) => f.V[i]));
+    m.sym('w', [0, 50, 6], [24, 46, -2], [20, 42, 0]); // a bronze diadem on her brow
+    for (let i = 0; i < 9; i++) { const ps = (-1 + (2 * i) / 8) * 1.75, dx = Math.sin(ps), dy = Math.cos(ps), bx = 40 * dx, by = 18 + 40 * dy;
+      for (let j = 0; j < 4; j++) { const w = Math.sin(t * 5 + i * 0.9 + j * 0.9) * 4 * (j / 3), L = 4 + j * 9, cx = bx + dx * L + dy * w, cy = by + dy * L - dx * w, cz = -8 + j * 3;
+        ballAt(m, cx, cy, cz, j < 3 ? 5 - j * 0.7 : 4.6, (i + j) % 2 ? 'gk' : 'kg');
+        if (j === 3) { m.poly('y', [cx - 2, cy + 1, cz + 4.2], [cx + 2, cy + 1, cz + 4.2], [cx, cy + 3, cz + 4.2]); m.poly('c', [cx + dx * 4, cy + dy * 4, cz + 2], [cx + dx * 10 + 1, cy + dy * 10 + Math.sin(t * 14 + i), cz + 2], [cx + dx * 10 - 1, cy + dy * 10 - Math.sin(t * 14 + i), cz + 2]); } } } }); // a snake's eye and tongue
+  const orochiMesh = (t, gape) => meshOf((m) => { // Yamata no Orochi of the Japanese myths: eight heads on eight necks rising from one body, girded with a sacred shimenawa rope and its white paper zigzags; its red belly is the weak point
+    lathe(m, [[2, 1], [-4, 22], [-20, 30], [-36, 22], [-44, 1]], 8, 'sd'); // the body
+    m.poly('m', [-9, -8, 24.5], [9, -8, 24.5], [10, -22, 29], [-10, -22, 29]); m.poly('m', [-10, -22, 29], [10, -22, 29], [8, -33, 23.5], [-8, -33, 23.5]); // the belly
+    const rp = (y, r) => Array.from({ length: 8 }, (_, k) => { const a = (2 * Math.PI * (k + 0.5)) / 8; return [r * Math.sin(a), y, r * Math.cos(a)]; }), up = rp(-2, 24.5), lo = rp(-7, 27.5);
+    for (let k = 0; k < 8; k++) m.poly('w', up[k], lo[k], lo[(k + 1) % 8], up[(k + 1) % 8]); // the rope
+    for (const x of [-14, 0, 14]) m.poly('p', [x - 2, -6, 29], [x + 2, -6, 29], [x - 1, -11, 30.5], [x + 3, -11, 30.5], [x, -17, 31.5], [x - 3, -17, 31.5]); // its paper streamers
+    for (let i = 0; i < 8; i++) { const ph = (-1 + (2 * i) / 7) * 1.4, zo = i % 2 ? -10 : 6, at = (j) => { const L = 14 + j * 13, w = Math.sin(t * 2.5 + i * 1.3 + j * 0.5) * 3 * (j / 4); return [Math.sin(ph) * L + w, 2 + Math.cos(ph) * L * 1.15, zo + Math.cos(t * 2 + i + j * 0.4) * 3]; };
+      for (let j = 0; j < 4; j++) { const [cx, cy, cz] = at(j); ballAt(m, cx, cy, cz, 6.5 - j * 0.5, j % 2 ? 'sd' : 'hs'); } // the neck
+      const [hx, hy, hz] = at(4), e = Math.sin(ph) < 0 ? -1 : 1; ballAt(m, hx, hy, hz, 7, 'hs');
+      m.poly('h', [hx - 5, hy + 3, hz + 5], [hx + 5, hy + 3, hz + 5], [hx + e * 3, hy + 1, hz + 17]); m.poly('d', [hx - 4, hy - 2 - gape * 4, hz + 5], [hx + 4, hy - 2 - gape * 4, hz + 5], [hx + e * 3, hy - 2 - gape * 6, hz + 15]); // snout and jaw
+      for (const s of [-1, 1]) m.poly('e', [hx + s * 4 - 1.5, hy + 3.5, hz + 6.4], [hx + s * 4 + 1.5, hy + 3.5, hz + 6.4], [hx + s * 4, hy + 6, hz + 6]); } }); // its red eyes
   const faceMesh = (open) => meshOf((m) => { // a faceted stone mask of our own; the jaw drops as it opens
     const T0 = [0, 62, -4], FH = [0, 40, 10], NB = [0, 22, 16], NT = [0, -6, 30], UL = [0, -20, 14], LL = [0, -34 - open * 14, 12], CH = [0, -62 - open * 10, 0];
     const TR = [28, 50, -10], SR = [42, 18, -14], CR = [38, -14, -10], JR = [24, -44 - open * 6, -8], BR = [22, 26, 8], NR = [9, -10, 14], EI = [7, 18, 12], EO = [30, 22, 2], EL = [18, 8, 8], MR = [16, -26, 10];
@@ -2391,7 +2424,7 @@
     return { P: p, F: lin(R, sn, F, c), R: lin(R, c, F, -sn), U };
   }
   const meshScale = (p, px, h) => (px * C.Cartesian3.distance(p, viewer.camera.positionWC)) / (h / 2 / Math.tan((viewer.camera.frustum.fovy || rad(60)) / 2)) / 50; // so that 50 mesh units span px pixels on screen
-  const WEAK = { fortress: 'e', face: 'm', hive: 'm', beacon: 'e', snake: 'e', dragon: 'e', raptor: 'c', saucer: 'g', golem: 'e', dread: 'm', station: 'm' }; // the colour of each boss's weak part in its mesh (the crystal's core and the hand's palm are their middles)
+  const WEAK = { fortress: 'e', face: 'm', hive: 'm', beacon: 'e', snake: 'e', dragon: 'e', raptor: 'c', saucer: 'g', golem: 'e', dread: 'm', station: 'm', inca: 'e', medusa: 'm', orochi: 'm' }; // the colour of each boss's weak part in its mesh (the crystal's core and the hand's palm are their middles)
   function crystalBall(x, y, R, rgb, rim = 2) { // a shield: a crystal ball, clear in the middle, tinted and brighter towards its rim, with the light it catches
     g.save(); g.shadowBlur = 0;
     const body = g.createRadialGradient(x, y, R * 0.35, x, y, R); body.addColorStop(0, `rgba(${rgb},0)`); body.addColorStop(0.72, `rgba(${rgb},.07)`); body.addColorStop(0.93, `rgba(${rgb},.3)`); body.addColorStop(1, `rgba(${rgb},.6)`);
@@ -2434,6 +2467,9 @@
     else if (k === 'dragon') dm(dragonMesh(t, now - (o.spat || 0) < 400), foeAxes(o.p, 0.4), { h: '#ff8a3c', s: '#d6451f', d: '#7a1f12', w: '#ffd23a', e: '#fff07a' }, white, sc * 0.95, null);
     else if (k === 'raptor') dm(raptorMesh(t), foeAxes(o.p, Math.sin(t * 0.7) * 0.35), { h: '#4a4f5c', s: '#2f333d', d: '#1a1c22', w: '#e9edf2', e: '#ffc21a', c: '#e0303a' }, white, sc, null);
     else if (k === 'saucer') dm(SAUCER, foeAxes(o.p, t * 1.5), { h: '#e6e9f0', s: '#aeb5c4', d: '#565d70', g: '#7fdcff', e: col }, white, sc * 0.9, col);
+    else if (k === 'inca') dm(incaMesh(t), foeAxes(o.p, Math.sin(t * 0.5) * 0.35), { h: '#ffcf3a', s: '#e0a21c', d: '#9a6a10', w: '#fff0a0', e: open ? '#ff5a1a' : '#ffe27a', a: '#ddd2bf', b: '#a89c88', g: '#22b8a8', c: '#d8432a', y: '#111111', tex: STONE, texOn: 'ab' }, white, sc * 0.95, null);
+    else if (k === 'medusa') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(medusaMesh(t, gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#c4d2a4', s: '#94a679', d: '#5f6e4b', e: col, m: gape > 0.05 ? '#ff2d55' : '#3a1418', w: '#d9a441', g: '#4caf50', k: '#1f5f2a', y: '#ffeb3b', c: '#ff1744' }, white, sc, null); }
+    else if (k === 'orochi') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(orochiMesh(t, gape), foeAxes(o.p, Math.sin(t * 0.4) * 0.4), { h: '#9cbc78', s: '#6f9256', d: '#45603a', e: col, m: open ? '#e0283a' : '#6a1c22', w: '#e8d9a8', p: '#ffffff' }, white, sc, null); }
     else if (k === 'golem') dm(golemMesh(t), foeAxes(o.p, Math.sin(t * 0.8) * 0.5), { h: '#ddd2bf', s: '#b3a691', d: '#7d7162', e: col, tex: STONE, texOn: 'hsd' }, white, sc * 0.9, null);
     else if (k === 'dread') { const lit = (n) => (n <= 3 - (o.stage || 1) ? '#39ff14' : '#1c2a1c'); dm(dreadMesh(open ? 1 : 0), foeAxes(o.p, Math.sin(t * 0.6) * 0.45), { h: '#aeb6c4', s: '#7c8596', d: '#474e5c', e: '#6ee7ff', w: '#59616f', m: open ? (Math.sin(now / 60) > 0 ? '#ff2d55' : '#ffd0d8') : '#141820', a: lit(0), b: lit(1), c: lit(2) }, white, sc, null); }
     else dm(STATION, foeAxes(o.p, Math.sin(t * 0.5) * 0.8), { h: '#dfe5ee', s: '#aab3c2', d: '#5d6678', w: '#2f6fd8', p: '#1f4fa8', m: open ? '#ff2d55' : '#33415c' }, white, sc * 0.9, null); // the orbital station
@@ -2779,7 +2815,7 @@
   }
   function step(dt) {
     if (A && A.ship) engineHum(paused ? 0 : landing === 'parked' ? 0.2 + Math.min(0.8, Math.abs(s.taxi || 0) / 700) : stopped ? 0.15 : 0.45 + 0.55 * s.throttle, Math.log2(Math.max(1, landing === 'parked' ? gWarp : warp)) / 2 + (boost ? 1.5 : 0));
-    scene.globe.maximumScreenSpaceError = warp >= 16 ? 5 : warp >= 4 ? 3 : 2; // fast: fewer, coarser tiles first
+    scene.globe.maximumScreenSpaceError = (warp >= 16 ? 5 : warp >= 4 ? 3 : 2) * (COARSE ? 2 : 1); // fast: fewer, coarser tiles first
     controls(dt); warpLabel(); if (auto && landing) endAuto();
     if (A.gun) gunStep(dt, !s.ground && (keys.has('b') || gunHeld)); // in the air: on the ground B is the brakes
     let pe = s.pitch, rollOff = 0; // effective pitch and extra roll while a maneuver runs
@@ -2873,8 +2909,9 @@
   }
 
   // ---------- HUD ----------
+  const COARSE = matchMedia('(pointer: coarse)').matches; // touch phones/tablets take the low-power path
   function draw() {
-    const w = hud.clientWidth, h = hud.clientHeight, dpr = window.devicePixelRatio || 1;
+    const w = hud.clientWidth, h = hud.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, COARSE ? 2 : 99); // phones: the HUD's blurs and gradients at up to 2x, not 3x+
     if (hud.width !== Math.round(w * dpr) || hud.height !== Math.round(h * dpr)) { hud.width = Math.round(w * dpr); hud.height = Math.round(h * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);

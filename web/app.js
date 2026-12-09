@@ -465,7 +465,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
   hideSide(!!localStorage.getItem('oge.noside'));
   const PHONE = matchMedia('(max-width: 700px)').matches;
   if (PHONE) document.body.classList.add('noside'); // phones start on the map; the panel opens over it with the ☰ button
-  if (PHONE || matchMedia('(pointer: coarse)').matches) { scene.msaaSamples = 1; scene.globe.showGroundAtmosphere = false; } // mobile GPUs: antialiasing costs too much memory, and the ground atmosphere shader can turn the far globe black
+  if (PHONE || matchMedia('(pointer: coarse)').matches) { scene.msaaSamples = 1; scene.globe.showGroundAtmosphere = false; viewer.useBrowserRecommendedResolution = false; } // mobile GPUs: antialiasing costs too much memory, the ground atmosphere shader can turn the far globe black, and the globe is drawn at CSS pixels (a 3x phone draws 9x fewer pixels)
   $('sideBtn').onclick = () => hideSide(!document.body.classList.contains('noside'));
   OGE.hideSide = hideSide;
   $('sideClose').onclick = () => hideSide(true);

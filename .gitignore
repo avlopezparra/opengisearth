@@ -3,3 +3,4 @@ src-tauri/build.log
 src-tauri/gen/
 node_modules/
 *.log
+music_export/
