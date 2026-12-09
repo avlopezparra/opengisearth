@@ -425,6 +425,8 @@
     medusa: { name: 'Medusa', hp: 45, every: 2200, shots: 3, color: '#7dff6a', sway: 0, fin: true },
     orochi: { name: 'Yamata no Orochi', hp: 42, every: 1400, shots: 2, color: '#ff2d2d', sway: 800, fin: true },
   };
+  for (const [k, base, name] of [['piasa', 'raptor', 'Ave Piasa'], ['camazotz', 'saucer', 'Camazotz'], ['lusca', 'beacon', 'Lusca'], ['anteo', 'golem', 'Anteo'], ['bida', 'snake', 'Bida'], ['mokele', 'fortress', 'Mokele-mbembe'], ['adamastor', 'face', 'Adamastor'], ['tiamat', 'dragon', 'Tiamat'], ['kempir', 'hive', 'Zhalmauyz Kempir'], ['makara', 'crystal', 'Makara'], ['bakunawa', 'saucer', 'Bakunawa'], ['bunyip', 'golem', 'Bunyip'], ['kraken', 'hive', 'Kraken']])
+    BOSSES[k] = { ...BOSSES[base], name, fin: true }; // the other final bosses fight as the boss they used to borrow the look of
   const SOLO = Object.keys(BOSSES).filter((k) => k !== 'hand' && !BOSSES[k].fin); // the hands come with the stone face
   const bossKind = (name) => SOLO[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % SOLO.length];
   const drawBoss = (o, x, y, R, now) => drawBoss3D(o, x, y, R, now); // every boss is a lit low-poly solid
@@ -496,6 +498,7 @@
   let arcade = false, objs = [], booms = [], score = 0, coins = 0, tut = null; // tut: the tutorial under way
   let maxHp = 100, shieldLeft = 4; // shieldLeft: the hits the outer shield still takes // grows with the life boosters found over big cities
   let run = { flags: 0, caps: 0, bosses: 0 }; // collected in this flight, for the scoreboard
+  const MAX_SHOTS = 36; // enemy shots in the air at once: more only add lag
   let hp = 100, bombs = 3, incoming = [], flash = 0, hit = 0; // incoming: enemy shots { p, vel, t }; flash/hit: time of the last bomb / damage
   const SIZE = { ring: 1, coin: 0.35, enemy: 0.5, wall: 0.6, heart: 0.4, shield: 0.4, bomb: 0.4 };
   // How often each kind appears: hearts and shields are rare, bombs are scarce (about 1 in 40).
@@ -702,7 +705,7 @@
           const p = C.Cartesian3.add(o.p, C.Cartesian3.multiplyByScalar(cam.rightWC, (Math.random() - 0.5) * 2500, new C.Cartesian3()), new C.Cartesian3());
           objs.push({ kind: 'enemy', from: o, look: 2, p, size: 260, next: now + 1500 });
         }
-        if (B.phases && o.hp <= o.max / 2 && !o.rage) { o.rage = true; OGE.toast(T('¡El Faro entra en furia!')); sfx('warpUp'); } // second phase
+        if (B.phases && o.hp <= o.max / 2 && !o.rage) { o.rage = true; OGE.toast(o.fin ? `${T(o.name)}: ${T('¡entra en furia!')}` : T('¡El Faro entra en furia!')); sfx('warpUp'); } // second phase
         if (d < o.size + slack && now - hit > 800 && !rolling) hurt(30);
         return (o.from || o).fin || d < 4e5;
       }
@@ -756,7 +759,7 @@
       const n = boss ? (o.rage ? 8 : panels ? 7 : BOSSES[o.type].shots + (o.fin ? o.stage : 0)) : 1; // a volley fans out sideways (a raging beacon fires eight)
       if (boss || o.kind === 'aa' || o.kind === 'octo' || o.kind === 'ship') o.spat = now;
       if (boss && o.fin && ROCKET_FINALS.has(o.name) && now > (o.misT || 0) && d < 6e4) { o.misT = now + 7000 / (o.stage || 1); fireRocket(o.p, { me: true }, 18, false, true); } // more often in each phase
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < n && incoming.length < MAX_SHOTS; i++) { // never more shots in the air than MAX_SHOTS: until some hit or are batted away, no new ones
         const spread = 0, lag = 1 / (1 + 0.16 * i), aim = C.Cartesian3.add(target, C.Cartesian3.multiplyByScalar(o.rage && i % 2 ? cam.upWC : cam.rightWC, (i ? Math.ceil(i / 2) * (i % 2 ? 1 : -1) : 0) * d * spread, new C.Cartesian3()), new C.Cartesian3()); // lag: each shot of a volley a little slower than the one before, so they arrive in a row
         incoming.push({ p: C.Cartesian3.clone(o.p), vel: C.Cartesian3.multiplyByScalar(C.Cartesian3.subtract(aim, o.p, t), lag / tt, new C.Cartesian3()), home: boss ? 1.4 : 0.9, t: now, color: boss ? BOSSES[o.type].color : o.kind === 'octo' ? '#2b1640' : o.kind === 'ship' ? '#ffb300' : '#ff2df5', dmg: o.kind === 'ship' ? 14 : 8, ink: o.kind === 'octo', panel: panels, fire: boss && o.type === 'dragon', spin: Math.random() * 6, from: o });
       }
@@ -1459,7 +1462,7 @@
     race = { laps, via, key: `${v.from}|${v.to}|${v.maxWarp}|${v.lands}|${v.via || ''}|${laps}${v.route === 'line' ? '|line' : ''}${v.rings === false ? '|norings' : ''}`.toLowerCase(), from: a, to: b, t0: performance.now(), km: raceKmFrom(a, b), cpus: [], maxWarp: Math.min(10, +v.maxWarp || 10), rings: v.rings !== false, flags: v.flags !== false, used: new Set(), others: null };
     if (warp > race.maxWarp) setWarp(race.maxWarp);
     const zoneP = v.lands && v.lands.trim() ? raceLands(v.lands).catch(() => null) : Promise.resolve(null); // only these countries (the sea and Antarctica stay open)
-    const mine = ['oge.insignia', 'oge.insigniaR', 'oge.finFlag', 'oge.finFlagR'].map((k) => localStorage.getItem(k) || '').join(' '), lands = CPU_LANDS.filter((n) => !mine.includes('_of_' + n + '.')), pool = Object.keys(SHIPS).filter((k) => SHIPS[k] !== shipModel()); // other ships than the pilot's, other flags than the pilot wears
+    const mine = ['oge.insignia', 'oge.insigniaR', 'oge.finFlag', 'oge.finFlagR'].map((k) => localStorage.getItem(k) || '').join(' '), lands = CPU_LANDS.filter((n) => !mine.includes('_of_' + n + '.')), pool = Object.keys(SHIPS).filter((k) => SHIPS[k] !== shipModel() && (!SHIPS[k].xmas || isXmas())); // other ships than the pilot's, other flags than the pilot wears
     if (!p2 && !remote) race.cpus = Array.from({ length: +v.cpus || 0 }, (_, i) => ({ // rivals: each one a pilot flying its own ship (cpuStep)
       name: CPU_NAMES[i], color: CPU_COLORS[i], model: pool[i % pool.length], marks: { i: subImg('Roundel_of_' + lands[i % lands.length] + '.svg'), j: subImg('Flag_of_' + lands[i % lands.length] + '.svg') }, f: 0, side: ((i % 2 ? 1 : -1) * (1 + Math.floor(i / 2))) * 0.0015, speed: A.vMax * race.maxWarp * (0.8 + Math.random() * 0.25), stunT: 0, itemT: performance.now() + 8000 + Math.random() * 10000, n: i, v: 0, items: [], coins: 0, shield: 0, boostT: 0, lon: a.lon, lat: a.lat, alt: 3000, hd: 0, pitch: 0, roll: 0 }));
     const stops = laps > 1 ? [a, ...via, a] : [a, ...via, b], lap1 = stops.map((p) => [p.lon, p.lat]);
@@ -1692,10 +1695,10 @@
     'Ultramar': ['GRL', 'FRO', 'BMU', 'PRI', 'ABW', 'CUW', 'CYM', 'NCL', 'PYF', 'GUM'] }; // territories of other countries, a campaign of their own
   // The final boss of each campaign: [name, boss kind, lon, lat]. A creature of the region's legends at a place of its own, played by one of the boss kinds above.
   const ROCKET_FINALS = new Set(['Ave Piasa', 'Camazotz', 'Lusca', 'Tiamat', 'Bakunawa', 'Kraken']); // the final bosses that fire missiles as well
-  const FINALS = { 'Sudamérica': ['Amaru', 'inca', -72.545, -13.163, 1], 'Norteamérica': ['Ave Piasa', 'raptor', -90.19, 38.89, 2], 'Centroamérica': ['Camazotz', 'saucer', -89.623, 17.222, 3], 'Caribe': ['Lusca', 'beacon', -77.5, 24.4, 4],
-    'Europa': ['Medusa', 'medusa', 25.1, 35.62, 5], 'Magreb': ['Anteo', 'golem', -5.8, 35.78, 6], 'Sahel': ['Bida', 'snake', -7.97, 15.77, 7], 'África subsahariana': ['Mokele-mbembe', 'fortress', 17.15, 1.35, 8], 'África del Sur': ['Adamastor', 'face', 18.47, -34.36, 14],
-    'Medio Oriente': ['Tiamat', 'dragon', 44.42, 32.54, 9], 'Asia central': ['Zhalmauyz Kempir', 'hive', 79.08, 43.35, 10], 'Asia del Sur': ['Makara', 'crystal', 86.09, 19.89, 13], 'Asia oriental': ['Yamata no Orochi', 'orochi', 132.75, 35.4, 11],
-    'Sudeste asiático': ['Bakunawa', 'saucer', 124.5, 11.5, 12], 'Oceanía': ['Bunyip', 'golem', 142.0, -34.2, 15], 'Ultramar': ['Kraken', 'hive', -8.0, 63.5, 16] };
+  const FINALS = { 'Sudamérica': ['Amaru', 'inca', -72.545, -13.163, 1], 'Norteamérica': ['Ave Piasa', 'piasa', -90.19, 38.89, 2], 'Centroamérica': ['Camazotz', 'camazotz', -89.623, 17.222, 3], 'Caribe': ['Lusca', 'lusca', -77.5, 24.4, 4],
+    'Europa': ['Medusa', 'medusa', 25.1, 35.62, 5], 'Magreb': ['Anteo', 'anteo', -5.8, 35.78, 6], 'Sahel': ['Bida', 'bida', -7.97, 15.77, 7], 'África subsahariana': ['Mokele-mbembe', 'mokele', 17.15, 1.35, 8], 'África del Sur': ['Adamastor', 'adamastor', 18.47, -34.36, 14],
+    'Medio Oriente': ['Tiamat', 'tiamat', 44.42, 32.54, 9], 'Asia central': ['Zhalmauyz Kempir', 'kempir', 79.08, 43.35, 10], 'Asia del Sur': ['Makara', 'makara', 86.09, 19.89, 13], 'Asia oriental': ['Yamata no Orochi', 'orochi', 132.75, 35.4, 11],
+    'Sudeste asiático': ['Bakunawa', 'bakunawa', 124.5, 11.5, 12], 'Oceanía': ['Bunyip', 'bunyip', 142.0, -34.2, 15], 'Ultramar': ['Kraken', 'kraken', -8.0, 63.5, 16] };
   // The adventure has three saved games. The first keeps the keys the game always used; the others add their number to them (SK)
   let advSlot = Math.min(3, Math.max(1, +localStorage.getItem('oge.advSlot') || 1));
   const SK = (key, n = advSlot) => (n > 1 ? key + '~' + n : key);
@@ -1704,7 +1707,7 @@
   const listLen = (k) => { try { return (JSON.parse(localStorage.getItem(k)) || []).length; } catch { return 0; } };
   async function pickFreeSlot() { // which saved game of the free game to play; false: cancelled
     const v = await OGE.ask({ title: 'Partida libre: elegir partida', ok: 'Jugar', help: 'Tres partidas guardadas, cada una con sus banderas y sus capitales.',
-      fields: [{ id: 'slot', label: 'Partida guardada', type: 'select', value: String(freeSlot), options: [1, 2, 3].map((i) => [String(i), `${T('Partida')} ${i} — ${listLen(FK(REGS, i))} ${T('banderas')} · ${listLen(FK(CAPS, i))} ${T('capitales')}`]) }] });
+      fields: [{ id: 'slot', label: 'Partida guardada', type: 'list', value: String(freeSlot), options: [1, 2, 3].map((i) => [String(i), `${T('Partida')} ${i} — ${listLen(FK(REGS, i))} ${T('banderas')} · ${listLen(FK(CAPS, i))} ${T('capitales')}`]) }] });
     if (!v) return false;
     freeSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.freeSlot', String(freeSlot)); regKey = capKey = null; // read again when the game starts
     return true;
@@ -1748,7 +1751,7 @@
     const sum = (n) => { let st = 0, fin = 0; for (const k of Object.keys(ROUTES)) { st += Math.min(ROUTES[k].length, +localStorage.getItem(SK(k === 'Sudamérica' ? 'oge.adventure' : 'oge.adventure.' + k, n)) || 0); if (localStorage.getItem(SK('oge.adventure.final.' + k, n))) fin++; }
       return st || fin ? `${st} ${T('etapas superadas')} · ${fin} ${T('jefes finales')}` : T('vacía'); };
     const v = await OGE.ask({ title: 'Aventura: elegir partida', ok: 'Continuar', help: 'Tres partidas guardadas, cada una con su avance, sus banderas y sus capitales.',
-      fields: [{ id: 'slot', label: 'Partida guardada', type: 'select', value: String(advSlot), options: [1, 2, 3].map((n) => [String(n), `${T('Partida')} ${n} — ${sum(n)}`]) },
+      fields: [{ id: 'slot', label: 'Partida guardada', type: 'list', value: String(advSlot), options: [1, 2, 3].map((n) => [String(n), `${T('Partida')} ${n} — ${sum(n)}`]) },
         { id: 'wipe', label: 'Borrar esta partida y empezarla de cero', type: 'checkbox', value: false }] });
     if (!v) return false;
     advSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.advSlot', String(advSlot));
@@ -2116,8 +2119,8 @@
   const tilted = (md, a) => { const c = Math.cos(a), sn = Math.sin(a), seen = new Set(), rot = (p) => { if (seen.has(p)) return; seen.add(p); const y = p[1], z = p[2] - md.tail; p[1] = y * c + z * sn; p[2] = md.tail - y * sn + z * c; }; md.mesh.V.forEach(rot); rot(md.tip); };
   tilted(SHIPS.condor, rad(10));
   tilted(SHIPS.dardo, rad(9)); // the first ship too: seen from behind its wings lay almost edge-on, hiding the flags and roundels on them
-  const shipOpen = (m) => (!m.lock || [1, 2, 3].some((n) => localStorage.getItem(SK('oge.adventure.final.' + m.lock, n)))) && (!m.cups || cupsDone() >= m.cups), shipOpts = () => Object.entries(SHIPS).filter(([, m]) => shipOpen(m)).map(([k, m]) => [k, m.name]); // a locked ship shows once its campaign's final boss has fallen
-  const shipModel = (id) => SHIPS[id] || SHIPS[localStorage.getItem('oge.shipModel')] || SHIPS.dardo;
+  const shipOpen = (m) => (!m.lock || [1, 2, 3].some((n) => localStorage.getItem(SK('oge.adventure.final.' + m.lock, n)))) && (!m.cups || cupsDone() >= m.cups) && (!m.xmas || isXmas()), shipOpts = () => Object.entries(SHIPS).filter(([, m]) => shipOpen(m)).map(([k, m]) => [k, m.name]); // a locked ship shows once its campaign's final boss has fallen
+  const shipModel = (id) => { const own = SHIPS[localStorage.getItem('oge.shipModel')]; return SHIPS[id] || (own && (!own.xmas || isXmas()) ? own : null) || SHIPS.dardo; }; // the sleigh goes back to its shed after December
   const mixHex = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
   const hex = (c, d) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : d), hull1 = () => hex(localStorage.getItem('oge.hull1'), '#ff7300'); // the pilot's hull: orange unless chosen
   const shipCol = (sk, hl) => { const h = hex(hl, '#c9cfd8'); return { h, d: mixHex(h, '#10141c', 0.5), s: mixHex(hex(sk, '#3fa9ff'), '#565d6a', 0.3), w: '#c2901c', g: '#1b3a57', e: '#ffb300' }; }; // painted metal: the wing colour, a little worn, and the hull colour with its shaded side
@@ -2332,6 +2335,123 @@
       const [hx, hy, hz] = at(4), e = Math.sin(ph) < 0 ? -1 : 1; ballAt(m, hx, hy, hz, 7, 'hs');
       m.poly('h', [hx - 5, hy + 3, hz + 5], [hx + 5, hy + 3, hz + 5], [hx + e * 3, hy + 1, hz + 17]); m.poly('d', [hx - 4, hy - 2 - gape * 4, hz + 5], [hx + 4, hy - 2 - gape * 4, hz + 5], [hx + e * 3, hy - 2 - gape * 6, hz + 15]); // snout and jaw
       for (const s of [-1, 1]) m.poly('e', [hx + s * 4 - 1.5, hy + 3.5, hz + 6.4], [hx + s * 4 + 1.5, hy + 3.5, hz + 6.4], [hx + s * 4, hy + 6, hz + 6]); } }); // its red eyes
+  // ---------- The other campaigns' own final bosses, each from a legend of its region ----------
+  const bar = (m, c, a, b, w) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = (-dy / L) * w, ny = (dx / L) * w; return m.poly(c, [a[0] + nx, a[1] + ny, a[2]], [b[0] + nx, b[1] + ny, b[2]], [b[0] - nx, b[1] - ny, b[2]], [a[0] - nx, a[1] - ny, a[2]]); }; // a flat band from a to b, w wide either side
+  const ngon = (n, r, cx, cy, z, a0 = 0) => Array.from({ length: n }, (_, k) => { const a = (2 * Math.PI * k) / n + a0; return [cx + r * Math.cos(a), cy + r * Math.sin(a), z]; }); // a flat ring facing forward
+  const flat = (n, r, y, cz = 0) => Array.from({ length: n }, (_, k) => { const a = (2 * Math.PI * k) / n; return [r * Math.cos(a), y, cz + r * Math.sin(a)]; }); // a level ring: water
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const beads = (m, pts, r, cols) => pts.forEach(([x, y, z], i) => ballAt(m, x, y, z, typeof r === 'function' ? r(i) : r, typeof cols === 'function' ? cols(i) : cols)); // a body of balls along a path
+  const lerp3 = (a, b, s) => a.map((v, i) => v + (b[i] - v) * s);
+  const piasaMesh = (t, gape) => meshOf((m) => { // the Piasa the Illini painted on the bluffs at Alton: a winged beast in red, black and green with a bearded man's face, deer antlers and a long tail ending in a fish's fin; its mouth is the weak point
+    lathe(m, [[18, 1], [10, 13], [-14, 15], [-30, 7], [-38, 1]], 8, 'sd'); ballAt(m, 0, 30, 3, 11, 'hs'); // body and head
+    m.poly('m', [-5, 26, 13.8], [5, 26, 13.8], [4, 22 - gape * 5, 13], [-4, 22 - gape * 5, 13]); // the mouth
+    m.poly('w', [-6, 22, 12.5], [6, 22, 12.5], [0, 9, 13]); // the beard
+    const tail = range(10, (i) => { const a = -Math.PI / 2 + i * 0.62, r = 12 + i * 2.8; return [r * Math.cos(a) * 1.1, -12 + r * Math.sin(a), -8 + Math.sin(t * 2 + i) * 3]; });
+    beads(m, tail, (i) => 6 - i * 0.35, (i) => (i % 3 ? 'hd' : 'cd')); const [x, y, z] = tail[9]; m.poly('c', [x, y, z], [x - 14, y + 6, z], [x - 10, y - 2, z], [x - 14, y - 10, z]); // the tail and its fish's fin
+    for (const e of [-1, 1]) { m.poly('p', [e * 2.5, 26, 14.2], [e * 4.5, 26, 14.2], [e * 3.5, 22, 14]); m.poly('y', [e * 2.5, 33, 13], [e * 7, 33.5, 12], [e * 5, 30.5, 12.8]); // fangs and eyes
+      bar(m, 'a', [e * 5, 38, 2], [e * 18, 60, 0], 1.8); bar(m, 'a', [e * 11, 48, 1], [e * 5, 60, 1], 1.3); bar(m, 'a', [e * 15, 55, 0], [e * 27, 62, 0], 1.3); // the antlers
+      const f = Math.sin(t * 2.2) * 10, A = [e * 10, 16, 0], B = [e * 74, 36 + f, -12], Cc = [e * 62, 6 + f, -10], wing = m.poly('s', A, B, Cc); m.poly('d', A, Cc, [e * 44, -8 + f * 0.6, -6], [e * 12, -6, 0]);
+      m.on(wing, 'c', lerp3(A, B, 0.45), lerp3(A, B, 0.62), lerp3(A, Cc, 0.62), lerp3(A, Cc, 0.45)); } }); // the wings, with a red band
+  const camazotzMesh = (t, gape) => meshOf((m) => { // Camazotz, the death bat of the Maya, over a temple of Tikal: its fanged mouth is the weak point
+    boxM(m, -42, -62, -44, 42, -50, -8, 'abb'); boxM(m, -34, -50, -40, 34, -38, -12, 'abb'); boxM(m, -26, -38, -36, 26, -26, -16, 'abb'); boxM(m, -14, -26, -32, 14, -12, -20, 'abb'); boxM(m, -9, -12, -30, 9, 6, -25, 'gbb'); // the stepped temple and its roof comb
+    m.poly('k', [-4, -26, -19.6], [4, -26, -19.6], [4, -17, -19.6], [-4, -17, -19.6]); // its door
+    lathe(m, [[24, 1], [16, 9], [0, 11], [-14, 7], [-22, 1]], 8, 'sd'); ballAt(m, 0, 28, 3, 9, 'sd'); // the bat's body and head
+    m.poly('m', [-5, 24, 11.5], [5, 24, 11.5], [3.5, 19 - gape * 5, 10.5], [-3.5, 19 - gape * 5, 10.5]); // the mouth
+    m.poly('w', [0, 34, 12.5], [3.5, 29, 12.5], [0, 25.5, 13], [-3.5, 29, 12.5]); // its leaf nose
+    for (const e of [-1, 1]) { m.poly('p', [e * 2, 24, 12], [e * 4.5, 24, 12], [e * 3.2, 18.5, 11.5]); m.poly('y', [e * 3.5, 31, 11], [e * 7.5, 32, 10], [e * 5.5, 29, 10.8]); m.poly('s', [e * 4, 34, 2], [e * 15, 52, -1], [e * 11, 32, 0]); // fangs, eyes, an ear
+      const f = Math.sin(t * 3) * 12, S = [e * 8, 18, 0], T = [[e * 58, 44 + f, -6], [e * 72, 12 + f, -8], [e * 60, -16 + f * 0.6, -6]], mid = (a, b) => lerp3(lerp3(a, b, 0.5), S, 0.2);
+      m.poly('s', S, T[0], mid(T[0], T[1])); m.poly('d', S, mid(T[0], T[1]), T[1]); m.poly('s', S, T[1], mid(T[1], T[2])); m.poly('d', S, mid(T[1], T[2]), T[2]); m.poly('s', S, T[2], [e * 8, -8, 0]); // the wings, scalloped between their fingers
+      for (const p of T) bar(m, 'k', S, p, 0.9); } }); // and their finger bones
+  const luscaMesh = (t, gape) => meshOf((m) => { // the Lusca of the Bahamas' blue holes, half shark and half octopus: its jaws are the weak point
+    for (let i = 0; i < 8; i++) { const a = (2 * Math.PI * (i + 0.5)) / 8, ca = Math.cos(a), sa = Math.sin(a); // eight arms spreading behind the shark's head
+      beads(m, range(5, (j) => { const L = 10 + j * 9, w = Math.sin(t * 3 + i + j * 0.7) * 5 * (j / 4); return [ca * (14 + L) - sa * w, sa * (12 + L) + ca * w, -22 - j * 3]; }), (j) => 6.5 - j * 0.8, (j) => (j % 2 ? 'oq' : 'qo')); }
+    m.hull(46, [[30, 15, 14, 12], [4, 22, 19, 16], [-24, 16, 13, 11]], 8, 'd'); // the shark's head, snout forward
+    m.poly('m', [-10, -11, 34], [10, -11, 34], [7, -15 - gape * 8, 30], [-7, -15 - gape * 8, 30]); for (let k = -4; k <= 4; k += 2) m.poly('p', [k - 1, -11, 34.3], [k + 1, -11, 34.3], [k, -13.5, 33.5]); // the jaws and their teeth
+    m.sym('k', [15, 5, 27], [18, 5, 22], [16.5, 9, 24.5]); m.poly('h', [0, 16, 4], [0, 38, -14], [0, 13, -20]); m.sym('s', [18, -6, 6], [42, -22, -6], [21, -9, -8]); }); // eyes, dorsal fin, pectoral fins
+  const anteoMesh = (t) => meshOf((m) => { // Antaeus, the giant of Tingis whom the Earth made stronger at every fall: a wrestler of red earth rising from his mound, the Amazigh yaz on his chest his weak point
+    lathe(m, [[-22, 20], [-34, 40], [-50, 54]], 10, 'b'); // the mound
+    lathe(m, [[34, 12], [28, 25], [6, 22], [-24, 17]], 8, 'hs'); ballAt(m, 0, 47, 2, 12, 'hs'); // the torso and head
+    m.poly('e', [-1.6, 2, 24], [1.6, 2, 24], [1.6, 24, 24], [-1.6, 24, 24]); // the yaz: its stem
+    for (const e of [-1, 1]) { bar(m, 'e', [0, 13, 24.2], [e * 9, 21, 24.2], 1.5); bar(m, 'e', [e * 9, 21, 24.2], [e * 7, 26, 24.2], 1.4); bar(m, 'e', [0, 13, 24.2], [e * 9, 5, 24.2], 1.5); bar(m, 'e', [e * 9, 5, 24.2], [e * 7, 0, 24.2], 1.4); // and its arms
+      beads(m, [[e * 26, 30, 0], [e * 36, 38 + Math.sin(t * 2 + e) * 2, 4], [e * 44, 48 + Math.sin(t * 2 + e) * 3, 8]], 8, 'hs'); ballAt(m, e * 47, 57 + Math.sin(t * 2 + e) * 3, 10, 9, 'sd'); // arms raised to grapple
+      m.poly('y', [e * 3, 50, 13.4], [e * 8, 50, 13], [e * 5.5, 47, 13.4]); } // eyes
+    m.poly('w', [-8, 42, 12], [8, 42, 12], [5, 34, 10], [0, 30, 10], [-5, 34, 10]); m.poly('w', [-1, 56, 12], [1, 56, 12], [1, 52, 12.6], [-1, 52, 12.6]); }); // beard and a tattoo on the brow
+  const bidaMesh = (t) => meshOf((m) => { // Bida, the black serpent of Wagadu that rained gold on the Ghana empire, coiled about a tower of Sahel mud: the plate on its brow is the weak point
+    boxM(m, -18, -56, -18, 18, -22, 18, 'abb'); boxM(m, -14, -22, -14, 14, 8, 14, 'abb'); boxM(m, -10, 8, -10, 10, 26, 10, 'abb'); // the mud tower
+    for (const [x, y, z] of [[-11, -44, 18], [0, -44, 18], [11, -44, 18], [-8, -12, 14], [8, -12, 14], [0, 16, 10]]) boxM(m, x - 1, y - 1, z, x + 1, y + 1, z + 6, 'ccc'); // its toron beams
+    for (const x of [-7, 0, 7]) lathe(m, [[34, 1], [26, 3.5]], 6, 'a', x, 6); // pinnacles
+    m.poly('e', ...ngon(6, 4.5, 0, 45, 31)); // the plate on its brow
+    const coil = range(15, (i) => { const a = i * 0.95 + t * 0.6; return [28 * Math.sin(a), -50 + i * 4.6, 28 * Math.cos(a)]; }), head = [0, 44, 24];
+    beads(m, [...coil, ...range(3, (j) => lerp3(coil[14], head, (j + 1) / 4))], 6, (i) => (i % 4 ? 'kn' : 'wk')); ballAt(m, ...head, 8.5, 'kn'); // the coils and head
+    m.sym('w', [3, 51, 22], [13, 64, 14], [7, 49, 20]); m.poly('r', [0, 40, 31], [-2, 33 + Math.sin(t * 12) * 2, 33], [2, 33 + Math.sin(t * 12) * 2, 33]); // a crest of gold, its tongue
+    for (let i = 0; i < 6; i++) { const y = 30 - ((t * 30 + i * 17) % 90), x = ((i * 37) % 70) - 35; m.poly('w', [x, y + 2.5, 26], [x + 2, y, 26], [x, y - 2.5, 26], [x - 2, y, 26]); } }); // the gold it rains
+  const mokeleMesh = (t, gape) => meshOf((m) => { // Mokele-mbembe, the long-necked beast that stops the rivers of the Congo basin, rising from the water: its mouth is the weak point
+    m.poly('q', ...flat(12, 56, -30, -6)); lathe(m, [[-6, 1], [-12, 24], [-24, 32], [-31, 32]], 8, 'sd', 0, -10); // the river and the beast's back
+    beads(m, range(5, (j) => [24 + j * 7, -27 + Math.sin(t * 2 + j) * 2, -20 + j * 3]), (j) => 6 - j, 'sd'); // its tail
+    const neck = range(6, (j) => [Math.sin(t * 1.5 + j * 0.5) * 3 * (j / 5), -10 + j * 10, 6 + Math.sin((j / 5) * Math.PI) * 10 + j * 1.5]), [hx, hy, hz] = neck[5];
+    beads(m, neck, (j) => 8.5 - j * 0.6, (j) => (j % 2 ? 'sd' : 'hs'));
+    ballAt(m, hx, hy + 6, hz + 5, 7.5, 'hs'); m.poly('h', [hx - 5, hy + 9, hz + 10], [hx + 5, hy + 9, hz + 10], [hx + 3, hy + 6, hz + 19], [hx - 3, hy + 6, hz + 19]); // the head and snout
+    m.poly('m', [hx - 3.5, hy + 4, hz + 18], [hx + 3.5, hy + 4, hz + 18], [hx + 3, hy + 1 - gape * 4, hz + 15], [hx - 3, hy + 1 - gape * 4, hz + 15]); // the mouth
+    m.poly('w', [hx - 1.5, hy + 12, hz + 7], [hx + 1.5, hy + 12, hz + 7], [hx, hy + 24, hz + 4]); // its horn
+    for (const e of [-1, 1]) m.poly('y', [hx + e * 3, hy + 10, hz + 11.5], [hx + e * 6, hy + 10, hz + 10.5], [hx + e * 4.5, hy + 12.5, hz + 11]); });
+  const adamastorMesh = (t, gape) => meshOf((m) => { // Adamastor, the giant of the storms that Camões set on the Cape of Good Hope: a face of rock with hair and beard of storm cloud, lightning about it; its mouth is the weak point
+    const f = faceMesh(gape); for (const [idx, c] of f.F) m.poly(c, ...idx.map((i) => f.V[i]));
+    for (let i = 0; i < 11; i++) { const a = (-1 + i / 5) * 1.9; ballAt(m, 54 * Math.sin(a), 8 + 54 * Math.cos(a), -14, 12 + (i % 3) * 2, i % 2 ? 'kc' : 'ck'); } // the clouds of his hair
+    for (let i = 0; i < 6; i++) ballAt(m, (-1 + i * 0.4) * 24, -58 - (2.5 - Math.abs(i - 2.5)) * 4, -6, 10, i % 2 ? 'kc' : 'ck'); // and of his beard
+    if ((t * 1.7) % 2 < 0.4) for (const e of [-1, 1]) { bar(m, 'y', [e * 58, 30, -2], [e * 68, 12, 0], 1.4); bar(m, 'y', [e * 68, 12, 0], [e * 58, 6, 0], 1.4); bar(m, 'y', [e * 58, 6, 0], [e * 66, -16, 0], 1.4); } }); // lightning
+  const tiamatMesh = (t, gape) => meshOf((m) => { // the mušḫuššu, Marduk's dragon, before Babylon's Ishtar Gate of blue glazed brick, standing for Tiamat of the creation myth: the plate on its chest is the weak point
+    boxM(m, -50, -62, -34, -28, 34, -16, 'bqq'); boxM(m, 28, -62, -34, 50, 34, -16, 'bqq'); boxM(m, -28, 14, -32, 28, 30, -18, 'bqq'); // the gate's towers and lintel
+    for (const x of [-46, -39, -32, 32, 39, 46]) boxM(m, x - 2.5, 34, -28, x + 2.5, 40, -22, 'bqq'); // battlements
+    for (const x of [-39, 39]) for (const y of [-40, -16, 8]) m.poly('w', ...ngon(8, 3, x, y, -15.6)); // rosettes of gold
+    const body = range(8, (j) => [Math.sin(j * 0.8 + t * 1.2) * 9 * (1 - j / 9), -52 + j * 11, 2 + j * 1.2]), [hx, hy, hz] = body[7], [cx, cy, cz] = body[3], [ax, ay, az] = body[5];
+    m.poly('e', ...ngon(6, 5, cx, cy, cz + 8.5)); beads(m, body, (j) => 9 - j * 0.4, (j) => (j % 2 ? 'sd' : 'hs')); // the weak point, the body
+    ballAt(m, hx, hy + 6, hz + 3, 8, 'hs'); m.poly('h', [hx - 5, hy + 9, hz + 8], [hx + 5, hy + 9, hz + 8], [hx + 2.5, hy + 6, hz + 22], [hx - 2.5, hy + 6, hz + 22]); m.poly('d', [hx - 4, hy + 3, hz + 8], [hx + 4, hy + 3, hz + 8], [hx + 2, hy + 2 - gape * 5, hz + 19], [hx - 2, hy + 2 - gape * 5, hz + 19]); // head, snout, jaw
+    bar(m, 'w', [hx, hy + 13, hz + 2], [hx + 3, hy + 30, hz - 3], 1.5); // its straight horn
+    for (const e of [-1, 1]) { m.poly('y', [hx + e * 3, hy + 11, hz + 10.5], [hx + e * 6.5, hy + 11, hz + 9.5], [hx + e * 4.5, hy + 13.5, hz + 10]); m.poly('c', [hx, hy + 4, hz + 20], [hx + e * 4, hy + 3 + Math.sin(t * 12) * 1.5, hz + 30], [hx + e * 2, hy + 3, hz + 29]); // eyes, forked tongue
+      bar(m, 'h', [ax + e * 6, ay, az + 4], [ax + e * 18, ay - 16, az + 8], 2.6); m.poly('w', [ax + e * 18 - 3, ay - 16, az + 8], [ax + e * 18 + 3, ay - 16, az + 8], [ax + e * 19, ay - 21, az + 9]); // a lion's forelegs
+      bar(m, 's', [e * 7, -46, 6], [e * 20, -60, 8], 3); m.poly('w', [e * 20 - 4, -60, 8], [e * 20 + 4, -60, 8], [e * 22, -65, 9]); } // an eagle's hind legs
+    const tail = range(7, (i) => [-14 - i * 4, -50 + i * 10 + Math.sin(t * 2 + i) * 2, -8]); beads(m, tail, (i) => 5.5 - i * 0.4, 'sd'); const [sx, sy, sz] = tail[6]; m.poly('c', [sx - 3, sy, sz], [sx + 3, sy, sz], [sx + 8, sy + 10, sz]); }); // the scorpion's tail and its sting
+  const kempirMesh = (t, gape) => meshOf((m) => { // Zhalmauyz Kempir, the seven-headed old witch of Kazakh tales, in a red chapan with a gold hem: the amulet on her breast is the weak point
+    lathe(m, [[8, 7], [0, 17], [-30, 27], [-50, 31, 'w'], [-54, 31]], 8, 'rz'); m.poly('m', ...ngon(6, 5.5, 0, -4, 18.5)); // the robe, the amulet
+    for (const e of [-1, 1]) { beads(m, [[e * 17, 4, 0], [e * 24, -8, 6], [e * 28, -20, 12]], 6, 'rz'); ballAt(m, e * 29, -27, 14, 4.5, 'hs'); for (const k of [-2, 0, 2]) m.poly('p', [e * 29 + k - 1, -30, 18], [e * 29 + k + 1, -30, 18], [e * 29 + k * 1.5, -37, 19]); } // arms, hands, claws
+    for (let i = 0; i < 7; i++) { const ph = (-1 + i / 3) * 1.25 + Math.sin(t * 1.6 + i) * 0.08, L = i === 3 ? 30 : 26, hx = Math.sin(ph) * L, hy = 10 + Math.cos(ph) * L, hz = 4 - Math.abs(i - 3) * 2;
+      ballAt(m, hx * 0.45, 10 + (hy - 10) * 0.45, hz, 4.5, 'hs'); m.poly('p', [hx - 8, hy + 6, hz - 3], [hx + 8, hy + 6, hz - 3], [hx + 10, hy - 10, hz - 4], [hx - 10, hy - 10, hz - 4]); ballAt(m, hx, hy, hz, 7.5, 'hs'); // the neck, the white hair, the head
+      for (const e of [-1, 1]) m.poly('k', [hx + e * 1.5, hy + 2, hz + 6.6], [hx + e * 4.5, hy + 2, hz + 6.4], [hx + e * 3, hy + 3.8, hz + 6.6]); m.poly('n', [hx - 3, hy - 2, hz + 6.6], [hx + 3, hy - 2, hz + 6.6], [hx + 2, hy - 4 - gape * 3, hz + 6.2], [hx - 2, hy - 4 - gape * 3, hz + 6.2]); // eyes, mouth
+      if (i === 3) { lathe(m, [[hy + 30, 1.2], [hy + 10, 5], [hy + 6, 7.5]], 6, 'r', hx, hz); ballAt(m, hx, hy + 31, hz, 2.5, 'w'); } } }); // the middle head wears a tall saukele
+  const makaraMesh = (t) => meshOf((m) => { // a stone chariot wheel of the Sun Temple at Konark, arched over by a makara, the sea beast of Indian temples (a crocodile's jaws, an elephant's trunk, a fish's tail): the hub is the weak point
+    const sp = t * 0.25, O = ngon(16, 40, 0, 6, 5, sp), I = ngon(16, 32, 0, 6, 5, sp), Ob = ngon(16, 40, 0, 6, -5, sp), Ib = ngon(16, 32, 0, 6, -5, sp), H = ngon(8, 9, 0, 6, 6, sp), Hb = ngon(8, 9, 0, 6, -4, sp);
+    m.poly('e', ...H); for (let k = 0; k < 8; k++) m.poly('b', H[k], Hb[k], Hb[(k + 1) % 8], H[(k + 1) % 8]); // the hub
+    for (let k = 0; k < 16; k++) { const n = (k + 1) % 16, a = (k * Math.PI) / 8 + sp; m.poly('a', O[k], O[n], I[n], I[k]); m.poly('b', O[k], Ob[k], Ob[n], O[n]); m.poly('b', I[k], I[n], Ib[n], Ib[k]); // the rim
+      bar(m, 'a', [8 * Math.cos(a), 6 + 8 * Math.sin(a), 3], [32 * Math.cos(a), 6 + 32 * Math.sin(a), 3], k % 2 ? 1.2 : 2.8); } // broad and thin spokes
+    for (let i = 0; i <= 10; i++) { const a = Math.PI * (1 - i / 10); ballAt(m, 48 * Math.cos(a), 6 + 48 * Math.sin(a), 6 + Math.sin(t * 2 + i) * 2, i ? 7 - i * 0.35 : 8, i % 2 ? 'gk' : 'kg'); } // the makara's body arching over
+    m.poly('g', [-50, 9, 11], [-66, 6, 10], [-50, 2, 11]); m.poly('k', [-50, 1, 10], [-64, -6 - Math.sin(t * 3) * 3, 9], [-50, -4, 10]); m.poly('y', [-47, 9, 13.5], [-44, 9, 13.5], [-45.5, 11.5, 13.5]); // jaws and eye
+    beads(m, [[-56, 13, 10], [-61, 19, 10], [-63, 26, 10], [-59, 31, 10], [-54, 30, 10]], 3, 'gk'); // its trunk curling up
+    for (const [dx, dy] of [[16, 10], [18, -2], [14, -14]]) m.poly('w', [50, 6, 6], [50 + dx, 6 + dy + 4, 6], [50 + dx, 6 + dy - 4, 6]); }); // its fish's tail
+  const bakunawaMesh = (t, gape) => meshOf((m) => { // Bakunawa of the Philippine tales, the sea serpent that rises to swallow the moon: its gaping mouth is the weak point
+    const body = range(7, (j) => [Math.sin(j * 0.9 + t * 1.2) * 15 * (1 - j / 8), -58 + j * 12, -6 + j * 2]), [hx, hy, hz] = body[6], [bx, by, bz] = body[4], f = Math.sin(t * 2.5) * 8;
+    m.poly('m', [hx - 6, hy + 8, hz + 12], [hx + 6, hy + 8, hz + 12], [hx + 6, hy - 2, hz + 12], [hx - 6, hy - 2, hz + 12]); // its throat
+    beads(m, body, (j) => 10 - j * 0.3, (j) => (j % 2 ? 'sd' : 'hs')); ballAt(m, hx, hy + 4, hz + 2, 10.5, 'hs');
+    m.poly('h', [hx - 10, hy + 7, hz + 9], [hx + 10, hy + 7, hz + 9], [hx + 7, hy + 12 + gape * 8, hz + 26], [hx - 7, hy + 12 + gape * 8, hz + 26]); m.poly('d', [hx - 9, hy, hz + 9], [hx + 9, hy, hz + 9], [hx + 6, hy - 6 - gape * 8, hz + 25], [hx - 6, hy - 6 - gape * 8, hz + 25]); // jaws
+    m.poly('c', [hx - 3, hy + 2, hz + 12.5], [hx + 3, hy + 2, hz + 12.5], [hx, hy - 1 - gape * 4, hz + 22]); for (const k of [-5, 0, 5]) m.poly('p', [hx + k - 1.5, hy + 11 + gape * 7, hz + 24], [hx + k + 1.5, hy + 11 + gape * 7, hz + 24], [hx + k, hy + 7 + gape * 6, hz + 24]); // tongue, fangs
+    m.poly('u', ...ngon(10, 8, hx, hy + 24 + gape * 6, hz + 30)); // the moon
+    for (const e of [-1, 1]) { m.poly('y', [hx + e * 3, hy + 12, hz + 8], [hx + e * 8, hy + 12, hz + 7], [hx + e * 5.5, hy + 15, hz + 7.5]); bar(m, 'w', [hx + e * 9, hy + 5, hz + 12], [hx + e * 26, hy + 2, hz + 16], 0.8); // eyes, whiskers
+      m.poly('c', [bx + e * 9, by + 4, bz + 2], [bx + e * 12, by + 1, bz + 2], [bx + e * 9, by - 4, bz + 2]); m.poly('s', [bx + e * 8, by + 2, bz], [bx + e * 36, by + 18 + f, bz - 6], [bx + e * 28, by - 4 + f * 0.5, bz - 4]); } }); // gills, small wings
+  const bunyipMesh = (t, gape) => meshOf((m) => { // the bunyip of Aboriginal Australian stories, risen from a billabong by the Murray, its dark hide painted with ochre and white dots: its eyes are the weak point
+    m.poly('q', ...flat(12, 54, -32)); const prof = [[16, 1], [10, 18], [-8, 27], [-24, 25], [-34, 18]]; lathe(m, prof, 10, 'kd'); ballAt(m, 0, 26, 10, 13, 'kd'); // the billabong, the body, the head
+    m.sym('e', [3.5, 31, 21.8], [8.5, 31.5, 20.5], [6, 28, 21.5]); // its eyes
+    m.poly('k', [-6, 25, 21], [6, 25, 21], [4, 18, 26], [-4, 18, 26]); m.poly('n', [-4, 18, 25.6], [4, 18, 25.6], [3, 15 - gape * 4, 24], [-3, 15 - gape * 4, 24]); m.sym('p', [4, 19, 26], [6, 19, 26], [5, 11, 27]); // snout, mouth, tusks
+    m.sym('k', [24, -4, 4], [46, -20 + Math.sin(t * 2) * 4, 10], [26, -14, 8]); // flippers
+    const R = (y) => { for (let i = 0; i + 1 < prof.length; i++) { const [y0, r0] = prof[i], [y1, r1] = prof[i + 1]; if (y <= y0 && y >= y1) return r0 + ((r1 - r0) * (y0 - y)) / (y0 - y1); } return 0; };
+    for (const [rr, n, c] of [[0, 1, 'p'], [6, 8, 'o'], [11, 12, 'p'], [16, 16, 'o']]) for (let k = 0; k < n; k++) { const a = (2 * Math.PI * k) / n, x = rr * Math.cos(a), y = -10 + rr * Math.sin(a), z = Math.sqrt(Math.max(0, R(y) ** 2 - x * x)) * 0.95 + 1.5; m.poly(c, [x, y + 1.3, z], [x + 1.3, y, z], [x, y - 1.3, z], [x - 1.3, y, z]); } }); // the dot painting on its belly
+  const krakenMesh = (t, gape) => meshOf((m) => { // the kraken of the Norse sagas, off the Faroes, lifting a longship: its beak is the weak point
+    lathe(m, [[58, 1], [46, 13], [20, 21], [0, 22], [-12, 16]], 8, 'hs'); m.sym('h', [8, 48, 0], [26, 62, -4], [12, 38, 0]); // the mantle and its fins
+    m.poly('m', [-5, -8, 20], [5, -8, 20], [0, -16, 23]); m.poly('m', [-3.5, -14, 21], [3.5, -14, 21], [0, -20 - gape * 4, 22.5]); // the beak
+    for (const e of [-1, 1]) { m.poly('y', ...ngon(8, 6, e * 12, 6, 19)); m.poly('k', [e * 12 - 4, 5, 19.4], [e * 12 + 4, 5, 19.4], [e * 12 + 4, 7, 19.4], [e * 12 - 4, 7, 19.4]); } // eyes
+    for (let i = 0; i < 8; i++) { const ph = (-1 + i / 3.5) * 1.25, s = Math.sin(ph), c = Math.cos(ph); beads(m, range(6, (j) => { const L = 4 + j * 9, w = Math.sin(t * 2.4 + i + j * 0.7) * 5 * (j / 5); return [s * (14 + L) + c * w, -12 - c * L + s * w, 6 + j * 1.5]; }), (j) => 6.5 - j * 0.8, (j) => (j % 2 ? 'sh' : 'hs')); } // eight arms
+    beads(m, range(6, (j) => [-18 - j * 6, -4 + j * 8, 8 + Math.sin(t * 2 + j) * 2]), (j) => 6 - j * 0.5, 'hs'); // a long arm raised
+    const y0 = 44 + Math.sin(t * 2) * 2; boxM(m, -74, y0, -4, -30, y0 + 6, 6, 'bbb'); bar(m, 'b', [-74, y0 + 3, 6.2], [-80, y0 + 16, 6.2], 2); bar(m, 'b', [-30, y0 + 3, 6.2], [-24, y0 + 16, 6.2], 2); // the longship and its stems
+    bar(m, 'b', [-52, y0 + 6, 0], [-52, y0 + 34, 0], 1); for (let k = 0; k < 3; k++) m.poly(k % 2 ? 'p' : 'c', [-64, y0 + 12 + k * 6, 0.4], [-40, y0 + 12 + k * 6, 0.4], [-40, y0 + 18 + k * 6, 0.4], [-64, y0 + 18 + k * 6, 0.4]); // the mast, the striped sail
+    for (let k = 0; k < 6; k++) m.poly(k % 2 ? 'w' : 'c', ...ngon(6, 2.6, -68 + k * 7, y0 + 3, 6.4)); }); // its round shields
   const faceMesh = (open) => meshOf((m) => { // a faceted stone mask of our own; the jaw drops as it opens
     const T0 = [0, 62, -4], FH = [0, 40, 10], NB = [0, 22, 16], NT = [0, -6, 30], UL = [0, -20, 14], LL = [0, -34 - open * 14, 12], CH = [0, -62 - open * 10, 0];
     const TR = [28, 50, -10], SR = [42, 18, -14], CR = [38, -14, -10], JR = [24, -44 - open * 6, -8], BR = [22, 26, 8], NR = [9, -10, 14], EI = [7, 18, 12], EO = [30, 22, 2], EL = [18, 8, 8], MR = [16, -26, 10];
@@ -2424,7 +2544,51 @@
     return { P: p, F: lin(R, sn, F, c), R: lin(R, c, F, -sn), U };
   }
   const meshScale = (p, px, h) => (px * C.Cartesian3.distance(p, viewer.camera.positionWC)) / (h / 2 / Math.tan((viewer.camera.frustum.fovy || rad(60)) / 2)) / 50; // so that 50 mesh units span px pixels on screen
-  const WEAK = { fortress: 'e', face: 'm', hive: 'm', beacon: 'e', snake: 'e', dragon: 'e', raptor: 'c', saucer: 'g', golem: 'e', dread: 'm', station: 'm', inca: 'e', medusa: 'm', orochi: 'm' }; // the colour of each boss's weak part in its mesh (the crystal's core and the hand's palm are their middles)
+  // December's ship: Santa Claus in his sleigh, under the name he has where the player lives, throwing presents at the enemies
+  const isXmas = () => new Date().getMonth() === 11;
+  const SANTA = { CL: 'Viejo Pascuero', AR: 'Papá Noel', UY: 'Papá Noel', PY: 'Papá Noel', BO: 'Papá Noel', PE: 'Papá Noel', CO: 'Papá Noel', EC: 'Papá Noel', ES: 'Papá Noel', MX: 'Santa Claus', US: 'Santa Claus', CA: 'Santa Claus', BR: 'Papai Noel', PT: 'Pai Natal',
+    FR: 'Père Noël', BE: 'Père Noël', IT: 'Babbo Natale', DE: 'Weihnachtsmann', AT: 'Weihnachtsmann', NL: 'Kerstman', GB: 'Father Christmas', IE: 'Father Christmas', AU: 'Father Christmas', NZ: 'Father Christmas', RU: 'Ded Moroz', PL: 'Święty Mikołaj',
+    FI: 'Joulupukki', SE: 'Jultomten', NO: 'Julenissen', DK: 'Julemanden', RO: 'Moș Crăciun', TR: 'Noel Baba', GR: 'Ágios Vasílis', HU: 'Télapó', JP: 'Santa Kurōsu', CN: 'Shèngdàn Lǎorén', KR: 'Santa Haraboji' };
+  const SANTA_LANG = { es: 'Papá Noel', pt: 'Papai Noel', fr: 'Père Noël', it: 'Babbo Natale', de: 'Weihnachtsmann', nl: 'Kerstman', ru: 'Ded Moroz', pl: 'Święty Mikołaj', fi: 'Joulupukki', sv: 'Jultomten', da: 'Julemanden', ro: 'Moș Crăciun', tr: 'Noel Baba', ja: 'Santa Kurōsu', zh: 'Shèngdàn Lǎorén', ko: 'Santa Haraboji' };
+  const SANTA_TZ = { 'America/Santiago': 'CL', 'America/Punta_Arenas': 'CL', 'Pacific/Easter': 'CL', 'America/Montevideo': 'UY', 'America/Asuncion': 'PY', 'America/La_Paz': 'BO', 'America/Lima': 'PE', 'America/Bogota': 'CO', 'America/Guayaquil': 'EC',
+    'Europe/Madrid': 'ES', 'America/Mexico_City': 'MX', 'America/Sao_Paulo': 'BR', 'Europe/Lisbon': 'PT', 'Europe/Paris': 'FR', 'Europe/Brussels': 'BE', 'Europe/Rome': 'IT', 'Europe/Berlin': 'DE', 'Europe/Vienna': 'AT', 'Europe/Amsterdam': 'NL', 'Europe/London': 'GB', 'Europe/Dublin': 'IE',
+    'Europe/Moscow': 'RU', 'Europe/Warsaw': 'PL', 'Europe/Helsinki': 'FI', 'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK', 'Europe/Bucharest': 'RO', 'Europe/Istanbul': 'TR', 'Europe/Athens': 'GR', 'Europe/Budapest': 'HU', 'Asia/Tokyo': 'JP', 'Asia/Shanghai': 'CN', 'Asia/Seoul': 'KR',
+    'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Pacific/Auckland': 'NZ' };
+  const santaName = () => { const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'], tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const here = SANTA_TZ[tz] || (tz.startsWith('America/Argentina/') ? 'AR' : null); if (here) return SANTA[here]; // the clock tells the country best: a browser in Chile may say es-419 or es-ES
+    for (const l of langs) { const r = (l.split('-')[1] || '').toUpperCase(); if (SANTA[r]) return SANTA[r]; } // otherwise the country in the browser's language, as in en-US
+    return SANTA_LANG[(langs[0] || 'en').split('-')[0]] || 'Santa Claus'; };
+  SHIPS.trineo = { get name() { return santaName(); }, xmas: true, gifts: true, tip: [15, 9, 4], tail: -34,
+    col: { r: '#d6202a', k: '#8c1018', p: '#f6f6f2', y: '#e8b923', b: '#7a4a24', u: '#a07a4a', c: '#f2c6a0', e: '#ff2a2a' },
+    mesh: meshOf((m) => {
+      boxM(m, -14, -4, -30, 14, 8, 16, 'rrk'); boxM(m, -14, 8, -30, 14, 11, -24, 'rrk'); m.poly('y', [-14.2, 6, 16.2], [14.2, 6, 16.2], [14.2, 8, 16.2], [-14.2, 8, 16.2]); // the sleigh, its high back, a gold trim
+      for (const e of [-1, 1]) { boxM(m, e * 12 - 1, -10, -34, e * 12 + 1, -8, 22, 'yyy'); boxM(m, e * 12 - 1, -8, 20, e * 12 + 1, 2, 23, 'yyy'); boxM(m, e * 12 - 1, -8, -10, e * 12 + 1, -4, -8, 'yyy'); } // the runners
+      ballAt(m, 9, 14, -16, 7, 'uu'); bar(m, 'y', [6, 21, -16], [12, 21, -16], 0.8); // the sack of presents
+      lathe(m, [[30, 3], [24, 8], [10, 10.5], [8, 10]], 8, 'r', 0, -4); lathe(m, [[11, 10.7], [8, 10.7]], 8, 'p', 0, -4); // Santa's coat and its white hem
+      ballAt(m, 0, 34, -4, 5.5, 'c'); m.poly('p', [-5, 34, 1.4], [5, 34, 1.4], [0, 24, 4]); // his face and beard
+      lathe(m, [[46, 0.6], [38, 4.5], [37.5, 5.8], [36, 5.8]], 8, 'r', 0, -5); ballAt(m, 0, 47, -6, 1.8, 'p'); lathe(m, [[38, 6], [36, 6]], 8, 'p', 0, -5); // his cap, its pompom and fur
+      for (const e of [-1, 1]) beads(m, [[e * 9, 24, 0], [e * 11, 20, 6], [e * 6, 17, 12]], 3, 'r'); // his arms, holding the reins
+      for (let r = 0; r < 2; r++) for (const e of [-1, 1]) { const z = 44 + r * 26, x = e * 9; // two pairs of reindeer
+        boxM(m, x - 3, 2, z - 9, x + 3, 9, z + 9, 'bbb'); for (const [dx, dz] of [[-2, -7], [2, -7], [-2, 7], [2, 7]]) boxM(m, x + dx - 0.8, -6, z + dz - 0.8, x + dx + 0.8, 2, z + dz + 0.8, 'bbb'); // body and legs
+        ballAt(m, x, 13, z + 11, 3.2, 'bb'); bar(m, 'b', [x, 15, z + 10], [x + e * 5, 22, z + 9], 0.7); bar(m, 'b', [x + e * 3, 19, z + 9.5], [x + e * 1, 23, z + 9.5], 0.6); // head and antlers
+        if (r === 1) ballAt(m, x, 12.5, z + 14.5, 1.3, 'ee'); // the leading pair: red noses
+        bar(m, 'y', [e * 6, 18, 12], [x, 8, z - 8], 0.4); } }) }; // the reins
+  const FIN3D = { // mesh, colours, scale; e and m (the weak parts) are set when drawn
+    piasa: [piasaMesh, { h: '#5aa05a', s: '#3a7a3a', d: '#1c241c', c: '#c8302a', a: '#efe6cf', p: '#ffffff', y: '#ffd23a', w: '#d9d4c8' }, 0.9],
+    camazotz: [camazotzMesh, { h: '#6a5580', s: '#4a3a5c', d: '#2a1f36', w: '#c9a0d8', p: '#ffffff', y: '#ffd23a', k: '#120c18', a: '#ddd2bf', b: '#a89c88', g: '#2f9e6e', tex: STONE, texOn: 'ab' }, 0.9],
+    lusca: [luscaMesh, { h: '#5f7f96', d: '#c9d6de', s: '#4a6a80', o: '#b5476a', q: '#e89ab0', p: '#ffffff', k: '#111111' }, 0.95],
+    anteo: [anteoMesh, { h: '#c0703f', s: '#8f4d2a', d: '#5a2c18', b: '#8a6a44', w: '#e9dcc0', y: '#1a1a1a', tex: STONE, texOn: 'hsdb' }, 0.95],
+    bida: [bidaMesh, { a: '#c58a52', b: '#9a6638', c: '#5a3a1c', k: '#1a1a1e', n: '#34343c', w: '#f2c230', r: '#e0283a', tex: STONE, texOn: 'ab' }, 0.95],
+    mokele: [mokeleMesh, { h: '#8a8f6a', s: '#66704c', d: '#3c4430', q: '#3d6b4a', w: '#e8dcc0', y: '#ffd23a' }, 1],
+    adamastor: [adamastorMesh, { h: '#9f9a90', s: '#7c776e', d: '#4a4640', k: '#4c5260', c: '#7f8796', y: '#fff6a8', tex: STONE, texOn: 'hsd' }, 0.9],
+    tiamat: [tiamatMesh, { h: '#e8c35a', s: '#b88a2a', d: '#6e4e14', w: '#fff1c0', c: '#d8432a', y: '#111111', b: '#2a5bbf', q: '#183e86' }, 0.95],
+    kempir: [kempirMesh, { r: '#b2222f', z: '#7a141e', w: '#e0b040', h: '#e3c9a8', s: '#c09f7c', p: '#f2f2f2', k: '#111111', n: '#3a1010' }, 1],
+    makara: [makaraMesh, { a: '#c9b9a0', b: '#9c8b72', g: '#1f9e8c', k: '#13665a', w: '#e8b84a', y: '#111111', tex: STONE, texOn: 'ab' }, 0.95],
+    bakunawa: [bakunawaMesh, { h: '#3aa6b9', s: '#2b7f96', d: '#164a5a', p: '#ffffff', c: '#d8333f', u: '#e9eef7', w: '#e8c35a', y: '#ffd23a' }, 1],
+    bunyip: [bunyipMesh, { k: '#3b2a1e', d: '#22170f', o: '#d9822b', p: '#f3ead8', q: '#2b6f8a', n: '#1a0e08' }, 1],
+    kraken: [krakenMesh, { h: '#c0473f', s: '#8e2a28', y: '#ffd23a', k: '#111111', b: '#7a5230', w: '#e8d9a8', c: '#b2222f', p: '#f2efe6' }, 0.85],
+  };
+  const WEAK = { fortress: 'e', face: 'm', hive: 'm', beacon: 'e', snake: 'e', dragon: 'e', raptor: 'c', saucer: 'g', golem: 'e', dread: 'm', station: 'm', inca: 'e', medusa: 'm', orochi: 'm', piasa: 'm', camazotz: 'm', lusca: 'm', anteo: 'e', bida: 'e', mokele: 'm', adamastor: 'm', tiamat: 'e', kempir: 'm', makara: 'e', bakunawa: 'm', bunyip: 'e', kraken: 'm' }; // the colour of each boss's weak part in its mesh (the crystal's core and the hand's palm are their middles)
   function crystalBall(x, y, R, rgb, rim = 2) { // a shield: a crystal ball, clear in the middle, tinted and brighter towards its rim, with the light it catches
     g.save(); g.shadowBlur = 0;
     const body = g.createRadialGradient(x, y, R * 0.35, x, y, R); body.addColorStop(0, `rgba(${rgb},0)`); body.addColorStop(0.72, `rgba(${rgb},.07)`); body.addColorStop(0.93, `rgba(${rgb},.3)`); body.addColorStop(1, `rgba(${rgb},.6)`);
@@ -2470,6 +2634,7 @@
     else if (k === 'inca') dm(incaMesh(t), foeAxes(o.p, Math.sin(t * 0.5) * 0.35), { h: '#ffcf3a', s: '#e0a21c', d: '#9a6a10', w: '#fff0a0', e: open ? '#ff5a1a' : '#ffe27a', a: '#ddd2bf', b: '#a89c88', g: '#22b8a8', c: '#d8432a', y: '#111111', tex: STONE, texOn: 'ab' }, white, sc * 0.95, null);
     else if (k === 'medusa') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(medusaMesh(t, gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#c4d2a4', s: '#94a679', d: '#5f6e4b', e: col, m: gape > 0.05 ? '#ff2d55' : '#3a1418', w: '#d9a441', g: '#4caf50', k: '#1f5f2a', y: '#ffeb3b', c: '#ff1744' }, white, sc, null); }
     else if (k === 'orochi') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(orochiMesh(t, gape), foeAxes(o.p, Math.sin(t * 0.4) * 0.4), { h: '#9cbc78', s: '#6f9256', d: '#45603a', e: col, m: open ? '#e0283a' : '#6a1c22', w: '#e8d9a8', p: '#ffffff' }, white, sc, null); }
+    else if (FIN3D[k]) { const [mk, cl, s3] = FIN3D[k], gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(mk(t, gape), foeAxes(o.p, o.rage ? t * 3 : Math.sin(t * 0.5) * 0.35), { ...cl, e: open ? '#ff2d55' : col, m: open ? '#ff2d55' : '#4a1418' }, white, sc * s3, null); }
     else if (k === 'golem') dm(golemMesh(t), foeAxes(o.p, Math.sin(t * 0.8) * 0.5), { h: '#ddd2bf', s: '#b3a691', d: '#7d7162', e: col, tex: STONE, texOn: 'hsd' }, white, sc * 0.9, null);
     else if (k === 'dread') { const lit = (n) => (n <= 3 - (o.stage || 1) ? '#39ff14' : '#1c2a1c'); dm(dreadMesh(open ? 1 : 0), foeAxes(o.p, Math.sin(t * 0.6) * 0.45), { h: '#aeb6c4', s: '#7c8596', d: '#474e5c', e: '#6ee7ff', w: '#59616f', m: open ? (Math.sin(now / 60) > 0 ? '#ff2d55' : '#ffd0d8') : '#141820', a: lit(0), b: lit(1), c: lit(2) }, white, sc, null); }
     else dm(STATION, foeAxes(o.p, Math.sin(t * 0.5) * 0.8), { h: '#dfe5ee', s: '#aab3c2', d: '#5d6678', w: '#2f6fd8', p: '#1f4fa8', m: open ? '#ff2d55' : '#33415c' }, white, sc * 0.9, null); // the orbital station
@@ -2485,7 +2650,7 @@
   function drawShip3D(w, h) {
     const ax = shipAxes(), toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, cam = viewer.camera, md = shipModel();
     const px = (h / 2 / Math.tan((cam.frustum.fovy || rad(60)) / 2)) / Math.max(60, chase ? chase.d : 380); // pixels per metre at the ship
-    drawMesh(md.mesh, ax, { ...shipCol(skin(1), hull1()), ...wornCol() }, performance.now() - hit < 200, 1, null, true);
+    drawMesh(md.mesh, ax, { ...shipCol(skin(1), hull1()), ...wornCol(), ...md.col }, performance.now() - hit < 200, 1, null, true);
     const tail = toWin(scene, shipPoint(ax, 0, 1, md.tail));
     const drive = landing === 'parked', lv = drive ? GWARPS.indexOf(gWarp) * 2 : Math.max(0, [...WARPS, ...HYPER].indexOf(warp === 200 ? 100 : warp)), gas = drive ? Math.min(1, Math.abs(s.taxi || 0) / 300) : s.throttle; // the ground turbo has fewer levels: every other colour
     if (tail && (drive ? gas > 0.02 : !landing)) { const fr = px * (9 + 12 * gas + 3.5 * lv + (boost ? 8 : 0)) * (drive ? 0.6 : 1) * (0.9 + 0.1 * Math.sin(performance.now() / (40 - 2 * lv))); glow(g, tail.x, tail.y, fr, FLAME[lv]); if (lv > 2) glow(g, tail.x, tail.y, fr * (0.25 + 0.04 * lv), '#ffffff'); } // the engine flame: bigger with the gas, and bigger, hotter and with a white core as the turbo rises
@@ -2509,7 +2674,7 @@
   function shipBack(x, y, R, color, roll = 0, hurtT = 0, model, P, o = {}) { // o.ax: its own attitude instead of the view from behind; o.marks: the roundel and flag it wears // a starship flying ahead, in its model and colour: R pixels from the middle to a wing tip, at the world point P or 200 m into the screen at x, y
     if (!P) { const ray = viewer.camera.getPickRay(new C.Cartesian2(x, y)); if (!ray) return; P = C.Cartesian3.add(ray.origin, C.Cartesian3.multiplyByScalar(ray.direction, 200, new C.Cartesian3()), new C.Cartesian3()); }
     const md = shipModel(model), ax = o.ax || backAxes(P, roll), sc = meshScale(P, R, hud.clientHeight);
-    drawMesh(md.mesh, ax, { ...shipCol(color, model ? null : hull1()), ...(o.marks || (model ? {} : wornCol())) }, performance.now() - hurtT < 200, sc, null, true); // only the pilot's own ship wears the insignia
+    drawMesh(md.mesh, ax, { ...shipCol(color, model ? null : hull1()), ...(o.marks || (model ? {} : wornCol())), ...md.col }, performance.now() - hurtT < 200, sc, null, true); // only the pilot's own ship wears the insignia
     const t = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(scene, shipPoint(ax, 0, sc, md.tail * sc));
     if (t) glow(g, t.x, t.y, R * 0.3, '#7fd4ff'); // its engine
   }
@@ -2566,7 +2731,7 @@
       const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, q = toWin(scene, remote.p), d = C.Cartesian3.distance(remote.p, viewer.camera.positionWC);
       if (q) {
         const R = clamp(40000 / d, 14, 90);
-        drawMesh(shipModel(remote.m).mesh, remote.h == null ? foeAxes(remote.p, Math.PI) : axesAt(remote.p, remote.h, remote.pt, remote.r), shipCol(remote.skin), now - (remote.hitT || 0) < 200, meshScale(remote.p, R, h), null, true); // the other pilot's ship, with its model and colour
+        drawMesh(shipModel(remote.m).mesh, remote.h == null ? foeAxes(remote.p, Math.PI) : axesAt(remote.p, remote.h, remote.pt, remote.r), { ...shipCol(remote.skin), ...shipModel(remote.m).col }, now - (remote.hitT || 0) < 200, meshScale(remote.p, R, h), null, true); // the other pilot's ship, with its model and colour
         if (now - (remote.shot || 0) < 150) glow(g, q.x, q.y - R * 0.6, R * 0.5, '#ff3b30'); // its lasers firing
         g.save(); g.fillStyle = remote.skin; text(`${remote.name} · ${(d / 1000).toFixed(1)} km · ${T('VIDA')} ${Math.max(0, Math.round(remote.hp))}`, q.x, q.y + R + 14, 12); g.restore();
       }
@@ -2702,9 +2867,17 @@
   }
   const padFocus = (e) => { if (pad.el) pad.el.classList.remove('padfocus'); pad.el = e || null; if (e) { e.classList.add('padfocus'); e.focus(); e.scrollIntoView({ block: 'nearest' }); } };
   // The controls panel (K): the keyboard as a picture, or the pad's buttons while one is connected
-  const showKeys = (open) => { $('flyKeys').classList.toggle('pad', pad.on); $('padMap').hidden = !pad.on; $('flyKeys').hidden = !open; $('flyRules').hidden = true; };
+  const showKeys = (open, popup = false) => { $('flyKeys').classList.toggle('pad', pad.on); $('flyKeys').classList.toggle('popup', open && popup); $('padMap').hidden = !pad.on; $('flyKeys').hidden = !open; $('flyRules').hidden = true; if (!open && pad.el && $('flyKeys').contains(pad.el)) padFocus(null); };
+  const keysPop = () => !$('flyKeys').hidden && $('flyKeys').classList.contains('popup'); // opened from the pause menu: a window of its own over the paused game
+  const rsSens = () => +localStorage.getItem('oge.padRS') || 1, boostLv = () => +localStorage.getItem('oge.boostLv') || 1; // the right stick's sensitivity; the turbo levels a burst (A or E) adds
+  { const li = Object.assign(document.createElement('li'), { className: 'padSet' }), lab = (t, el) => { const l = document.createElement('label'); l.append(T(t) + ' ', el); return l; };
+    const rs = Object.assign(document.createElement('input'), { type: 'range', min: 0.25, max: 3, step: 0.25, value: rsSens() }), rv = document.createElement('b'), show = () => { rv.textContent = '×' + rs.value; };
+    rs.oninput = () => { localStorage.setItem('oge.padRS', rs.value); show(); }; show();
+    const bl = document.createElement('select'); [[1, '+1 nivel'], [2, '+2 niveles'], [3, '+3 niveles']].forEach(([v, t]) => bl.add(new Option(T(t), v))); bl.value = String(boostLv()); bl.onchange = () => localStorage.setItem('oge.boostLv', bl.value);
+    const close = Object.assign(document.createElement('button'), { type: 'button', textContent: T('Cerrar') }); close.onclick = () => showKeys(false);
+    li.append(lab('Sensibilidad del stick derecho', rs), rv, lab('Turbo del botón A (y de E)', bl), close); $('flyKeys').append(li); }
   let pauseUp = false; // the pause menu is wanted (it shows while the game is held)
-  const resumeFlight = () => { if (pad.menu) padMenu(false); paused = false; pauseUp = false; last = performance.now(); };
+  const resumeFlight = () => { if (keysPop()) showKeys(false); if (pad.menu) padMenu(false); paused = false; pauseUp = false; last = performance.now(); };
   const desk = () => $('flyBtns').classList.contains('keyboard'); // with a keyboard the column of buttons is hidden: the options are in the K panel
   function padMenu(open) { // Back: the options of the flight, chosen with the pad; alone, the game waits meanwhile
     pad.menu = open; keys.clear(); padFocus(null);
@@ -2712,7 +2885,7 @@
     if (open && !paused && !(p2 || ws || remote)) { paused = pad.held = true; } else if (!open && pad.held) { pad.held = paused = false; last = performance.now(); }
   }
   addEventListener('keydown', (e) => {
-    const dlg = [...document.querySelectorAll('dialog[open]')].pop(), pm = $('flyPause'), root = dlg || (pm && !pm.hidden ? pm : null);
+    const dlg = [...document.querySelectorAll('dialog[open]')].pop(), pm = $('flyPause'), root = dlg || (keysPop() ? $('flyKeys') : pm && !pm.hidden ? pm : null);
     if (!root || e.ctrlKey || e.altKey || e.metaKey) return;
     const a = document.activeElement, typing = !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'button', 'submit', 'color'].includes(a.type)));
     const k = e.key.toLowerCase(), dir = { arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd', arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r' }[k];
@@ -2732,7 +2905,7 @@
   }, true);
   function padUI(dlg, hit, lx, ly) {
     if (!dlg && hit(9)) { padFocus(null); return resumeFlight(); } // Start leaves the pause menu, as Enter does // the pad in a menu or a dialog: d-pad or left stick move the focus (left / right change a list or a number), A presses, B or Back close
-    const els = [...(dlg || (desk() ? $('flyPause') : $('flyExtra'))).querySelectorAll('button, select, input, textarea')].filter((e) => !e.disabled && e.offsetParent), now = performance.now();
+    const els = [...(dlg || (keysPop() ? $('flyKeys') : desk() ? $('flyPause') : $('flyExtra'))).querySelectorAll('button, select, input, textarea')].filter((e) => !e.disabled && e.offsetParent), now = performance.now();
     const tilt = now > pad.navT, dir = (i, v) => hit(i) || (tilt && v), up = dir(12, ly < -0.6), dn = dir(13, ly > 0.6), lf = dir(14, lx < -0.6), rt = dir(15, lx > 0.6);
     if (up || dn || lf || rt) pad.navT = now + 220; // a held stick steps four times a second
     const cur = els.includes(pad.el) ? pad.el : null, i = els.indexOf(cur);
@@ -2741,10 +2914,11 @@
     else if ((lf || rt) && (cur.type === 'range' || cur.type === 'number')) { try { if (rt) cur.stepUp(); else cur.stepDown(); cur.dispatchEvent(new Event('input', { bubbles: true })); } catch { /* a number without a step stays as it is */ } }
     else if (up || dn || lf || rt) padFocus(els[(i + (dn || rt ? 1 : -1) + els.length) % els.length]);
     if (hit(0) && cur) cur.click();
+    if ((hit(1) || hit(8)) && !dlg && keysPop()) { showKeys(false); return; } // B closes the controls window and leaves the pause menu up
     if (hit(1) || hit(8)) { padFocus(null); if (dlg) { dlg.dispatchEvent(new Event('cancel')); if (dlg.open) dlg.close(); } else padMenu(false); }
   }
   function readPad() {
-    { const pm = $('flyPause'), held = on && (paused || pad.menu); if (!held) pauseUp = false; if (pm) pm.hidden = !(held && pauseUp); if (on && paused) engineHum(0); } // every frame, paused or not: the pause menu follows the game's state, and a held game is silent
+    { const pm = $('flyPause'), held = on && (paused || pad.menu); if (!held) pauseUp = false; if (pm) pm.hidden = !(held && pauseUp) || keysPop(); if (on && paused) engineHum(0); } // every frame, paused or not: the pause menu follows the game's state, and a held game is silent
     const gp = SPLIT ? window.OGE_SPLIT_PAD : [...(navigator.getGamepads ? navigator.getGamepads() : [])].find((p) => p && p.connected); // a half of a split screen gets its own pad from the page around it
     pad.on = !!gp; if (!gp) return;
     const dz = (v) => (Math.abs(v) < 0.15 ? 0 : v), down = (i) => { const b = gp.buttons[i]; return !!b && (b.pressed || b.value > 0.5); }, hit = (i) => down(i) && !padPrev[i];
@@ -2758,8 +2932,8 @@
         if (pad.free) { pad.aim0 = aimMouse; aimMouse = true; } else aimMouse = !!pad.aim0;
         OGE.toast(T(pad.free ? 'Mando: apuntado libre con el stick derecho (R3 vuelve a fijar enemigos).' : 'Mando: el stick derecho elige el enemigo fijado.'));
       }
-      if (pad.free) { if (rx || ry) { mouse.x = clamp(mouse.x + rx * 14, 0, hud.clientWidth); mouse.y = clamp(mouse.y + ry * 14, 0, hud.clientHeight); } }
-      else { const m = Math.hypot(rx, ry); if (m > 0.6 && !pad.flick) { pad.flick = true; pickLock(rx / m, ry / m); } else if (m < 0.3) pad.flick = false; } // one push of the stick, one change of target
+      if (pad.free) { if (rx || ry) { mouse.x = clamp(mouse.x + rx * 14 * rsSens(), 0, hud.clientWidth); mouse.y = clamp(mouse.y + ry * 14 * rsSens(), 0, hud.clientHeight); } }
+      else { const m = Math.hypot(rx, ry); if (m > clamp(0.6 / rsSens(), 0.25, 0.95) && !pad.flick) { pad.flick = true; pickLock(rx / m, ry / m); } else if (m < 0.3) pad.flick = false; } // one push of the stick, one change of target
       if (down(4) && down(5)) { if (!pad.combo) { pad.combo = true; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'y' })); } } // both bumpers together: first or third person
       else { for (const [i, key] of [[4, 'u'], [5, 'v']]) if (padPrev[i] && !down(i) && !pad.combo) { document.dispatchEvent(new KeyboardEvent('keydown', { key })); document.dispatchEvent(new KeyboardEvent('keyup', { key })); } // alone, a bumper acts as it is let go (LB the race item, RB the bomb): pressed, it could still become the pair
         if (!down(4) && !down(5)) pad.combo = false; }
@@ -2797,13 +2971,13 @@
   // ---------- Simplified physics ----------
   // OpenStarshipEarth maneuvers: barrel roll (R), full loop (V) and half loop with a roll out, to turn back (F).
   let man = null, lastRoll = 1; // man: { type, t0, dur, dir }
-  function startBoost() { // two turbo levels for 2.5 seconds
+  function startBoost() { // one to three turbo levels (as set in the controls window) for 2.5 seconds
     if (landing) return; // on the ground E is the accelerator of the 'car'
     stopped = false;
     if (s.v < (A.v0 || 300)) { s.v = A.v0 || 300; s.throttle = Math.max(s.throttle, 0.5); } // stopped with Q: E gets it moving again
     if (boost || performance.now() < boostCd) return;
     stopped = false;
-    const to = warp > 100 ? warp : WARPS[Math.min(WARPS.length - 1, WARPS.indexOf(warp) + 2)]; // two turbo levels up (the hyper turbo is already past them)
+    const to = warp > 100 ? warp : WARPS[Math.min(WARPS.length - 1, WARPS.indexOf(warp) + boostLv())]; // the burst's turbo levels up (the hyper turbo is already past them)
     boost = { t0: performance.now(), from: warp, to }; boostCd = performance.now() + 3500; setWarp(to); sfx('thrust');
   }
   function maneuver(type) {
@@ -2973,7 +3147,8 @@
       g.save(); g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = sh.big ? 24 : 12; g.lineWidth = (sh.big ? 12 : 5) * (1 - a) + 1; g.lineCap = 'round';
       if (sh.big) glow(g, sh.x, sh.y, 14 + 40 * a, col);
       const from = tp3 && sh.who === 1 && tp3.tips[0] && tp3.tips[1] ? tp3.tips.map((q) => [q.x, q.y]) : [[cx - w * 0.38, h], [cx + w * 0.38, h]]; // from the wing tips in third person
-      for (const [sx, sy] of from) line(sx + (sh.x - sx) * a, sy + (sh.y - sy) * a, sx + (sh.x - sx) * b, sy + (sh.y - sy) * b);
+      if (sh.who === 1 && shipModel().gifts) { g.shadowBlur = 0; const r = (sh.big ? 16 : 9) * (1 - a * 0.6); from.forEach(([sx, sy], n) => { g.save(); g.translate(sx + (sh.x - sx) * a, sy + (sh.y - sy) * a); g.rotate(a * 6 + n); g.fillStyle = ['#2e9e44', '#2a6fdb', '#d6202a', '#9b3fd6'][(Math.floor(sh.t) + n) % 4]; g.fillRect(-r, -r, r * 2, r * 2); g.fillStyle = '#f5d142'; g.fillRect(-r, -r * 0.2, r * 2, r * 0.4); g.fillRect(-r * 0.2, -r, r * 0.4, r * 2); g.restore(); }); } // Santa throws presents
+      else for (const [sx, sy] of from) line(sx + (sh.x - sx) * a, sy + (sh.y - sy) * a, sx + (sh.x - sx) * b, sy + (sh.y - sy) * b);
       g.restore();
     }
     if (charge && performance.now() - charge > 200) { // the charge building up: full when it pulses
@@ -3358,7 +3533,7 @@
     const big = (text, fn) => Object.assign(document.createElement('button'), { type: 'button', textContent: T(text), onclick: fn }), pm = Object.assign(document.createElement('div'), { id: 'flyPause', hidden: true });
     hud.after(pm);
     pm.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && (b.classList.contains('autoDest') || /\d+ (monedas|coins)/.test(b.textContent))) resumeFlight(); }, true); // what is bought or set going needs the flight running
-    pm.append(Object.assign(document.createElement('h3'), { textContent: T('Pausa') }), big('Continuar (Intro)', () => resumeFlight()), big('Controles (K)', () => showKeys($('flyKeys').hidden)), big('Salir del vuelo (Esc)', () => { resumeFlight(); stop(); }), $('flyScores'), $('flyFlags'), $('flyArms'), $('flyColors'), $('flyMp'), $('flyReset'), $('flyShip'), $('flySun'), $('flyClouds'), $('flyWx'), $('flyFull'), $('flyCrt'), $('flyThird'), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar escudo: 10 monedas (G)'), onclick: () => { if (pad.menu) padMenu(false); buyShield(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar bomba: 15 monedas (5)'), onclick: () => { if (pad.menu) padMenu(false); buyBomb(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Reparar la nave: 20 monedas (7)'), onclick: () => { if (pad.menu) padMenu(false); buyRepair(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Escudo antiasteroides: 20 monedas la capa (6)'), onclick: () => { if (pad.menu) padMenu(false); buyRockShield(); } }),
+    pm.append(Object.assign(document.createElement('h3'), { textContent: T('Pausa') }), big('Continuar (Intro)', () => resumeFlight()), big('Controles (K)', () => showKeys(true, true)), big('Salir del vuelo (Esc)', () => { resumeFlight(); stop(); }), $('flyScores'), $('flyFlags'), $('flyArms'), $('flyColors'), $('flyMp'), $('flyReset'), $('flyShip'), $('flySun'), $('flyClouds'), $('flyWx'), $('flyFull'), $('flyCrt'), $('flyThird'), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar escudo: 10 monedas (G)'), onclick: () => { if (pad.menu) padMenu(false); buyShield(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar bomba: 15 monedas (5)'), onclick: () => { if (pad.menu) padMenu(false); buyBomb(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Reparar la nave: 20 monedas (7)'), onclick: () => { if (pad.menu) padMenu(false); buyRepair(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Escudo antiasteroides: 20 monedas la capa (6)'), onclick: () => { if (pad.menu) padMenu(false); buyRockShield(); } }),
       ...[...DEST, 'down'].map((d) => Object.assign(document.createElement('button'), { type: 'button', className: 'autoDest', textContent: `${T('Piloto automático')} → ${T(PLACES[d] || 'la superficie')}`, onclick: () => { if (pad.menu) padMenu(false); autopilot(d); } }))); // the autopilot can be chosen here as well as with 1, 2, 3 $('flyKeys').style.right = $('flyRules').style.right = '12px'; // no column of buttons beside them // the few actions without a key live in the K panel
   } else { $('flyBtns').classList.add('touch'); document.body.classList.add('touchdev'); } // on a phone the stick steers (left half of the screen): the right column keeps the touch actions and the speed
   $('flyThird').onclick = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'y' }));
