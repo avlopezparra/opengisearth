@@ -90,7 +90,7 @@
     'Acercar a la selección': 'Zoom to selection',
     'Borrar lo seleccionado (Supr)': 'Delete selected (Del)',
     'Caja de herramientas': 'Toolbox',
-    'Cerrar': 'Close',
+    'Cerrar': 'Close', 'Sensibilidad del stick derecho': 'Right stick sensitivity', 'Turbo del botón A (y de E)': 'A button (and E) turbo', '+1 nivel': '+1 level', '+2 niveles': '+2 levels', '+3 niveles': '+3 levels',
     'Buscar herramienta…': 'Search tool…',
     'Buscar herramienta': 'Search tool',
 
@@ -701,7 +701,7 @@
     '🗺 Aventura': "🗺 Adventure",
     'Modo aventura: etapas por países; recoge sus banderas y derrota al jefe de la capital': "Adventure mode: country stages; collect its flags and beat the boss of the capital",
     'No se encontró el país de la etapa.': "The stage country was not found.",
-    'Coloso de cristal': 'Crystal colossus', 'Colmena': 'Hive', 'Faro': 'Beacon', '¡El Faro entra en furia!': 'The Beacon is raging!',
+    'Coloso de cristal': 'Crystal colossus', 'Colmena': 'Hive', 'Faro': 'Beacon', '¡El Faro entra en furia!': 'The Beacon is raging!', '¡entra en furia!': 'is raging!',
     '💎 Coloso de cristal: su escudo solo se abre 2 de cada 5 segundos; dispara cuando el núcleo esté rojo.  🐝 Colmena: lanza escoltas; derriba escoltas hasta que queden menos de dos para dañar su núcleo.  🗼 Faro: a media vida entra en furia y dispara en todas direcciones.': '💎 Crystal colossus: its shield only opens 2 out of every 5 seconds; fire when the core is red.  🐝 Hive: launches escorts; shoot escorts until fewer than two remain to hurt its core.  🗼 Beacon: at half life it rages and fires in every direction.',
     'Fácil': 'Easy', 'Normal': 'Normal', 'Difícil': 'Hard', 'As': 'Ace', 'Dificultad': 'Difficulty', 'OpenStarshipEarth: dificultad (cada una tiene su propio ranking)': 'OpenStarshipEarth: difficulty (each one has its own ranking)',
     'Coleccionar banderas y capitales (desmárcalo para volar solo por las vistas)': 'Collect flags and capitals (untick it to fly just for the views)', 'Colección': 'Collection', 'Colección activada.': 'Collection on.', 'Colección desactivada: vuelo libre por las vistas.': 'Collection off: free flight for the views.',

@@ -176,6 +176,12 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
         for (const o of f.options) inp.append(Array.isArray(o) ? new Option(o[1], o[0]) : new Option(o, o));
         if (f.value != null) inp.value = f.value;
         get[f.id] = () => inp.value;
+      } else if (f.type === 'list') { // a column of buttons, one per option, that a pad steps through: A picks one, and A again on the picked one accepts
+        let cur = f.value ?? (f.options[0] && f.options[0][0]);
+        inp = el('div', { className: 'askList', role: 'listbox' });
+        const mark = () => [...inp.children].forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === String(cur))));
+        for (const [v, label] of f.options) { const b = el('button', { type: 'button', textContent: label }); b.dataset.v = String(v); b.onclick = () => { if (String(cur) === b.dataset.v) form.requestSubmit(); else { cur = v; mark(); } }; inp.append(b); }
+        mark(); get[f.id] = () => cur;
       } else if (f.type === 'checkbox') {
         inp = el('input', { type: 'checkbox', checked: !!f.value });
         get[f.id] = () => inp.checked;
@@ -190,7 +196,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
         get[f.id] = numeric ? () => (inp.value === '' ? null : Number(inp.value)) : () => inp.value;
       }
       inp.name = f.id; // the caller's own additions find the fields of the form by name
-      form.append(f.type === 'checkbox' ? el('label', { className: 'check' }, inp, f.label) : el('label', {}, f.label, inp));
+      form.append(f.type === 'checkbox' ? el('label', { className: 'check' }, inp, f.label) : el(f.type === 'list' ? 'div' : 'label', {}, f.label, inp)); // a list of buttons is not put in a label: a click on its text would press the first button
       if (f.after) form.append(f.after(inp)); // an element of the caller's own under this field (a preview of what it chooses)
       if (f.type === 'select' && f.preview) { // the options are images (flags): the one chosen is shown under the list. Only from Wikimedia, where they all come from
         const im = el('img', { className: 'askPreview', alt: '' }), show = () => { const u = /^https:\/\/[a-z]+\.wikimedia\.org\//.test(inp.value) ? inp.value : ''; im.hidden = !u; if (u) im.src = u; };

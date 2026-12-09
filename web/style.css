@@ -66,6 +66,9 @@ body.noside #panel, body.noside #splitter { display: none; }
 #statusbar { position: absolute; right: 8px; bottom: 4px; font: 12px ui-monospace, monospace; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; pointer-events: none; white-space: pre; z-index: 1; }
 
 /* Flight simulator: full-screen HUD and no bars */
+.askList { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
+.askList button { text-align: left; padding: 10px 12px; font-size: 15px; }
+.askList button[aria-selected="true"] { outline: 3px solid #39ff14; outline-offset: -1px; font-weight: 700; }
 .askPreview { display: block; max-height: 72px; max-width: 170px; margin: 4px 0 8px; border: 1px solid rgba(128,128,128,.5); background: #fff; }
 #hud { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; cursor: crosshair; touch-action: none; }
 /* CRT filter: the picture seen through a tube's phosphors. A staggered mask of red, green and blue cells with dark gaps between the rows (the scan lines) is laid over the game
@@ -121,7 +124,9 @@ body.flying #globe, body.flying #mmBox, body.flying #flyTL, body.flying #flyActs
 #flyKeys, #flyRules { position: absolute; z-index: 4; right: 190px; bottom: 60px; margin: 0; padding: 10px 14px 10px 28px; background: var(--bg); border-radius: 6px; font-size: 13px; line-height: 1.7; }
 #flyKeys[hidden], #flyRules[hidden] { display: none; }
 /* The K panel shows the controls and nothing else: the keyboard as a picture, or the pad's buttons while one is connected. The options live in the pause menu. */
-#flyKeys li:not(.kbmap):not(.padmap) { display: none; }
+#flyKeys li:not(.kbmap):not(.padmap):not(.padSet) { display: none; }
+#flyKeys.popup { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); z-index: 6; max-height: 84vh; max-width: min(760px, 94vw); overflow: auto; box-shadow: 0 8px 40px #000a; }
+#flyKeys li.padSet { list-style: none; margin: 8px 0 0 -14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; pointer-events: auto; }
 #flyKeys.pad li.kbmap { display: none; }
 #flyKeys li.padmap { list-style: none; margin-left: -14px; max-width: 560px; }
 #flyPause { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, minmax(190px, 1fr)); gap: 10px; padding: 18px 20px 20px; background: var(--bg); border-radius: 14px; max-height: 88vh; overflow: auto; box-shadow: 0 10px 34px rgba(0,0,0,.5); }
