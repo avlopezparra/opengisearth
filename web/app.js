@@ -299,7 +299,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
   new C.ScreenSpaceEventHandler(scene.canvas).setInputAction((m) => { mouse = m.endPosition; }, C.ScreenSpaceEventType.MOUSE_MOVE);
   scene.postRender.addEventListener(() => {
     const t = performance.now();
-    if (t - lastSb < 200) return;
+    if (t - lastSb < 200 || (COARSE_UI && document.body.classList.contains('flying'))) return; // in flight the status bar is hidden: no globe pick for it on phones
     lastSb = t;
     let s = '';
     const g = mouse && OGE.pickGround(mouse);
@@ -316,7 +316,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
     fillColor: color, stroke: true, strokeColor: C.Color.BLACK, strokeWidth: 5, padding: 4 });
 
   // ---------- Compass: the needle follows the camera heading; a click turns the view north-up ----------
-  scene.postRender.addEventListener(() => { $('compass').firstElementChild.style.transform = `rotate(${-viewer.camera.heading}rad)`; });
+  scene.postRender.addEventListener(() => { if (COARSE_UI && document.body.classList.contains('flying')) return; $('compass').firstElementChild.style.transform = `rotate(${-viewer.camera.heading}rad)`; });
   $('compass').onclick = () => viewer.camera.flyTo({ destination: viewer.camera.positionWC.clone(), orientation: { heading: 0, pitch: viewer.camera.pitch, roll: 0 }, duration: 0.6 });
   // Zoomed far out, the view levels onto the globe as Google Earth does: with the camera still tilted the Earth slid off the window
   scene.preRender.addEventListener(() => {
@@ -361,7 +361,7 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
     xy: (lon, lat) => [mm.width / 2 + mmDx(lon) * mm.width * mmZoom, mm.height / 2 - ((lat - mmLat) / 180) * mm.height * mmZoom] };
   scene.postRender.addEventListener(() => {
     const now = performance.now();
-    if ($('mmBox').hidden || $('mmBox').classList.contains('min') || now - mmLast < 200) return; // five times per second is enough
+    if ($('mmBox').hidden || $('mmBox').classList.contains('min') || now - mmLast < (COARSE_UI ? 400 : 200)) return; // five times per second is enough
     mmLast = now;
     const W = mm.width, H = mm.height, c = viewer.camera.positionCartographic, tw = (W * mmZoom) / 8, th = (H * mmZoom) / 4;
     mmLon = deg(c.longitude);
@@ -471,7 +471,17 @@ Cesium.Ion.defaultAccessToken = ''; // no Cesium ion: open data only
   hideSide(!!localStorage.getItem('oge.noside'));
   const PHONE = matchMedia('(max-width: 700px)').matches;
   if (PHONE) document.body.classList.add('noside'); // phones start on the map; the panel opens over it with the ☰ button
-  if (PHONE || matchMedia('(pointer: coarse)').matches) { scene.msaaSamples = 1; scene.globe.showGroundAtmosphere = false; viewer.useBrowserRecommendedResolution = false; } // mobile GPUs: antialiasing costs too much memory, the ground atmosphere shader can turn the far globe black, and the globe is drawn at CSS pixels (a 3x phone draws 9x fewer pixels)
+  // Graphics quality: low / medium / high. Touch devices start on low. Note: useBrowserRecommendedResolution = true is CSS pixels, false device pixels.
+  const COARSE_UI = PHONE || matchMedia('(pointer: coarse)').matches;
+  const QUAL = { low: { msaa: 1, sse: 4, cache: 100, sib: false, bloom: false, ground: false, rs: 0.75, native: false, hud: 1, flat: true, gloss: false, fps: undefined },
+    medium: { msaa: 2, sse: 3, cache: 300, sib: false, bloom: false, ground: true, rs: 1, native: false, hud: 1.5, flat: false, gloss: false, fps: undefined },
+    high: { msaa: 4, sse: 2, cache: 800, sib: true, bloom: true, ground: true, rs: 1, native: false, hud: 2, flat: false, gloss: true, fps: undefined } };
+  OGE.setQuality = (k, keep = true) => { if (!QUAL[k]) k = COARSE_UI ? 'low' : 'high'; const q = OGE.q = { ...QUAL[k], name: k };
+    scene.msaaSamples = COARSE_UI ? 1 : q.msaa; scene.globe.maximumScreenSpaceError = q.sse; scene.globe.tileCacheSize = q.cache; scene.globe.preloadSiblings = q.sib; scene.sunBloom = q.bloom; // touch GPUs keep 1 sample: antialiasing costs them too much memory
+    scene.globe.showGroundAtmosphere = q.ground && !BODY && !COARSE_UI; // on phones the ground atmosphere shader can turn the far globe black
+    viewer.useBrowserRecommendedResolution = !q.native; viewer.resolutionScale = q.native ? Math.min(devicePixelRatio || 1, 2) / (devicePixelRatio || 1) : q.rs; viewer.targetFrameRate = q.fps;
+    if (keep) localStorage.setItem('oge.quality', k); return k; };
+  OGE.setQuality(localStorage.getItem('oge.quality'), false); // the detected default is not saved: only the player's own choice
   $('sideBtn').onclick = () => hideSide(!document.body.classList.contains('noside'));
   OGE.hideSide = hideSide;
   $('sideClose').onclick = () => hideSide(true);

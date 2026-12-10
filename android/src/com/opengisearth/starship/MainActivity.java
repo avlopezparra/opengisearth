@@ -56,6 +56,9 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        WindowManager.LayoutParams lp = getWindow().getAttributes(); // 90/120 Hz phones: ask for 60 Hz so rAF, the compositor and the pad polling do not run at twice the game's target rate
+        lp.preferredRefreshRate = 60f;
+        getWindow().setAttributes(lp);
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
