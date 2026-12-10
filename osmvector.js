@@ -248,7 +248,7 @@
   const syncClouds = () => { // as in Earth, the clouds fade out when approaching the ground
     const on = $('layerClouds').checked;
     if (on && !clouds) clouds = viewer.imageryLayers.addImageryProvider(cloudsProvider());
-    if (clouds) { clouds.show = on; clouds.alpha = C.Math.clamp((viewer.camera.positionCartographic.height - 2e5) / 1.5e6, 0, 0.9); }
+    if (clouds) { clouds.alpha = C.Math.clamp((viewer.camera.positionCartographic.height - 2e5) / 1.5e6, 0, 0.9); clouds.show = on && (clouds.alpha > 0 || !matchMedia('(pointer: coarse)').matches); } // touch: a fully faded layer is hidden, so Cesium stops fetching and recolouring its tiles
   };
   $('layerClouds').addEventListener('change', syncClouds);
   viewer.camera.changed.addEventListener(syncClouds);
