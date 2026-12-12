@@ -1064,13 +1064,15 @@
     } catch (e) { OGE.toast('No se pudieron cargar las capitales: ' + e.message, true); }
     capsBusy = false;
   }
+  const replayed = (o, id) => !!(adv && adv.replay && o.a3 === adv.a3 && !adv.replay.has(id)); // in a stage played again, won before but not yet this time
+  const hasReg = (r) => gotReg.has(r.id) && !replayed(r, r.id), hasCap = (c) => got.has(capId(c)) && !replayed(c, capId(c));
   const capProgress = () => { // { continent: [collected, total] }
     const out = {};
     for (const c of caps || []) { const r = (out[c.cont] = out[c.cont] || [0, 0]); r[1]++; if (got.has(capId(c))) r[0]++; }
     return out;
   };
   function collect(c) {
-    got.add(capId(c)); localStorage.setItem(capKey, JSON.stringify([...got])); run.caps++; owe(c, false);
+    if (adv && adv.replay) adv.replay.add(capId(c)); got.add(capId(c)); localStorage.setItem(capKey, JSON.stringify([...got])); run.caps++; owe(c, false);
     const [n, all] = capProgress()[c.cont];
     if (arcade) score += 500;
     sfx(n === all ? 'achieve' : 'capital');
@@ -1086,7 +1088,7 @@
     }
     const cam = viewer.camera.positionWC, R = Math.max(5000, s.v * warp * 0.06); // you have to fly close: 5 km, or what is covered in a couple of frames at high speed
     for (const c of caps) {
-      if (got.has(capId(c))) continue;
+      if (hasCap(c)) continue;
       const d = C.Cartesian3.distance(c.p, cam);
       if (!arcade) { if (d < R) collect(c); continue; }
       if (race || d > 2e5 || objs.some((o) => o.cap === c)) continue; // its boss or its coat of arms is already there (no bosses in a race)
@@ -1107,7 +1109,7 @@
       if (d > 2.5e6 || !capOcc.isPointVisible(c.p)) continue;
       const q = toWin(scene, c.p);
       if (!q) continue;
-      if (got.has(capId(c))) { // already won: a green seal with a check mark, so it is clear why no boss waits there
+      if (hasCap(c)) { // already won: a green seal with a check mark, so it is clear why no boss waits there
         const r = d < 3e5 ? 13 : 9; g.save(); g.fillStyle = g.shadowColor = '#2fb24a'; g.shadowBlur = 8; g.beginPath(); g.arc(q.x, q.y - r * 0.5, r, 0, 7); g.fill();
         g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, r * 0.28); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(q.x - r * 0.45, q.y - r * 0.5); g.lineTo(q.x - r * 0.1, q.y - r * 0.15); g.lineTo(q.x + r * 0.5, q.y - r * 0.9); g.stroke();
         g.shadowBlur = 0; g.fillStyle = '#d8ffd8'; g.textAlign = 'center'; g.font = '600 12px sans-serif'; g.fillText(`${c.name} · ${T('obtenida')}`, q.x, q.y + r + 8); g.restore();
@@ -1130,7 +1132,7 @@
     };
     if (adv) for (const gl of adv.goals) if (!gl.done) edge(...OGE.minimap.xy(gl.lon, gl.lat), '#40e0ff');
     if (nav) edge(...OGE.minimap.xy(deg(nav.lon), deg(nav.lat)), '#ff2d55'); // where the autopilot is going
-    if (adv && regs) { const c = viewer.camera.positionCartographic, lo = deg(c.longitude), la = deg(c.latitude); for (const r of regs.filter((r) => r.a3 === adv.a3 && !gotReg.has(r.id)).sort((x, y) => Math.hypot(x.lon - lo, x.lat - la) - Math.hypot(y.lon - lo, y.lat - la)).slice(0, 3)) edge(...OGE.minimap.xy(r.lon, r.lat), '#ffd60a'); } // only the three nearest: a whole country of arrows piled up on the edge // the stage's flags still to collect // collected capitals in green, the rest in yellow; the race goal, kept at the edge when it is outside
+    if (adv && regs) { const c = viewer.camera.positionCartographic, lo = deg(c.longitude), la = deg(c.latitude); for (const r of regs.filter((r) => r.a3 === adv.a3 && !hasReg(r)).sort((x, y) => Math.hypot(x.lon - lo, x.lat - la) - Math.hypot(y.lon - lo, y.lat - la)).slice(0, 3)) edge(...OGE.minimap.xy(r.lon, r.lat), '#ffd60a'); } // only the three nearest: a whole country of arrows piled up on the edge // the stage's flags still to collect // collected capitals in green, the rest in yellow; the race goal, kept at the edge when it is outside
     if (remote && remote.to) { const c = C.Cartographic.fromCartesian(remote.to), [x, y] = OGE.minimap.xy(deg(c.longitude), deg(c.latitude)); mg.fillStyle = remote.skin; mg.beginPath(); mg.arc(x, y, 4, 0, 7); mg.fill(); } // the other online player
     if (race) {
       const c = viewer.camera.positionCartographic, [sx, sy] = OGE.minimap.xy(deg(c.longitude), deg(c.latitude));
@@ -1225,8 +1227,8 @@
       }
       if (d > R || s.alt > 1e5) continue; // flags are picked up flying past them, not from space
       if (race) { if (giveItem(Object.keys(BALLOON)[Math.floor(Math.random() * 4)])) race.used.add(r.id); continue; } // a full hand leaves the flag for later
-      gotReg.add(r.id); localStorage.setItem(regKey, JSON.stringify([...gotReg])); run.flags++; if (arcade) hp = Math.min(maxHp, hp + 10); // a flag caught mends the ship a little
-      const all = (fn) => regs.filter(fn).every((x) => gotReg.has(x.id)), mine = regs.filter((x) => x.a3 === r.a3), n = mine.filter((x) => gotReg.has(x.id)).length;
+      if (adv && adv.replay) adv.replay.add(r.id); gotReg.add(r.id); localStorage.setItem(regKey, JSON.stringify([...gotReg])); run.flags++; if (arcade) hp = Math.min(maxHp, hp + 10); // a flag caught mends the ship a little
+      const all = (fn) => regs.filter(fn).every((x) => hasReg(x)), mine = regs.filter((x) => x.a3 === r.a3), n = mine.filter((x) => hasReg(x)).length;
       if (arcade) score += 100;
       sfx(n === mine.length ? 'achieve' : 'flag'); // a completed country (or continent, or the world) is an achievement
       OGE.toast(all(() => true) ? '🏆 Logro: todas las banderas del mundo.' : all((x) => x.cont === r.cont) ? `🏆 Logro: todas las banderas de ${r.cont}.`
@@ -1237,7 +1239,7 @@
     const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, cam = viewer.camera.positionWC;
     capOcc.cameraPosition = cam;
     for (const r of regs) {
-      if (race ? race.used.has(r.id) : gotReg.has(r.id)) continue;
+      if (race ? race.used.has(r.id) : hasReg(r)) continue;
       if (adv && adv.a3 === 'ARG' && (r.a3 === 'FLK' || r.a3 === 'SGS')) continue; // for Argentina they are part of Tierra del Fuego: no flag of their own
       if (C.Cartesian3.distance(r.p, cam) > 6e5) continue; // far flags: no terrain query
       if (!r.lifted) { const gh = scene.globe.getHeight(C.Cartographic.fromDegrees(r.lon, r.lat)); if (gh !== undefined) { r.p = C.Cartesian3.fromDegrees(r.lon, r.lat, gh + 2000); r.lifted = true; } } // over the real terrain
@@ -1257,7 +1259,7 @@
     }
     if (OGE.body === 'moon' || OGE.body === 'mars') { // an arrow and the distance to the nearest flag still to find
       let best = null, bd = Infinity;
-      for (const r of regs) { if (gotReg.has(r.id)) continue; const d = C.Cartesian3.distance(r.p, cam); if (d < bd) { bd = d; best = r; } }
+      for (const r of regs) { if (hasReg(r)) continue; const d = C.Cartesian3.distance(r.p, cam); if (d < bd) { bd = d; best = r; } }
       if (best) {
         const la = rad(best.lat), dl = rad(best.lon) - s.lon, brg = Math.atan2(Math.sin(dl) * Math.cos(la), Math.cos(s.lat) * Math.sin(la) - Math.sin(s.lat) * Math.cos(la) * Math.cos(dl)), x = hud.clientWidth / 2;
         g.save(); g.fillStyle = '#ffd60a'; g.shadowColor = '#000'; g.shadowBlur = 4; g.textAlign = 'center'; g.font = '600 13px sans-serif'; g.fillText(`${best.name} · ${Math.round(bd / (OGE.body === 'mars' ? 1880 : 3670))} km`, x, 124); // the globe is drawn Earth-sized: distances are scaled back to the Moon's
@@ -1466,7 +1468,7 @@
     race = { laps, via, key: `${v.from}|${v.to}|${v.maxWarp}|${v.lands}|${v.via || ''}|${laps}${v.route === 'line' ? '|line' : ''}${v.rings === false ? '|norings' : ''}`.toLowerCase(), from: a, to: b, t0: performance.now(), km: raceKmFrom(a, b), cpus: [], maxWarp: Math.min(10, +v.maxWarp || 10), rings: v.rings !== false, flags: v.flags !== false, used: new Set(), others: null };
     if (warp > race.maxWarp) setWarp(race.maxWarp);
     const zoneP = v.lands && v.lands.trim() ? raceLands(v.lands).catch(() => null) : Promise.resolve(null); // only these countries (the sea and Antarctica stay open)
-    const mine = ['oge.insignia', 'oge.insigniaR', 'oge.finFlag', 'oge.finFlagR'].map((k) => localStorage.getItem(k) || '').join(' '), lands = CPU_LANDS.filter((n) => !mine.includes('_of_' + n + '.')), pool = Object.keys(SHIPS).filter((k) => SHIPS[k] !== shipModel() && (!SHIPS[k].xmas || isXmas())); // other ships than the pilot's, other flags than the pilot wears
+    const mine = [WK('oge.insignia'), WK('oge.insigniaR'), WK('oge.finFlag'), WK('oge.finFlagR')].map((k) => localStorage.getItem(k) || '').join(' '), lands = CPU_LANDS.filter((n) => !mine.includes('_of_' + n + '.')), pool = Object.keys(SHIPS).filter((k) => SHIPS[k] !== shipModel() && (!SHIPS[k].xmas || isXmas())); // other ships than the pilot's, other flags than the pilot wears
     if (!p2 && !remote) race.cpus = Array.from({ length: +v.cpus || 0 }, (_, i) => ({ // rivals: each one a pilot flying its own ship (cpuStep)
       name: CPU_NAMES[i], color: CPU_COLORS[i], model: pool[i % pool.length], marks: { i: subImg('Roundel_of_' + lands[i % lands.length] + '.svg'), j: subImg('Flag_of_' + lands[i % lands.length] + '.svg') }, f: 0, side: ((i % 2 ? 1 : -1) * (1 + Math.floor(i / 2))) * 0.0015, speed: A.vMax * race.maxWarp * (0.8 + Math.random() * 0.25), stunT: 0, itemT: performance.now() + 8000 + Math.random() * 10000, n: i, v: 0, items: [], coins: 0, shield: 0, boostT: 0, lon: a.lon, lat: a.lat, alt: 3000, hd: 0, pitch: 0, roll: 0 }));
     const stops = laps > 1 ? [a, ...via, a] : [a, ...via, b], lap1 = stops.map((p) => [p.lon, p.lat]);
@@ -1708,12 +1710,46 @@
   const SK = (key, n = advSlot) => (n > 1 ? key + '~' + n : key);
   let freeSlot = Math.min(3, Math.max(1, +localStorage.getItem('oge.freeSlot') || 1)); // the free game's three saved games: the first keeps the keys it always used
   const FK = (key, n = freeSlot) => (n > 1 ? key + '~' + n : key);
+  // What the ship wears (insignia, flags) belongs to a saved game too: the one last chosen, of the adventure or of the free game
+  const WORN = ['oge.insignia', 'oge.insigniaR', 'oge.finFlag', 'oge.finFlagR'], WK = (k) => (localStorage.getItem('oge.lastGame') === 'adv' ? SK(k + '.adv') : FK(k));
+  if (!localStorage.getItem('oge.wornSplit')) { for (const k of WORN) if (localStorage.getItem(k) && !localStorage.getItem(k + '.adv')) localStorage.setItem(k + '.adv', localStorage.getItem(k)); localStorage.setItem('oge.wornSplit', '1'); } // once: what was worn before stays on the first saved game of both
+  // A saved game's own keys: kind 'free' or 'adv', slot 1-3 (the first has no suffix)
+  const ADVKEY = /^oge\.(adventure|advCont|advGoals)|\.adv(~\d)?$/, FREEKEYS = () => [REGS, CAPS, ...WORN];
+  const slotKeys = (kind, n) => (kind === 'adv' ? Object.keys(localStorage).filter((k) => ADVKEY.test(k) && (n > 1 ? k.endsWith('~' + n) : !/~\d$/.test(k))) : FREEKEYS().map((k) => FK(k, n)).filter((k) => localStorage.getItem(k) !== null));
+  const bare = (k) => k.replace(/~\d$/, ''), withSlot = (k, n) => (n > 1 ? k + '~' + n : k);
+  const wipeSlot = (kind, n) => { for (const k of slotKeys(kind, n)) localStorage.removeItem(k); };
+  const copySlot = (kind, from, to) => { const data = slotKeys(kind, from).map((k) => [bare(k), localStorage.getItem(k)]); wipeSlot(kind, to); for (const [k, v] of data) localStorage.setItem(withSlot(k, to), v); };
+  const saveSlot = (kind, n) => { const data = Object.fromEntries(slotKeys(kind, n).map((k) => [bare(k), localStorage.getItem(k)])), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'OpenStarshipEarth', kind, v: 1, data }, null, 1)], { type: 'application/json' }));
+    a.download = `openstarshipearth-${kind === 'adv' ? 'aventura' : 'libre'}-${n}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  const loadSlot = (kind, n) => new Promise((done) => { const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
+    inp.onchange = async () => { try { const j = JSON.parse(await inp.files[0].text()), ok = (k) => (kind === 'adv' ? ADVKEY.test(k) : FREEKEYS().includes(k)); // only keys a saved game of that kind may have, and only text
+        if (!j || j.app !== 'OpenStarshipEarth' || j.kind !== kind || !j.data || typeof j.data !== 'object') throw 0;
+        const rows = Object.entries(j.data).filter(([k, v]) => typeof v === 'string' && !/~\d$/.test(k) && ok(k)); if (!rows.length) throw 0;
+        wipeSlot(kind, n); for (const [k, v] of rows) localStorage.setItem(withSlot(k, n), v); done(true); } catch { OGE.toast(T('Ese archivo no es un respaldo de este tipo de partida.')); done(false); } };
+    inp.click(); });
+  // The tools of the saved-game pickers: play, or delete, copy, back up or restore the chosen one; anything but playing opens the picker again
+  const SLOTACT = [['play', 'Jugar esta partida'], ['copy', 'Copiar a otra partida'], ['wipe', 'Borrar esta partida'], ['save', 'Descargar un respaldo'], ['load', 'Cargar un respaldo en esta partida']];
+  async function slotTool(kind, n, act, to) {
+    const name = `${T(kind === 'adv' ? 'Aventura' : 'Partida libre')} ${n}`;
+    if (act === 'save') { saveSlot(kind, n); OGE.toast(`${T('Respaldo descargado')}: ${name}`); return; }
+    if (act === 'copy') { to = +to; if (!to || to === n) return OGE.toast(T('Elige otra partida como destino.'));
+      if (slotKeys(kind, to).length && !(await OGE.ask({ title: 'Copiar partida', ok: 'Copiar', help: `${T('Se reemplaza lo guardado en la partida')} ${to}.` }))) return;
+      copySlot(kind, n, to); OGE.toast(`${name} → ${to}`); return; }
+    if (act === 'wipe') { if (await OGE.ask({ title: 'Borrar partida', ok: 'Borrar', help: `${name}: ${T('se borra todo lo guardado en ella. No se puede deshacer.')}` })) { wipeSlot(kind, n); OGE.toast(`${T('Partida borrada')}: ${name}`); } return; }
+    if (act === 'load' && await loadSlot(kind, n)) OGE.toast(`${T('Respaldo cargado en')} ${name}`);
+  }
   const listLen = (k) => { try { return (JSON.parse(localStorage.getItem(k)) || []).length; } catch { return 0; } };
   async function pickFreeSlot() { // which saved game of the free game to play; false: cancelled
-    const v = await OGE.ask({ title: 'Partida libre: elegir partida', ok: 'Jugar', help: 'Tres partidas guardadas, cada una con sus banderas y sus capitales.',
-      fields: [{ id: 'slot', label: 'Partida guardada', type: 'list', value: String(freeSlot), options: [1, 2, 3].map((i) => [String(i), `${T('Partida')} ${i} — ${listLen(FK(REGS, i))} ${T('banderas')} · ${listLen(FK(CAPS, i))} ${T('capitales')}`]) }] });
-    if (!v) return false;
-    freeSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.freeSlot', String(freeSlot)); regKey = capKey = null; // read again when the game starts
+    let v; for (;;) {
+      v = await OGE.ask({ title: 'Partida libre: elegir partida', ok: 'Aceptar', help: 'Tres partidas guardadas, cada una con sus banderas, sus capitales y lo que lleva tu nave.',
+        fields: [{ id: 'slot', label: 'Partida guardada', type: 'list', value: String(freeSlot), options: [1, 2, 3].map((i) => [String(i), `${T('Partida')} ${i} — ${listLen(FK(REGS, i))} ${T('banderas')} · ${listLen(FK(CAPS, i))} ${T('capitales')}`]) },
+          { id: 'act', label: 'Qué hacer', type: 'select', value: 'play', options: SLOTACT }, { id: 'to', label: 'Copiar a la partida', type: 'select', value: '', options: [['', '—'], ['1', '1'], ['2', '2'], ['3', '3']] }] });
+      if (!v) return false;
+      if (v.act === 'play') break;
+      freeSlot = Math.min(3, Math.max(1, +v.slot || 1)); await slotTool('free', freeSlot, v.act, v.to); regKey = capKey = null;
+    }
+    freeSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.lastGame', 'free'); localStorage.setItem('oge.freeSlot', String(freeSlot)); regKey = capKey = null; // read again when the game starts
     return true;
   }
   let advCont = ROUTES[localStorage.getItem(SK('oge.advCont'))] ? localStorage.getItem(SK('oge.advCont')) : 'Sudamérica';
@@ -1754,12 +1790,16 @@
   async function pickSlot() { // which of the three saved games of the adventure to play; false: cancelled
     const sum = (n) => { let st = 0, fin = 0; for (const k of Object.keys(ROUTES)) { st += Math.min(ROUTES[k].length, +localStorage.getItem(SK(k === 'Sudamérica' ? 'oge.adventure' : 'oge.adventure.' + k, n)) || 0); if (localStorage.getItem(SK('oge.adventure.final.' + k, n))) fin++; }
       return st || fin ? `${st} ${T('etapas superadas')} · ${fin} ${T('jefes finales')}` : T('vacía'); };
-    const v = await OGE.ask({ title: 'Aventura: elegir partida', ok: 'Continuar', help: 'Tres partidas guardadas, cada una con su avance, sus banderas y sus capitales.',
-      fields: [{ id: 'slot', label: 'Partida guardada', type: 'list', value: String(advSlot), options: [1, 2, 3].map((n) => [String(n), `${T('Partida')} ${n} — ${sum(n)}`]) },
-        { id: 'wipe', label: 'Borrar esta partida y empezarla de cero', type: 'checkbox', value: false }] });
-    if (!v) return false;
-    advSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.advSlot', String(advSlot));
-    if (v.wipe) for (const k of Object.keys(localStorage)) if (/^oge\.(adventure|advCont|advGoals)|\.adv(~\d)?$/.test(k) && (advSlot > 1 ? k.endsWith('~' + advSlot) : !/~\d$/.test(k))) localStorage.removeItem(k); // only this saved game's own keys
+    let v; for (;;) {
+      v = await OGE.ask({ title: 'Aventura: elegir partida', ok: 'Aceptar', help: 'Tres partidas guardadas, cada una con su avance, sus banderas, sus capitales y lo que lleva tu nave.',
+        fields: [{ id: 'slot', label: 'Partida guardada', type: 'list', value: String(advSlot), options: [1, 2, 3].map((n) => [String(n), `${T('Partida')} ${n} — ${sum(n)}`]) },
+          { id: 'act', label: 'Qué hacer', type: 'select', value: 'play', options: SLOTACT }, { id: 'to', label: 'Copiar a la partida', type: 'select', value: '', options: [['', '—'], ['1', '1'], ['2', '2'], ['3', '3']] }] });
+      if (!v) return false;
+      advSlot = Math.min(3, Math.max(1, +v.slot || 1)); localStorage.setItem('oge.advSlot', String(advSlot));
+      if (v.act === 'play') break;
+      await slotTool('adv', advSlot, v.act, v.to);
+    }
+    localStorage.setItem('oge.lastGame', 'adv');
     advCont = ROUTES[localStorage.getItem(SK('oge.advCont'))] ? localStorage.getItem(SK('oge.advCont')) : 'Sudamérica';
     regKey = capKey = null; // its flags and capitals are read again when the stage starts
     return true;
@@ -1815,7 +1855,7 @@
     viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(c[0], c[1], 40000), orientation: { heading: 0, pitch: -Math.PI / 2, roll: 0 } });
     localStorage.setItem('oge.quest', '1');
     const doneGoals = (() => { try { return JSON.parse(localStorage.getItem(SK('oge.advGoals.' + a3))) || []; } catch { return []; } })();
-    adv = { i: stage, a3, name, spawn: c, boss: false, goals: (STAGE_GOALS[a3] || []).map(([n, lon, lat]) => ({ n, lon, lat, p: C.Cartesian3.fromDegrees(lon, lat, 300), done: doneGoals.includes(n) })) }; // places the stage asks to visit (kept between tries)
+    adv = { i: stage, a3, name, spawn: c, boss: false, replay: stage < advDone() ? new Set() : null, goals: (STAGE_GOALS[a3] || []).map(([n, lon, lat]) => ({ n, lon, lat, p: C.Cartesian3.fromDegrees(lon, lat, 300), done: doneGoals.includes(n) })) }; // places the stage asks to visit (kept between tries)
     start('ship', true, true, true, false); // aim with the mouse, fly with the keyboard
     graceT = performance.now() + 6000; // a few seconds without damage to get one's bearings
     OGE.toast(`${T('Etapa')} ${stage + 1}/${route().length}: ${name}. ${T('Recoge todas sus banderas y luego derrota al jefe de la capital.')}`);
@@ -1838,7 +1878,7 @@
     const here = [C.Math.toDegrees(s.lon), C.Math.toDegrees(s.lat)];
     adv.allow = advAllow; borderStep(adv, advOthers); // the sea, its islands (Easter Island…) and Antarctica are free: only the other countries are off limits
     if (!regs) return; // the flags of the stage are still loading
-    const mine = COARSE ? (adv.mineOf === regs ? adv.mine : (adv.mineOf = regs, adv.mine = regs.filter((r) => r.a3 === adv.a3))) : regs.filter((r) => r.a3 === adv.a3), left = mine.filter((r) => !gotReg.has(r.id)).length; // phones: the stage's flags are picked out of the world's once, not every frame
+    const mine = COARSE ? (adv.mineOf === regs ? adv.mine : (adv.mineOf = regs, adv.mine = regs.filter((r) => r.a3 === adv.a3))) : regs.filter((r) => r.a3 === adv.a3), left = mine.filter((r) => !hasReg(r)).length; // phones: the stage's flags are picked out of the world's once, not every frame
     adv.left = left;
     for (const gl of adv.goals) if (!gl.done && Math.abs(gl.lat - here[1]) < 0.3 && Math.abs((gl.lon - here[0]) * Math.cos(s.lat)) < 0.3) { gl.done = true; localStorage.setItem(SK('oge.advGoals.' + adv.a3), JSON.stringify(adv.goals.filter((x) => x.done).map((x) => x.n))); OGE.toast(`${T('¡Llegaste a')} ${gl.n}!`); sfx('achieve'); }
     const goalsLeft = adv.goals.filter((gl) => !gl.done).length; adv.goalsLeft = goalsLeft;
@@ -1847,7 +1887,7 @@
       if (!cap) { adv.boss = true; adv.cap = null; } // no capital with a boss (some territories): the stage is done
       else if (cap) { got.delete(capId(cap)); adv.boss = true; adv.cap = cap; OGE.toast(`${T('¡Todas las banderas! El jefe de')} ${cap.name} ${T('te espera.')}`); sfx('achieve'); }
     }
-    if (adv.boss && (!adv.cap || got.has(capId(adv.cap)))) { // its capital won (or none to win): stage cleared
+    if (adv.boss && (!adv.cap || hasCap(adv.cap))) { // its capital won (or none to win): stage cleared
       localStorage.setItem(advKey(), String(Math.max(advDone(), adv.i + 1))); localStorage.removeItem(SK('oge.advGoals.' + adv.a3));
       const next = adv.i + 1;
       OGE.toast(`${T('¡Etapa superada!')} ${next < route().length ? T('Siguiente') + ': ' + route()[next] : T('Jefe final') + ': ' + T(FINALS[advCont][0])}.`);
@@ -1870,7 +1910,7 @@
     menuPause();
     if (adv && !adv.final) {
       const mine = regs.filter((r) => r.a3 === adv.a3).sort((a, b) => a.name.localeCompare(b.name));
-      return OGE.showTable(`${T('Banderas de')} ${adv.name}: ${mine.filter((r) => gotReg.has(r.id)).length}/${mine.length}`, [T('Región'), T('Estado')], mine.map((r) => [r.name, gotReg.has(r.id) ? T('recolectada') : T('pendiente')]));
+      return OGE.showTable(`${T('Banderas de')} ${adv.name}: ${mine.filter((r) => hasReg(r)).length}/${mine.length}`, [T('Región'), T('Estado')], mine.map((r) => [r.name, hasReg(r) ? T('recolectada') : T('pendiente')]));
     }
     const per = new Map();
     for (const r of regs) { const e = per.get(r.country) || [0, 0, r.img && r.img.src]; e[1]++; if (gotReg.has(r.id)) e[0]++; per.set(r.country, e); }
@@ -1881,7 +1921,7 @@
       const v = await OGE.ask({ title: `${T('Bandera en la nave')}: ${c}`, ok: 'Elegir', fields: [{ id: 'f', label: 'Bandera nacional o de una región recolectada', type: 'select', preview: true, value: u, options: [[u, 'Bandera nacional'], ...own] },
         { id: 'side', label: 'Lado de la nave', type: 'select', value: 'both', options: [['both', 'Los dos lados'], ['left', 'Lado izquierdo'], ['right', 'Lado derecho']], after: shipPreview }] });
       if (!v) return;
-      const L = 'oge.finFlag', R = 'oge.finFlagR', old = localStorage.getItem(L); // R: the right side's own flag, when it differs from the left
+      const L = WK('oge.finFlag'), R = WK('oge.finFlagR'), old = localStorage.getItem(L); // R: the right side's own flag, when it differs from the left
       if (v.side === 'right') localStorage.setItem(R, v.f);
       else { if (v.side === 'left' && old && !localStorage.getItem(R)) localStorage.setItem(R, old); if (v.side === 'both') localStorage.removeItem(R); localStorage.setItem(L, v.f); } // left alone: the right keeps the flag both sides shared
       OGE.toast(`${T('Bandera en la nave')}: ${c}.`); } });
@@ -1898,8 +1938,8 @@
     const where = Object.assign(document.createElement('div'), { className: 'pick3', value: 'both' }); // one insignia for the whole ship by default; each wing can wear its own. Three boxes to press: with a mouse, a finger or the pad
     for (const [v, txt] of [['both', 'Las dos alas'], ['L', 'Solo el ala izquierda'], ['R', 'Solo el ala derecha']]) where.append(Object.assign(document.createElement('button'), { type: 'button', textContent: T(txt), className: v === 'both' ? 'active' : '', onclick: (e) => { where.value = v; for (const b of where.children) b.classList.toggle('active', b === e.currentTarget); } }));
     const wear = (u) => {
-      if (!u) { localStorage.removeItem('oge.insignia'); localStorage.removeItem('oge.insigniaR'); }
-      else { localStorage.setItem(where.value === 'R' ? 'oge.insigniaR' : 'oge.insignia', u); if (where.value === 'both') localStorage.removeItem('oge.insigniaR'); }
+      if (!u) { localStorage.removeItem(WK('oge.insignia')); localStorage.removeItem(WK('oge.insigniaR')); }
+      else { localStorage.setItem(where.value === 'R' ? WK('oge.insigniaR') : WK('oge.insignia'), u); if (where.value === 'both') localStorage.removeItem(WK('oge.insigniaR')); }
       OGE.toast(T(u ? 'Insignia puesta en las alas y los costados de tu nave.' : 'Nave sin insignia.'));
     };
     if (mine.length) box.append(where, Object.assign(btn('Quitar la insignia de la nave', () => wear(null)), { style: 'flex-basis:100%;font-size:12px' }));
@@ -1962,16 +2002,16 @@
     const flagOpts = [], seen = new Set(), add = (u, label) => { if (u && !seen.has(u)) { seen.add(u); flagOpts.push([u, label]); } }; // every flag collected: the country's, and the region's own where it has one
     for (const r of regs || []) { if (!gotReg.has(r.id)) continue; add(r.img && r.img.src, r.country); if (subMap && subMap[r.id]) add('https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(subMap[r.id]) + '?width=250', `${r.name} (${r.country})`); }
     flagOpts.sort((x, y) => x[1].localeCompare(y[1]));
-    for (const k of ['oge.finFlag', 'oge.finFlagR']) add(localStorage.getItem(k), T('La que lleva ahora'));
+    for (const k of [WK('oge.finFlag'), WK('oge.finFlagR')]) add(localStorage.getItem(k), T('La que lleva ahora'));
     const v = await OGE.ask({ title: 'Nave: estilo y colores', ok: 'Aplicar', help: 'La nave se ve en tercera persona (Y). La insignia de las alas se elige en «Escudos de armas».',
       fields: [{ id: 'model', label: 'Estilo de nave', type: 'select', value: SHIPS[localStorage.getItem('oge.shipModel')] ? localStorage.getItem('oge.shipModel') : 'dardo', options: shipOpts(), after: shipPreview },
         ...tintFields('wing', 'Color de las alas', 'Alas: código hex (con «Personalizado»)', skin(1)), ...tintFields('hull', 'Color del fuselaje', 'Fuselaje: código hex (con «Personalizado»)', hull1()),
-        { id: 'fin', label: 'Bandera en la nave (de tus banderas recolectadas)', type: 'select', preview: true, value: localStorage.getItem('oge.finFlag') || '', options: [['', 'Sin bandera'], ...flagOpts] },
-        { id: 'finR', label: 'Bandera del lado derecho, si quieres otra', type: 'select', preview: true, value: localStorage.getItem('oge.finFlagR') || '', options: [['', 'La misma que la izquierda'], ...flagOpts] }], extra: decal });
+        { id: 'fin', label: 'Bandera en la nave (de tus banderas recolectadas)', type: 'select', preview: true, value: localStorage.getItem(WK('oge.finFlag')) || '', options: [['', 'Sin bandera'], ...flagOpts] },
+        { id: 'finR', label: 'Bandera del lado derecho, si quieres otra', type: 'select', preview: true, value: localStorage.getItem(WK('oge.finFlagR')) || '', options: [['', 'La misma que la izquierda'], ...flagOpts] }], extra: decal });
     if (on && !live) { paused = was; last = performance.now(); }
     if (!v) return;
     if (SHIPS[v.model]) localStorage.setItem('oge.shipModel', v.model);
-    for (const [k, u] of [['oge.finFlag', v.fin], ['oge.finFlagR', v.finR]]) { if (u) localStorage.setItem(k, u); else localStorage.removeItem(k); }
+    for (const [k, u] of [[WK('oge.finFlag'), v.fin], [WK('oge.finFlagR'), v.finR]]) { if (u) localStorage.setItem(k, u); else localStorage.removeItem(k); }
     localStorage.setItem('oge.skin1', tintOf(v, 'wing', skin(1))); localStorage.setItem('oge.hull1', tintOf(v, 'hull', hull1()));
   }
   OGE.shipStyle = shipStyle;
@@ -2161,7 +2201,7 @@
   for (const k in SHIPS) insignia(SHIPS[k].mesh, SPOTS[k] || { i: 'wing', j: 'wing' });
   const worn = {}; // the images the pilot wears, by the localStorage key that names each; only from Wikimedia
   const wornImg = (key) => { const u = localStorage.getItem(key) || ''; if (!worn[key] || worn[key].u !== u) worn[key] = { u, im: /^https:\/\/[a-z]+\.wikimedia\.org\//.test(u) ? Object.assign(new Image(), { src: u }) : null }; return worn[key].im; };
-  const wornCol = () => ({ i: wornImg('oge.insignia'), iR: wornImg('oge.insigniaR'), j: wornImg('oge.finFlag'), jR: wornImg('oge.finFlagR') }); // the insignia and the tail flag; iR and jR: the right side's own, when it differs
+  const wornCol = () => ({ i: wornImg(WK('oge.insignia')), iR: wornImg(WK('oge.insigniaR')), j: wornImg(WK('oge.finFlag')), jR: wornImg(WK('oge.finFlagR')) }); // the insignia and the tail flag; iR and jR: the right side's own, when it differs
 
   async function roundel(q) { // Wikidata, searched as the Making History editor does: the air forces (P31) of the country (P17) that have a logo (P154), the roundel their aircraft wear; the best known one still in service wins
     if (!/^Q\d+$/.test(q || '')) return null;
