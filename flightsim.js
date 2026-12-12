@@ -1,7 +1,7 @@
 // Flight simulator in the style of Earth's: cockpit view with HUD, mouse or keyboard control and two aircraft.
 // Mouse: a click grabs or releases the stick; the cursor relative to the center moves it (down = pull = nose up).
 // Keyboard: arrows (or W/S) stick · PgUp/PgDn (or E/Q) throttle · A/D (or Shift+←/→) rudder · K key list · F / Shift+F flaps · G gear ·
-// A/D also turn (rudder) · T / G turbo up / down · L gear · , . (or B) brakes · Home/End trim · C center · Space pause · H HUD · Esc exit. OpenStarshipEarth: X or right click fires.
+// A/D also turn (rudder) · T / G turbo up / down · L gear · , . (or B) brakes · Home/End trim · C center · Space pause · H HUD · Esc pause (Enter too). OpenStarshipEarth: X or right click fires.
 (() => {
   const C = Cesium, { viewer, $ } = OGE;
   const scene = viewer.scene, rad = C.Math.toRadians, deg = C.Math.toDegrees, clamp = C.Math.clamp;
@@ -962,7 +962,7 @@
     if (on) return stop();
     const last = (() => { try { return JSON.parse(localStorage.getItem('oge.flyOpts')) || {}; } catch { return {}; } })(); // the dialog remembers the last choices
     const v = await OGE.ask({ title: 'Simulador de vuelo', ok: 'Iniciar vuelo',
-      help: 'Arranca en el aire sobre el punto que estás mirando. Mouse: clic toma o suelta la palanca. Teclado: flechas, RePág/AvPág para el gas, L tren, F flaps, Intro pausa, Espacio sube, Esc salir. OpenStarshipEarth: B o clic derecho dispara.',
+      help: 'Arranca en el aire sobre el punto que estás mirando. Mouse: clic toma o suelta la palanca. Teclado: flechas, RePág/AvPág para el gas, L tren, F flaps, Intro o Esc pausa, Espacio sube. OpenStarshipEarth: B o clic derecho dispara.',
       fields: [{ id: 'plane', label: 'Avión', type: 'select', value: PLANES[last.plane] ? last.plane : 'ship', options: Object.entries(PLANES).map(([k, p]) => [k, p.name]) },
         { id: 'mouse', label: 'Controlar con el mouse (como en Earth)', type: 'checkbox', value: last.mouse ?? true },
         { id: 'arcade', label: 'OpenStarshipEarth: modo arcade con enemigos y puntaje (desmárcalo para volar libre)', type: 'checkbox', value: last.arcade ?? true },
@@ -2821,7 +2821,7 @@
     if (on) stop();
     const ch = Math.random().toString(36).slice(2, 10), c = viewer.camera.positionCartographic, box = Object.assign(document.createElement('div'), { id: 'splitBox' });
     const frames = [1, 2].map((n) => { const f = Object.assign(document.createElement('iframe'), { src: `./?split=${n}&ch=${ch}&mode=${mode}&lon=${deg(c.longitude).toFixed(4)}&lat=${deg(c.latitude).toFixed(4)}`, tabIndex: -1, title: `${T('Jugador')} ${n}` }); f.setAttribute('allow', 'autoplay; gamepad; fullscreen'); return f; });
-    box.append(...frames, Object.assign(document.createElement('div'), { className: 'note', textContent: T('Jugador 1: teclado y mando 1 · Jugador 2: teclado numérico y mando 2 · Esc: salir') }));
+    box.append(...frames, Object.assign(document.createElement('div'), { className: 'note', textContent: T('Jugador 1: teclado y mando 1 · Jugador 2: teclado numérico y mando 2 · Esc: pausa') }));
     document.body.append(box); viewer.useDefaultRenderLoop = false;
     try { const fs = document.documentElement.requestFullscreen; if (fs && !document.fullscreenElement) Promise.resolve(fs.call(document.documentElement)).catch(() => {}); } catch { /* not allowed here */ }
     // The numpad flies the right half: 8 5 4 6 as W S A D, 0 fires (held, it charges), Enter is the boost, + and - the turbo, . the barrel roll, 7 the race item, 9 a bomb, 1 a loop, 3 a turn back
@@ -3359,8 +3359,8 @@
     if (!on || document.querySelector('dialog[open]')) return;
     const k0 = e.key.toLowerCase(), k = keyOf(e);
     if (p2 && P2KEYS.has(k0)) { if (k0 === 'enter') fire(2); else { keys.add(k0); if (e.code) heldAs.set(e.code, k0); } e.preventDefault(); e.stopPropagation(); return; } // player 2's keys
-    if (k === 'escape') stop();
-    else if (k === 'enter' && !p2) { if (pad.menu) padMenu(false); else { paused = !paused; last = performance.now(); pauseUp = paused; if (paused && pad.on && desk()) { pad.menu = pad.held = true; keys.clear(); padFocus(null); } if (!paused) OGE.toast(T('Sigue el vuelo')); } } // Enter (or Space) pauses
+    if (k === 'escape' || (k === 'enter' && !p2)) { // Esc pauses like Enter; leaving is in the pause menu
+      if (k === 'escape') e.preventDefault(); if (pad.menu) padMenu(false); else { paused = !paused; last = performance.now(); pauseUp = paused; if (paused && pad.on && desk()) { pad.menu = pad.held = true; keys.clear(); padFocus(null); } if (!paused) OGE.toast(T('Sigue el vuelo')); } } // Enter (or Space) pauses
     else if (k === ' ' && !(A && A.ship)) { paused = !paused; last = performance.now(); } // the aircraft still pause with Space
     else if (k === ' ') { nextWarp(1); e.preventDefault(); } // on the ship Space raises the turbo
     else if (k === 'shift' && e.code !== 'ShiftRight' && A && A.ship) nextWarp(-1); // left Shift lowers it
@@ -3571,6 +3571,10 @@
     const back = () => { removeEventListener('pointerdown', back, true); removeEventListener('keydown', back, true); if (fsWant()) fsSet(true); }; addEventListener('pointerdown', back, true); addEventListener('keydown', back, true); }
   $('flyFull').onclick = () => { localStorage.setItem('oge.fullscreen', fsOn() ? '0' : '1'); fsSet(!fsOn()); };
   document.addEventListener('fullscreenchange', syncFull); document.addEventListener('webkitfullscreenchange', syncFull); syncFull();
+  document.addEventListener('fullscreenchange', () => { // in full screen the browser takes Esc for itself: locked, Esc reaches the game (held, it leaves full screen); where it cannot be locked, leaving full screen pauses
+    if (fsOn()) { if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {}); return; }
+    if (on && !paused && !(p2 || ws || remote) && !document.querySelector('dialog[open]')) { paused = true; last = performance.now(); pauseUp = true; }
+  });
   $('layerSun').addEventListener('change', syncSun); syncSun(); $('flySun').hidden = !!OGE.body; // the other worlds are drawn without sunlight
   // OpenStarshipEarth: drop straight down to the ground and lift off again
   $('flyLand').onclick = () => { if (!on || !A.ship) return OGE.toast('Aterrizar y despegar son de la OpenStarshipEarth.'); landing = landing ? null : 'down'; sfx(landing ? 'land' : 'liftoff'); };
@@ -3618,7 +3622,7 @@
     const big = (text, fn) => Object.assign(document.createElement('button'), { type: 'button', textContent: T(text), onclick: fn }), pm = Object.assign(document.createElement('div'), { id: 'flyPause', hidden: true });
     hud.after(pm);
     pm.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && (b.classList.contains('autoDest') || /\d+ (monedas|coins)/.test(b.textContent))) resumeFlight(); }, true); // what is bought or set going needs the flight running
-    pm.append(Object.assign(document.createElement('h3'), { textContent: T('Pausa') }), big('Continuar (Intro)', () => resumeFlight()), big('Controles (K)', () => showKeys(true, true)), big('Salir del vuelo (Esc)', () => { resumeFlight(); stop(); }), $('flyScores'), $('flyFlags'), $('flyArms'), $('flyColors'), $('flyMp'), $('flyReset'), $('flyShip'), $('flySun'), $('flyClouds'), $('flyWx'), $('flyFull'), $('flyCrt'), qBtn, $('flyThird'), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar escudo: 10 monedas (G)'), onclick: () => { if (pad.menu) padMenu(false); buyShield(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar bomba: 15 monedas (5)'), onclick: () => { if (pad.menu) padMenu(false); buyBomb(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Reparar la nave: 20 monedas (7)'), onclick: () => { if (pad.menu) padMenu(false); buyRepair(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Escudo antiasteroides: 20 monedas la capa (6)'), onclick: () => { if (pad.menu) padMenu(false); buyRockShield(); } }),
+    pm.append(Object.assign(document.createElement('h3'), { textContent: T('Pausa') }), big('Continuar (Intro o Esc)', () => resumeFlight()), big('Controles (K)', () => showKeys(true, true)), big('Salir del vuelo', () => { resumeFlight(); stop(); }), $('flyScores'), $('flyFlags'), $('flyArms'), $('flyColors'), $('flyMp'), $('flyReset'), $('flyShip'), $('flySun'), $('flyClouds'), $('flyWx'), $('flyFull'), $('flyCrt'), qBtn, $('flyThird'), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar escudo: 10 monedas (G)'), onclick: () => { if (pad.menu) padMenu(false); buyShield(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Comprar bomba: 15 monedas (5)'), onclick: () => { if (pad.menu) padMenu(false); buyBomb(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Reparar la nave: 20 monedas (7)'), onclick: () => { if (pad.menu) padMenu(false); buyRepair(); } }), Object.assign(document.createElement('button'), { type: 'button', textContent: T('Escudo antiasteroides: 20 monedas la capa (6)'), onclick: () => { if (pad.menu) padMenu(false); buyRockShield(); } }),
       ...[...DEST, 'down'].map((d) => Object.assign(document.createElement('button'), { type: 'button', className: 'autoDest', textContent: `${T('Piloto automático')} → ${T(PLACES[d] || 'la superficie')}`, onclick: () => { if (pad.menu) padMenu(false); autopilot(d); } }))); // the autopilot can be chosen here as well as with 1, 2, 3 $('flyKeys').style.right = $('flyRules').style.right = '12px'; // no column of buttons beside them // the few actions without a key live in the K panel
   } else { $('flyBtns').classList.add('touch'); document.body.classList.add('touchdev'); } // on a phone the stick steers (left half of the screen): the right column keeps the touch actions and the speed
   $('flyThird').onclick = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'y' }));
