@@ -832,18 +832,45 @@
     if (!hist) return;
     if (cbH.checked && !hist.fill) hist.fill = fillLayer(colorize(hist.gj.features.map((f) => f.geometry)));
     if (hist.fill) hist.fill.show = cbH.checked;
-    hist.lines.show = cbL.checked;
+    hist.lines.show = cbL.checked; hist.labels.show = true;
+    if (hist.ghost) { const h = hist, paint = () => { if (h.gone || !h.ghost) return; if (!h.lines.ready) return setTimeout(paint, 100); for (let i = 0; i < h.n; i++) { const a = h.lines.getGeometryInstanceAttributes(i); if (a) a.color = C.ColorGeometryInstanceAttribute.toValue(PINK, a.color); } h.ghost = false; }; paint(); }
+    if (!hist.ticking) { viewer.scene.preRender.addEventListener(hist.tick); hist.ticking = true; }
   };
+  const hideHist = (h) => { h.lines.show = false; h.labels.show = false; if (h.fill) h.fill.show = false; if (h.ticking) { viewer.scene.preRender.removeEventListener(h.tick); h.ticking = false; } };
+  const dropHist = (h) => { h.gone = true; hideHist(h); viewer.scene.groundPrimitives.remove(h.lines); if (h.fill) viewer.imageryLayers.remove(h.fill); viewer.scene.primitives.remove(h.labels); };
   cbH.addEventListener('change', syncHistFill);
   cbL.addEventListener('change', syncHistFill);
-  function clearHist() {
+  const built = new Map(); // year -> its map, built and kept hidden: the year on screen and the ones before and after it, so stepping shows them at once
+  function clearHist() { // the year leaves the screen; its map stays built while it is a neighbour of the one shown
     if (!hist) return;
     viewer.creditDisplay.removeStaticCredit(HB_CREDIT);
-    viewer.scene.groundPrimitives.remove(hist.lines);
-    if (hist.fill) viewer.imageryLayers.remove(hist.fill);
-    viewer.scene.primitives.remove(hist.labels);
-    viewer.scene.preRender.removeEventListener(hist.tick);
+    hideHist(hist); if (!sel.value) { for (const h of built.values()) dropHist(h); built.clear(); } // the timeline closed: nothing is kept
     hist = null;
+  }
+  const PINK = C.Color.fromCssColorString('#ff80ab');
+  function buildHist(gj, ghost = false) { // borders and names of one year. ghost: a neighbour built ahead, its lines transparent (Cesium only builds what is shown) and hidden once built
+    const inst = [], labels = new C.BillboardCollection();
+    for (const f of gj.features) {
+      if (!f.geometry) continue;
+      let biggest = null, size = 0; // the label goes on the largest part
+      for (const rings of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) {
+        if (rings[0].length < 4) continue;
+        inst.push(new C.GeometryInstance({ geometry: new C.GroundPolylineGeometry({ positions: C.Cartesian3.fromDegreesArray(rings[0].flatMap((c) => [c[0], c[1]])), width: 2 }),
+          id: inst.length, attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(ghost ? PINK.withAlpha(0) : PINK) } }));
+        const b = turf.bbox(turf.lineString(rings[0])), a = (b[2] - b[0]) * (b[3] - b[1]);
+        if (a > size) { size = a; biggest = b; }
+      }
+      const name = f.properties.NAME || f.properties.name;
+      if (name && biggest) labels.add({ position: C.Cartesian3.fromDegrees((biggest[0] + biggest[2]) / 2, (biggest[1] + biggest[3]) / 2), image: OGE.textImage(name, '600 13px sans-serif', PINK), scale: 0.5,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        distanceDisplayCondition: new C.DistanceDisplayCondition(0, Math.max(1.5e6, Math.min(2e7, Math.sqrt(size) * 6e5))) }); // small states appear when zooming in
+    }
+    const occluder = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
+    const tick = () => { occluder.cameraPosition = viewer.camera.positionWC; for (let i = 0; i < labels.length; i++) { const l = labels.get(i); l.show = occluder.isPointVisible(l.position); } };
+    const lines = viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance() })); labels.show = false;
+    const h = { lines, labels: viewer.scene.primitives.add(labels), tick, gj, fill: null, ticking: false, ghost, n: inst.length };
+    if (ghost) { const park = () => { if (h.gone) return; if (!lines.ready) return setTimeout(park, 300); if (h !== hist) lines.show = false; }; park(); } else lines.show = false;
+    return h;
   }
   // ---------- OpenHistoryTimeLine: a mode of its own for the historical maps (like GeaCron): only the map of the year and a timeline ----------
   const MODERN = ['fillCountries', 'layerFlags', 'layerFlagsDep', 'layerNames', 'borders', 'layerCapitals', 'layerCities', 'layerDisputed', 'layerClaims', 'layerAdmin1', 'fillAdmin1', 'layerRegionNames', 'layerSats', 'layerWeather'];
@@ -900,31 +927,16 @@
     if (!y) return;
     OGE.toast('Cargando el mapa histórico…');
     try {
-      const gj = await hbGet(y);
-      await new Promise((r) => setTimeout(r, 30)); // the notice is painted before the borders are built (that holds the page a moment)
+      const gj = built.has(y) ? built.get(y).gj : await hbGet(y);
+      if (!built.has(y)) await new Promise((r) => setTimeout(r, 30)); // the notice is painted before the borders are built (that holds the page a moment)
       if (mine !== token) return; // another year was chosen meanwhile
-      const PINK = C.Color.fromCssColorString('#ff80ab'), inst = [], labels = new C.BillboardCollection();
-      for (const f of gj.features) {
-        if (!f.geometry) continue;
-        let biggest = null, size = 0; // the label goes on the largest part
-        for (const rings of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) {
-          if (rings[0].length < 4) continue;
-          inst.push(new C.GeometryInstance({ geometry: new C.GroundPolylineGeometry({ positions: C.Cartesian3.fromDegreesArray(rings[0].flatMap((c) => [c[0], c[1]])), width: 2 }),
-            attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(PINK) } }));
-          const b = turf.bbox(turf.lineString(rings[0])), a = (b[2] - b[0]) * (b[3] - b[1]);
-          if (a > size) { size = a; biggest = b; }
-        }
-        const name = f.properties.NAME || f.properties.name;
-        if (name && biggest) labels.add({ position: C.Cartesian3.fromDegrees((biggest[0] + biggest[2]) / 2, (biggest[1] + biggest[3]) / 2), image: OGE.textImage(name, '600 13px sans-serif', PINK), scale: 0.5,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          distanceDisplayCondition: new C.DistanceDisplayCondition(0, Math.max(1.5e6, Math.min(2e7, Math.sqrt(size) * 6e5))) }); // small states appear when zooming in
-      }
-      const occluder = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
-      const tick = () => { occluder.cameraPosition = viewer.camera.positionWC; for (let i = 0; i < labels.length; i++) { const l = labels.get(i); l.show = occluder.isPointVisible(l.position); } };
-      viewer.scene.preRender.addEventListener(tick);
-      hist = { lines: viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance() })), labels: viewer.scene.primitives.add(labels), tick, gj };
+      hist = built.get(y) || buildHist(gj); built.set(y, hist);
       syncHistFill(); viewer.creditDisplay.addStaticCredit(HB_CREDIT);
-      const drawn = () => { if (mine !== token) return; if (hist && hist.lines.ready) busy(false); else setTimeout(drawn, 150); }; drawn(); hbAhead(); // the lines are built in the background: «loading» stays until they are on the map
+      const around = () => { const i = sel.selectedIndex, keep = new Set([y]); // the years after and before: downloaded and built now (both at once), shown at once when stepped to
+        const next = [sel.options[i + 1], sel.options[i - 1]].filter((o) => o && o.value).map((o) => o.value); for (const v of next) keep.add(v);
+        for (const [k, h] of built) if (!keep.has(k) && h !== hist) { dropHist(h); built.delete(k); } // the years no longer next to it go
+        for (const v of next) if (!built.has(v)) hbGet(v).then((g) => { if (mine !== token || built.has(v)) return; const h = buildHist(g, true); if (cbH.checked) { h.fill = fillLayer(colorize(g.features.map((f) => f.geometry))); h.fill.show = false; } built.set(v, h); }).catch(() => { /* it loads when chosen */ }); };
+      const drawn = () => { if (mine !== token) return; if (hist && hist.lines.ready) { busy(false); setTimeout(around, 200); } else setTimeout(drawn, 150); }; drawn(); hbAhead(); // the lines are built in the background: «loading» stays until they are on the map
       OGE.toast(`Mapa histórico de ${sel.selectedOptions[0].textContent}: ${gj.features.length} territorios. Los nombres vienen en inglés. ${T('Fuente: historical-basemaps, de André Ourednik (GPL-3.0).')}`);
     } catch (e) { if (mine === token) busy(false); OGE.toast('No se pudo cargar el mapa histórico: ' + e.message, true); }
   });
