@@ -795,7 +795,8 @@
   function drawArcade(w, h, text) {
     const f = h / 2 / Math.tan((viewer.camera.frustum.fovy || rad(60)) / 2), toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates, now = performance.now();
     const occ = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC), camP = viewer.camera.positionWC;
-    for (const o of objs) {
+    const byDepth = objs.map((o) => [C.Cartesian3.distanceSquared(o.p, camP), o]).sort((a, b) => b[0] - a[0]); // the farthest first: what is nearer covers what is behind it
+    for (const [, o] of byDepth) {
       if (!occ.isPointVisible(o.p) || (['itembox', 'mine', 'gate', 'zip', 'scoin'].includes(o.kind) && C.Cartesian3.distance(o.p, camP) > 6e4)) continue; // beyond the horizon, or race items too far to matter
       const q = toWin(scene, o.p);
       if (!q) continue; // behind the camera
