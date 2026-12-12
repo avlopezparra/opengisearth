@@ -816,7 +816,7 @@
       }
       else if (o.kind === 'octo') { // a hill between the camera and the sea hides it: checked four times a second
         if (now > (o.seeT || 0)) { o.seeT = now + (COARSE ? 500 : 250); const cp = viewer.camera.positionWC, hitG = scene.globe.pick(new C.Ray(cp, C.Cartesian3.normalize(C.Cartesian3.subtract(o.p, cp, new C.Cartesian3()), new C.Cartesian3())), scene); o.hid = !!hitG && C.Cartesian3.distance(hitG, cp) < C.Cartesian3.distance(o.p, cp) - 300; }
-        if (!o.hid) drawMesh(octoMesh(now / 1000, now - (o.spat || 0) < 300), foeAxes(o.p, Math.sin(now / 1300) * 0.3), { h: '#6fe0d2', s: '#2fb8a8', d: '#155e58', e: '#ffffff', m: '#d0302a', k: '#0e3f3a' }, now - (o.hitT || 0) < 90, meshScale(o.p, Math.max(10, pr * 1.5) * 1.2, h), '#2fd3c4');
+        if (!o.hid) drawMesh(memo(o, octoMesh, now / 1000, now - (o.spat || 0) < 300), foeAxes(o.p, Math.sin(now / 1300) * 0.3), { h: '#6fe0d2', s: '#2fb8a8', d: '#155e58', e: '#ffffff', m: '#d0302a', k: '#0e3f3a' }, now - (o.hitT || 0) < 90, meshScale(o.p, Math.max(10, pr * 1.5) * 1.2, h), '#2fd3c4');
       }
       else if (o.kind === 'aa') { // an anti-aircraft gun: a squat base, a turret and twin barrels raised towards the ship
         const R = Math.max(10, pr * 1.4); g.save();
@@ -857,6 +857,7 @@
       else if (o.kind === 'wall' && o.rock) drawMesh(ASTEROID, foeAxes(o.p, now / 1400 + (o.p.x % 6)), { h: '#9a8f84', s: '#6b625a', d: '#453e38' }, false, meshScale(o.p, pr * 1.15, h), null, true); // out in space the obstacle is an asteroid
       else if (o.kind === 'wall') drawMesh(CRATE, foeAxes(o.p, now / 900 + (o.p.x % 6)), { h: '#c3c9d2', d: '#4e5561', s: '#8d95a1', w: '#6a727e', f: '#a3abb7', r: '#e6eaf0', y: '#e3b21c', k: '#22252b' }, false, meshScale(o.p, pr * 1.15, h), null, true); // a steel crate, turning
       else if (o.kind === 'crest') { // the national coat of arms dropped by a beaten boss
+        if (!o.img && flagMap && now > (o.imgT || 0)) { o.imgT = now + 1000; const fl = flagMap.get(o.cap.a3); if (fl && fl.arms) o.img = Object.assign(new Image(), { src: fl.arms }); } // dropped before the flags had arrived
         const R = Math.max(26, pr * 2), im = o.img;
         g.shadowColor = '#ffe27a'; g.shadowBlur = 22;
         if (im && im.complete && im.naturalWidth) g.drawImage(im, q.x - R, q.y - (R * im.naturalHeight) / im.naturalWidth, R * 2, (R * 2 * im.naturalHeight) / im.naturalWidth);
@@ -1030,7 +1031,7 @@
   const syncCaps = () => { const key = adv ? SK(CAPS + '.adv') : FK(CAPS); if (key === capKey) return; capKey = key; got.clear(); try { for (const x of JSON.parse(localStorage.getItem(key)) || []) got.add(x); } catch { /* an empty collection */ } };
   const OWED = 'oge.crestsOwed', owed = new Set((() => { try { return JSON.parse(localStorage.getItem(OWED)) || []; } catch { return []; } })()); // capitals whose boss is beaten and whose coat of arms was never picked up
   const owe = (c, yes) => { if (yes) owed.add(capId(c)); else owed.delete(capId(c)); localStorage.setItem(OWED, JSON.stringify([...owed])); };
-  const dropCrest = (c) => { const fl = flagMap && flagMap.get(c.a3); objs.push({ kind: 'crest', cap: c, img: fl && fl.arms ? Object.assign(new Image(), { src: fl.arms }) : null, p: C.Cartesian3.fromDegrees(c.lon, c.lat, 5500), size: 900, next: 1e15 }); };
+  const dropCrest = (c) => { if (!flagMap) OGE.flags().then((m) => { flagMap = m; }).catch(() => {}); const fl = flagMap && flagMap.get(c.a3); objs.push({ kind: 'crest', cap: c, img: fl && fl.arms ? Object.assign(new Image(), { src: fl.arms }) : null, p: C.Cartesian3.fromDegrees(c.lon, c.lat, 5500), size: 900, next: 1e15 }); };
   const capOcc = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC);
   async function loadCaps() {
     if (OGE.body) caps = caps || []; // no capitals or bosses away from the Earth
@@ -1922,7 +1923,7 @@
     const draw = () => {
       const dlg = cv.closest('dialog'); if (!cv.isConnected || (dlg && !dlg.open)) return; // the dialog closed: the drawing stops with it
       requestAnimationFrame(draw);
-      const md = SHIPS[val('model')] || shipModel(), M = md.mesh, COL = shipCol(skin(1), hull1()), mk = wornCol(), was = [mk.j, mk.jR || mk.j];
+      const md = SHIPS[val('model')] || shipModel(), M = md.mesh, COL = { ...shipCol(skin(1), hull1()), ...md.col }, mk = wornCol(), was = [mk.j, mk.jR || mk.j];
       if (val('fin') !== undefined) { mk.j = previewImg(val('fin')); mk.jR = previewImg(val('finR')); } // the ship's own dialog: a flag for each side
       if (val('f') !== undefined) { const f = previewImg(val('f')), side = val('side'); mk.j = side === 'right' ? was[0] : f; mk.jR = side === 'both' ? null : side === 'right' ? f : was[1]; } // the collected flags: one flag and the side it goes on
       const a = performance.now() / 1700, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(big ? 0.45 : 0.6), st = Math.sin(big ? 0.45 : 0.6), k = big ? 2.9 : 1.3;
@@ -2602,6 +2603,7 @@
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = R * 0.035; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, R * 0.86, 0.45, 1.25); g.stroke(); // light coming through, low on the other side
     g.restore();
   }
+  const memo = (o, fn, ...args) => { const now = performance.now(), c = (o.mc ||= new Map()), e = c.get(fn); if (e && now - e.t < ({ low: 80, medium: 50 }[OGE.q && OGE.q.name] || 33)) return e.M; const M = fn(...args); c.set(fn, { t: now, M }); return M; }; // a boss's animated mesh is rebuilt 12-30 times a second, not every frame
   function drawBoss3D(o, x, y, R, now) { // every boss as a lit low-poly solid
     const k = o.type, sc = meshScale(o.p, R * 1.35, hud.clientHeight), white = now - (o.hitT || 0) < 90, col = BOSSES[k].color, t = now / 1000, open = shieldOpen(o, now);
     const dm = (M, ax, COL, wh, scale, aura) => { drawMesh(M, ax, COL, wh, scale, aura); const key = WEAK[k]; if (!key) return; // the weak point: the middle of the faces of that colour, and a radius that covers them
@@ -2617,29 +2619,29 @@
     } else if (k === 'hand') {
       const close = o.held || o.phase === 'stun' ? 1 : o.phase === 'windup' ? 0 : o.phase === 'lunge' ? 0.6 : 0.25 + 0.2 * Math.sin(now / 250);
       if (o.phase === 'windup' || o.phase === 'lunge') { g.save(); g.shadowBlur = 0; g.fillStyle = 'rgba(255,40,40,.3)'; g.beginPath(); g.arc(x, y, R * (1.8 + 0.2 * Math.sin(now / 50)), 0, 7); g.fill(); g.restore(); } // about to grab
-      dm(handMesh(close, o.mirror < 0 ? -1 : 1), foeAxes(o.p, Math.sin(now / 900) * 0.35), o.from ? { h: '#f0c648', d: '#8f6410', s: '#ffe690' } : { h: '#ffd2a6', d: '#a8714a', s: '#e0a678' }, white, sc * 1.1, null); // a face's hands are of its own gold
+      dm(memo(o, handMesh, close, o.mirror < 0 ? -1 : 1), foeAxes(o.p, Math.sin(now / 900) * 0.35), o.from ? { h: '#f0c648', d: '#8f6410', s: '#ffe690' } : { h: '#ffd2a6', d: '#a8714a', s: '#e0a678' }, white, sc * 1.1, null); // a face's hands are of its own gold
       if (o.phase === 'stun') crystalBall(x, y, R * 1.7, '140,210,255', 2); // closed into a fist, a shield covers it
       if (o.phase === 'windup') { const k = Math.min(1, (now - o.pt) / 2500); glow(g, x, y, R * (0.35 + 0.5 * k) * (1 + 0.15 * Math.sin(now / 40)), k < 0.7 ? '#ffd60a' : '#ff2d55'); g.save(); g.shadowBlur = 0; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, R * 0.5, 0, 7); g.stroke(); g.restore(); } // the weak point in its palm: the ray charging there, redder as it fills
       if (now - (o.beamT || 0) < 350) { g.save(); g.strokeStyle = g.shadowColor = '#ff2d55'; g.shadowBlur = 24; g.lineWidth = 14 * (1 - (now - o.beamT) / 350) + 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(hud.clientWidth / 2, hud.clientHeight * 0.8); g.stroke(); g.restore(); } // the ray, from the palm to the ship
       if (o.held) { g.save(); g.shadowBlur = 0; g.fillStyle = 'rgba(255,0,0,.25)'; g.beginPath(); g.arc(x, y, R * 1.6, 0, 7); g.fill(); g.restore(); }
     } else if (k === 'face') { // the stone face: its mouth opens when it spits
       const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); // wide open for most of a second, then it shuts
-      dm(faceMesh(gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#f0c648', d: '#8f6410', s: '#ffe690', e: col, m: gape > 0.05 ? col : '#2a1c04' }, white, sc, null);
+      dm(memo(o, faceMesh, gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#f0c648', d: '#8f6410', s: '#ffe690', e: col, m: gape > 0.05 ? col : '#2a1c04' }, white, sc, null);
     } else if (k === 'hive') dm(HIVE, foeAxes(o.p, Math.sin(t) * 0.5), { h: '#ffd24a', s: '#f0a81c', d: '#c88a14', m: escortsUp(o) >= 2 ? '#9a6a10' : '#ff2d55' }, white, sc * 0.85, col); // the core shows red when it can be hurt
     else if (k === 'beacon') {
       const ang = t * (o.rage ? 6 : 1.5), ly = y - R * 1.2; g.save(); g.shadowBlur = 0; g.fillStyle = o.rage ? 'rgba(255,60,60,.35)' : 'rgba(255,240,150,.3)';
       for (const a of [ang, ang + Math.PI]) { g.beginPath(); g.moveTo(x, ly); g.arc(x, ly, R * 3, a - 0.18, a + 0.18); g.closePath(); g.fill(); } g.restore(); // the sweeping beams of its lamp
       dm(BEACON, foeAxes(o.p, t * (o.rage ? 3 : 0.6)), { h: '#eef0f4', s: '#c9ccd4', d: '#5c6170', w: '#c0392b', e: o.rage ? '#ff3b30' : '#fff2a8' }, white, sc * 0.9, null);
-    } else if (k === 'snake') dm(snakeMesh(t), foeAxes(o.p, 0.45), { h: '#7ddc6f', s: '#3f9a45', d: '#1f5c2a', w: '#ff1744', e: '#ffeb3b' }, white, sc * 0.85, null);
-    else if (k === 'dragon') dm(dragonMesh(t, now - (o.spat || 0) < 400), foeAxes(o.p, 0.4), { h: '#ff8a3c', s: '#d6451f', d: '#7a1f12', w: '#ffd23a', e: '#fff07a' }, white, sc * 0.95, null);
-    else if (k === 'raptor') dm(raptorMesh(t), foeAxes(o.p, Math.sin(t * 0.7) * 0.35), { h: '#4a4f5c', s: '#2f333d', d: '#1a1c22', w: '#e9edf2', e: '#ffc21a', c: '#e0303a' }, white, sc, null);
+    } else if (k === 'snake') dm(memo(o, snakeMesh, t), foeAxes(o.p, 0.45), { h: '#7ddc6f', s: '#3f9a45', d: '#1f5c2a', w: '#ff1744', e: '#ffeb3b' }, white, sc * 0.85, null);
+    else if (k === 'dragon') dm(memo(o, dragonMesh, t, now - (o.spat || 0) < 400), foeAxes(o.p, 0.4), { h: '#ff8a3c', s: '#d6451f', d: '#7a1f12', w: '#ffd23a', e: '#fff07a' }, white, sc * 0.95, null);
+    else if (k === 'raptor') dm(memo(o, raptorMesh, t), foeAxes(o.p, Math.sin(t * 0.7) * 0.35), { h: '#4a4f5c', s: '#2f333d', d: '#1a1c22', w: '#e9edf2', e: '#ffc21a', c: '#e0303a' }, white, sc, null);
     else if (k === 'saucer') dm(SAUCER, foeAxes(o.p, t * 1.5), { h: '#e6e9f0', s: '#aeb5c4', d: '#565d70', g: '#7fdcff', e: col }, white, sc * 0.9, col);
-    else if (k === 'inca') dm(incaMesh(t), foeAxes(o.p, Math.sin(t * 0.5) * 0.35), { h: '#ffcf3a', s: '#e0a21c', d: '#9a6a10', w: '#fff0a0', e: open ? '#ff5a1a' : '#ffe27a', a: '#ddd2bf', b: '#a89c88', g: '#22b8a8', c: '#d8432a', y: '#111111', tex: STONE, texOn: 'ab' }, white, sc * 0.95, null);
-    else if (k === 'medusa') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(medusaMesh(t, gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#c4d2a4', s: '#94a679', d: '#5f6e4b', e: col, m: gape > 0.05 ? '#ff2d55' : '#3a1418', w: '#d9a441', g: '#4caf50', k: '#1f5f2a', y: '#ffeb3b', c: '#ff1744' }, white, sc, null); }
-    else if (k === 'orochi') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(orochiMesh(t, gape), foeAxes(o.p, Math.sin(t * 0.4) * 0.4), { h: '#9cbc78', s: '#6f9256', d: '#45603a', e: col, m: open ? '#e0283a' : '#6a1c22', w: '#e8d9a8', p: '#ffffff' }, white, sc, null); }
-    else if (FIN3D[k]) { const [mk, cl, s3] = FIN3D[k], gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(mk(t, gape), foeAxes(o.p, o.rage ? t * 3 : Math.sin(t * 0.5) * 0.35), { ...cl, e: open ? '#ff2d55' : col, m: open ? '#ff2d55' : '#4a1418' }, white, sc * s3, null); }
-    else if (k === 'golem') dm(golemMesh(t), foeAxes(o.p, Math.sin(t * 0.8) * 0.5), { h: '#ddd2bf', s: '#b3a691', d: '#7d7162', e: col, tex: STONE, texOn: 'hsd' }, white, sc * 0.9, null);
-    else if (k === 'dread') { const lit = (n) => (n <= 3 - (o.stage || 1) ? '#39ff14' : '#1c2a1c'); dm(dreadMesh(open ? 1 : 0), foeAxes(o.p, Math.sin(t * 0.6) * 0.45), { h: '#aeb6c4', s: '#7c8596', d: '#474e5c', e: '#6ee7ff', w: '#59616f', m: open ? (Math.sin(now / 60) > 0 ? '#ff2d55' : '#ffd0d8') : '#141820', a: lit(0), b: lit(1), c: lit(2) }, white, sc, null); }
+    else if (k === 'inca') dm(memo(o, incaMesh, t), foeAxes(o.p, Math.sin(t * 0.5) * 0.35), { h: '#ffcf3a', s: '#e0a21c', d: '#9a6a10', w: '#fff0a0', e: open ? '#ff5a1a' : '#ffe27a', a: '#ddd2bf', b: '#a89c88', g: '#22b8a8', c: '#d8432a', y: '#111111', tex: STONE, texOn: 'ab' }, white, sc * 0.95, null);
+    else if (k === 'medusa') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(memo(o, medusaMesh, t, gape), foeAxes(o.p, Math.sin(now / 1700) * 0.3), { h: '#c4d2a4', s: '#94a679', d: '#5f6e4b', e: col, m: gape > 0.05 ? '#ff2d55' : '#3a1418', w: '#d9a441', g: '#4caf50', k: '#1f5f2a', y: '#ffeb3b', c: '#ff1744' }, white, sc, null); }
+    else if (k === 'orochi') { const gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(memo(o, orochiMesh, t, gape), foeAxes(o.p, Math.sin(t * 0.4) * 0.4), { h: '#9cbc78', s: '#6f9256', d: '#45603a', e: col, m: open ? '#e0283a' : '#6a1c22', w: '#e8d9a8', p: '#ffffff' }, white, sc, null); }
+    else if (FIN3D[k]) { const [mk, cl, s3] = FIN3D[k], gape = clamp(1 - (now - (o.spat || 0) - 800) / 500, 0, 1); dm(memo(o, mk, t, gape), foeAxes(o.p, o.rage ? t * 3 : Math.sin(t * 0.5) * 0.35), { ...cl, e: open ? '#ff2d55' : col, m: open ? '#ff2d55' : '#4a1418' }, white, sc * s3, null); }
+    else if (k === 'golem') dm(memo(o, golemMesh, t), foeAxes(o.p, Math.sin(t * 0.8) * 0.5), { h: '#ddd2bf', s: '#b3a691', d: '#7d7162', e: col, tex: STONE, texOn: 'hsd' }, white, sc * 0.9, null);
+    else if (k === 'dread') { const lit = (n) => (n <= 3 - (o.stage || 1) ? '#39ff14' : '#1c2a1c'); dm(memo(o, dreadMesh, open ? 1 : 0), foeAxes(o.p, Math.sin(t * 0.6) * 0.45), { h: '#aeb6c4', s: '#7c8596', d: '#474e5c', e: '#6ee7ff', w: '#59616f', m: open ? (Math.sin(now / 60) > 0 ? '#ff2d55' : '#ffd0d8') : '#141820', a: lit(0), b: lit(1), c: lit(2) }, white, sc, null); }
     else dm(STATION, foeAxes(o.p, Math.sin(t * 0.5) * 0.8), { h: '#dfe5ee', s: '#aab3c2', d: '#5d6678', w: '#2f6fd8', p: '#1f4fa8', m: open ? '#ff2d55' : '#33415c' }, white, sc * 0.9, null); // the orbital station
     if (k === 'crystal' || k === 'hand') { o.wp = o.p; o.wr = o.size * (k === 'hand' ? 0.7 : 0.6); } // the core in its middle, the palm
     if (!open && !BOSSES[k].weak && k !== 'face' && k !== 'hand') crystalBall(x, y, R * 1.55, '120,200,255', 3); // the shield, while it is closed
@@ -3415,7 +3417,7 @@
     paused = true; OGE.toast(`${T('Llegando a')} ${T(PLACES[to])}…`); const u = new URL(location.href);
     if (to === 'earth') u.searchParams.delete('body'); else u.searchParams.set('body', to);
     if (to === 'sky') u.searchParams.delete('land'); else u.searchParams.set('land', '1');
-    u.searchParams.delete('play'); setTimeout(() => { location.href = u; }, 1500);
+    u.searchParams.delete('play'); if (fsOn()) sessionStorage.setItem('oge.fsBack', '1'); setTimeout(() => { location.href = u; }, 1500);
   }
   // Autopilot (keys 1, 2, 3): the ship flies the trip by itself and the pilot only slides sideways to dodge what comes down the path.
   // shortcut: only the Moon seen from the Earth has a real position; every other trip is TRIP_MS straight out. Give the planets an ephemeris if the sky ever shows them.
@@ -3520,6 +3522,8 @@
     return Promise.resolve();
   }
   const syncFull = () => { $('flyFull').textContent = T('Pantalla completa') + ': ' + T(fsOn() ? 'sí' : 'no'); $('flyFull').classList.toggle('active', fsOn()); };
+  if (sessionStorage.getItem('oge.fsBack')) { sessionStorage.removeItem('oge.fsBack'); // a change of world reloads the page and the browser leaves full screen; it lets the page return to it only on a click, a touch or a key
+    const back = () => { removeEventListener('pointerdown', back, true); removeEventListener('keydown', back, true); if (fsWant()) fsSet(true); }; addEventListener('pointerdown', back, true); addEventListener('keydown', back, true); }
   $('flyFull').onclick = () => { localStorage.setItem('oge.fullscreen', fsOn() ? '0' : '1'); fsSet(!fsOn()); };
   document.addEventListener('fullscreenchange', syncFull); document.addEventListener('webkitfullscreenchange', syncFull); syncFull();
   $('layerSun').addEventListener('change', syncSun); syncSun(); $('flySun').hidden = !!OGE.body; // the other worlds are drawn without sunlight
