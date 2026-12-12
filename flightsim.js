@@ -995,7 +995,7 @@
     if (autoOn.includes('layerSats') && $('layerSatsNear')) { $('layerSatsNear').checked = true; $('layerSatsNear').dispatchEvent(new Event('change')); } // only the nearby ones: light
     for (const id of autoOn) { $(id).checked = true; $(id).dispatchEvent(new Event('change')); }
     syncWx(); // rain, snow and storms: those of the place in the game, none in the free flight, unless the pilot chose otherwise
-    autoOff = !arcade ? [] : ['layerRegionNames', 'layerFlags', 'layerFlagsDep', ...(localStorage.getItem('oge.flyClouds') === '0' ? ['layerClouds'] : [])].filter((id) => $(id) && $(id).checked); // the atlas labels and flags confuse in the game: off for the flight
+    autoOff = !arcade ? [] : ['layerRegionNames', 'layerFlags', 'layerFlagsDep', ...(localStorage.getItem('oge.flyColors') !== '1' ? ['fillCountries'] : []), ...(localStorage.getItem('oge.flyClouds') === '0' ? ['layerClouds'] : [])].filter((id) => $(id) && $(id).checked); // the atlas labels and flags confuse in the game: off for the flight
     for (const id of autoOff) { $(id).checked = false; $(id).dispatchEvent(new Event('change')); } // live satellites and aircraft join the arcade
     OGE.layerTemp = false;
     if (!document.body.classList.contains('noside')) { sideWas = true; OGE.hideSide(true); } // more room for the flight; it comes back afterwards
@@ -3550,7 +3550,11 @@
   for (const [id, txt] of [['flyClouds', 'Nubes: sí'], ['flyWx', 'Clima: el del lugar'], ['flyFull', 'Pantalla completa: no']]) if (!$(id) && $('flyCrt')) $('flyCrt').before(Object.assign(document.createElement('button'), { id, textContent: txt })); // a page kept by the browser from before these buttons existed still gets them: without them the whole game would not start
   const syncClouds = () => { const c = $('layerClouds').checked; $('flyClouds').textContent = T('Nubes') + ': ' + T(c ? 'sí' : 'no'); $('flyClouds').classList.toggle('active', c); }; // the atlas layer of yesterday's clouds, at hand during the flight
   $('flyClouds').onclick = () => { $('layerClouds').click(); localStorage.setItem('oge.flyClouds', $('layerClouds').checked ? '1' : '0'); }; // the game starts with them unless they were turned off here
-  $('layerClouds').addEventListener('change', syncClouds); syncClouds(); $('flyClouds').hidden = !!OGE.body;
+  $('layerClouds').addEventListener('change', syncClouds); syncClouds();
+  if (!$('flyColors') && $('flyClouds')) $('flyClouds').before(Object.assign(document.createElement('button'), { id: 'flyColors' }));
+  const syncColors = () => { const c = $('fillCountries').checked; $('flyColors').textContent = T('Colores de países') + ': ' + T(c ? 'sí' : 'no'); $('flyColors').classList.toggle('active', c); };
+  $('flyColors').onclick = () => { OGE.layerTemp = true; $('fillCountries').click(); OGE.layerTemp = false; localStorage.setItem('oge.flyColors', $('fillCountries').checked ? '1' : '0'); }; // the game starts without them unless they were turned on here; the atlas keeps its own choice
+  $('fillCountries').addEventListener('change', syncColors); syncColors(); $('flyClouds').hidden = !!OGE.body;
   const WX = { off: 'no', real: 'el del lugar', rain: 'lluvia', snow: 'nieve', storm: 'tormenta' }, wxKey = () => (arcade ? 'oge.flyWx' : 'oge.flyWxFree'), wxNow = () => { const v = localStorage.getItem(wxKey()); return WX[v] ? v : arcade ? 'real' : 'off'; }; // the game and the free flight keep each its own choice
   const syncWx = () => { const v = wxNow(); OGE.fxForce = !OGE.body && v !== 'off'; OGE.fxPick = v === 'real' || v === 'off' ? null : v; $('flyWx').textContent = T('Clima') + ': ' + T(WX[v]); $('flyWx').classList.toggle('active', v !== 'off'); if (OGE.fxAsk) OGE.fxAsk(); };
   $('flyWx').onclick = () => { const ks = Object.keys(WX); localStorage.setItem(wxKey(), ks[(ks.indexOf(wxNow()) + 1) % ks.length]); syncWx(); }; // each press, the next one
