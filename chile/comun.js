@@ -11,15 +11,47 @@ window.Chile = (() => {
     nav.innerHTML = `<a class="home" href="../index.html${location.search}" title="${esc(T('Chile en OpenGISEarth'))}">OpenGISEarth</a>` + TABS.map(([id, name]) => `<a href="../${id}/index.html${location.search}"${id === here ? ' class="on"' : ''}>${esc(T(name))}</a>`).join('');
   };
 
+  // Base maps: the same ones as the main app (app.js), the choice kept between visits
+  const tiles = (url, maximumLevel, credit) => () => new C.UrlTemplateImageryProvider({ url, maximumLevel, credit });
+  const BASES = [
+    ['s2', 'Sentinel-2: satélite libre, 10 m (borroso de cerca)', tiles('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', 14, 'Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)')],
+    ['esri', 'Esri World Imagery (alta resolución; sujeta a los términos de Esri)', tiles('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 19, 'Imágenes: Esri, Maxar, Earthstar Geographics y la comunidad de usuarios SIG')],
+    ['topo', 'OpenTopoMap (mapa de relieve)', tiles('https://a.tile.opentopomap.org/{z}/{x}/{y}.png', 17, '© OpenStreetMap, SRTM · estilo © OpenTopoMap (CC-BY-SA)')],
+    ['osm', 'OpenStreetMap estándar', tiles('https://tile.openstreetmap.org/{z}/{x}/{y}.png', 19, '© OpenStreetMap')],
+    ['cyclosm', 'CyclOSM (ciclista)', tiles('https://a.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', 19, '© OpenStreetMap · estilo CyclOSM')],
+    ['hot', 'Humanitario', tiles('https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', 19, '© OpenStreetMap · estilo Humanitario (HOT)')],
+  ];
+  const pref = (k, d) => localStorage.getItem('oge.chile.' + k) ?? d, keep = (k, x) => localStorage.setItem('oge.chile.' + k, x);
+
   const viewer = (rect = [-100, -62, -45, 2]) => {
+    const baseOf = (id) => (BASES.find((b) => b[0] === id) || BASES[0])[2]();
     const v = new C.Viewer('globe', {
-      baseLayer: new C.ImageryLayer(new C.UrlTemplateImageryProvider({ // the same default imagery as the main app
-        url: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', maximumLevel: 14,
-        credit: 'Sentinel-2 cloudless – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)' })),
+      baseLayer: new C.ImageryLayer(baseOf(pref('base', 's2'))),
       baseLayerPicker: false, geocoder: false, sceneModePicker: false, timeline: false, animation: false, fullscreenButton: false,
       homeButton: false, navigationHelpButton: false, infoBox: false, selectionIndicator: false,
     });
     v.camera.setView({ destination: C.Rectangle.fromDegrees(...rect) });
+    // Own layers menu: base map, 3D terrain (the main app's terrain.js, which reads these same control ids) and sunlight
+    const menu = document.createElement('div');
+    menu.id = 'capasMenu';
+    menu.innerHTML = `<button id="capasBtn" type="button" aria-expanded="false">${esc(T('Capas'))}</button><div id="capasBox" hidden>
+      <label>${esc(T('Mapa base'))} <select id="baseImagery">${BASES.map(([id, name]) => `<option value="${id}">${esc(T(name))}</option>`).join('')}</select></label>
+      <label><input id="layerTerrain" type="checkbox"> ${esc(T('Relieve 3D'))}</label>
+      <label class="small">${esc(T('Exageración del relieve'))} <input id="exaggeration" type="range" min="1" max="3" step="0.1"> <span id="exaggerationVal"></span></label>
+      <label><input id="layerSun" type="checkbox"> ${esc(T('Luz del sol (día y noche)'))}</label>
+      <a href="../../index.html${location.search}">${esc(T('Más capas en OpenGISEarth'))}</a></div>`;
+    document.body.append(menu);
+    const btn = $('capasBtn'), box = $('capasBox');
+    btn.onclick = () => { box.hidden = !box.hidden; btn.setAttribute('aria-expanded', String(!box.hidden)); };
+    const sel = $('baseImagery'), ter = $('layerTerrain'), ex = $('exaggeration'), sun = $('layerSun');
+    sel.value = pref('base', 's2'); ter.checked = pref('relieve', '1') === '1'; ex.value = pref('exageracion', '1'); sun.checked = pref('sol', '0') === '1';
+    sel.onchange = () => { v.imageryLayers.remove(v.imageryLayers.get(0)); v.imageryLayers.add(new C.ImageryLayer(baseOf(sel.value)), 0); keep('base', sel.value); };
+    ter.addEventListener('change', () => keep('relieve', ter.checked ? '1' : '0'));
+    ex.addEventListener('change', () => keep('exageracion', ex.value));
+    const syncSun = () => { v.scene.globe.enableLighting = sun.checked; keep('sol', sun.checked ? '1' : '0'); };
+    sun.onchange = syncSun; syncSun();
+    window.OGE = { viewer: v, $ };
+    document.head.append(Object.assign(document.createElement('script'), { src: '../../terrain.js?v=20261214d' }));
     return v;
   };
 

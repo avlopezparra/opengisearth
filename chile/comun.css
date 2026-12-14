@@ -20,3 +20,7 @@
   @media (max-width: 640px) { #panel { width: auto; right: 10px; max-height: 42%; font-size: 13px; } }
   blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid #ffd27f; color: #c9d6e3; font-style: italic; font-size: 13px; }
   details { margin-top: 10px; font-size: 13px; } summary { cursor: pointer; color: #ffd27f; }
+  #capasMenu { position: absolute; top: 10px; right: 10px; z-index: 5; text-align: right; font-size: 13px; color: #e8eef5; }
+  #capasBtn { background: rgba(16, 28, 44, .92); color: #ffd27f; border: 1px solid #3b5470; border-radius: 6px; padding: 5px 12px; cursor: pointer; font: inherit; }
+  #capasBox { margin-top: 6px; padding: 10px 12px; background: rgba(16, 28, 44, .95); border-radius: 8px; text-align: left; display: grid; gap: 8px; max-width: 300px; }
+  #capasBox[hidden] { display: none; } #capasBox select { max-width: 100%; } #capasBox .small { font-size: 12px; color: #9fb3c8; } #capasBox a { color: #8fc7ff; }
