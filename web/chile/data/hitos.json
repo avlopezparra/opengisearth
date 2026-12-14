@@ -1,0 +1,1265 @@
+[
+{
+"id": "tesis-1529",
+"anio": 1529,
+"fecha": "1529",
+"titulo": "Gobernaciones de 1529",
+"geo": "tesis-1529.geojson"
+},
+{
+"id": "tesis-1534",
+"anio": 1534,
+"fecha": "1534",
+"titulo": "Gobernaciones de 1534",
+"geo": "tesis-1534.geojson"
+},
+{
+"id": "pueblos-1535",
+"anio": 1535,
+"fecha": "1535",
+"titulo": "Pueblos indígenas en 1535",
+"region": "Chile y territorios relacionados",
+"nota": "Se conserva el último mapa territorial como contexto.",
+"geo": "tesis-1534.geojson"
+},
+{
+"id": "tesis-1536",
+"anio": 1536,
+"fecha": "1536",
+"titulo": "Ampliación de Camargo",
+"nota": "Se conserva el mapa de gobernaciones de 1534. El verde distingue únicamente la superficie añadida por la ampliación de Camargo en 1536, descontando la geometría anterior.",
+"geo": "tesis-1536.geojson"
+},
+{
+"id": "tesis-1539",
+"anio": 1539,
+"fecha": "1539",
+"titulo": "Terra Australis en el mapa de 1534",
+"nota": "Base de contexto: último estado cartográfico disponible (1536). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1539.geojson"
+},
+{
+"id": "documentos-1548",
+"anio": 1548,
+"fecha": "1548",
+"titulo": "Provisión de Pedro de la Gasca a Pedro de Valdivia",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1539.geojson"
+},
+{
+"id": "chile-1552",
+"anio": 1552,
+"fecha": "1552",
+"titulo": "Chile entre 27° y 41° S",
+"region": "Chile",
+"resumen": "La reconstrucción representa el territorio entre los paralelos 27° y 41° S.",
+"fuentes": [
+[
+"Gobierno colonial",
+"Nómina de gobernadores de Chile · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-94305.html"
+]
+],
+"geo": "chile-1552.geojson"
+},
+{
+"id": "chile-1554",
+"anio": 1554,
+"fecha": "1554",
+"titulo": "Ampliación hasta Magallanes",
+"region": "Chile",
+"resumen": "El mapa muestra el territorio anterior y la ampliación hacia Magallanes.",
+"fuentes": [
+[
+"Gobierno colonial",
+"Nómina de gobernadores de Chile · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-94305.html"
+]
+],
+"geo": "chile-1554.geojson"
+},
+{
+"id": "chile-1555",
+"anio": 1555,
+"fecha": "1555",
+"titulo": "Incorporación de Tierra del Fuego",
+"region": "Chile",
+"resumen": "El mapa distingue el territorio anterior y la incorporación del archipiélago. La selección de islas sigue un trazado aproximado del estrecho.",
+"fuentes": [
+[
+"Gobierno colonial",
+"Nómina de gobernadores de Chile · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-94305.html"
+]
+],
+"geo": "chile-1555.geojson"
+},
+{
+"id": "chile-despues-1555",
+"anio": 1555,
+"fecha": "1555",
+"titulo": "Chile con Tierra del Fuego",
+"region": "Chile",
+"resumen": "La geometría consolidada reúne el territorio anterior y las islas incorporadas.",
+"fuentes": [
+[
+"Gobierno colonial",
+"Nómina de gobernadores de Chile · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-94305.html"
+]
+],
+"geo": "chile-despues-1555.geojson"
+},
+{
+"id": "tesis-1557",
+"anio": 1557,
+"fecha": "1557–1570",
+"titulo": "Jurisdicción y superposición de Rasquin",
+"nota": "Rojo: territorio de Chile. Amarillo: jurisdicción de Jaime Rasquin, externa a Chile. Rayas diagonales: zona de superposición según la tesis.",
+"geo": "tesis-1557.geojson"
+},
+{
+"id": "tesis-1558",
+"anio": 1558,
+"fecha": "1558",
+"titulo": "Toma de posesión de Juan Ladrillero",
+"nota": "Rojo: territorio de Chile. Amarillo: jurisdicción de Jaime Rasquin, externa a Chile. Rayas diagonales: zona de superposición según la tesis.",
+"geo": "tesis-1558.geojson"
+},
+{
+"id": "chile-despues-1563",
+"anio": 1563,
+"fecha": "1563",
+"titulo": "Chile después de la segregación",
+"region": "Chile",
+"resumen": "La geometría muestra Chile sin Tucumán e incluye el archipiélago de Tierra del Fuego.",
+"nota": "Rojo: territorio de Chile. Amarillo: jurisdicción de Jaime Rasquin, externa a Chile. Rayas diagonales: zona de superposición según la tesis.",
+"fuentes": [
+[
+"Gobierno colonial",
+"Nómina de gobernadores de Chile · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-94305.html"
+]
+],
+"geo": "chile-despues-1563.geojson"
+},
+{
+"id": "tucuman",
+"anio": 1563,
+"fecha": "1563-08-29",
+"titulo": "Segregación de Tucumán",
+"region": "Tucumán · Charcas",
+"resumen": "Una real cédula de Felipe II separó la gobernación de Tucumán, Juríes y Diaguitas de la gobernación de Chile y la incorporó al distrito de la Audiencia de Charcas.",
+"nota": "Rojo: territorio de Chile. Amarillo: jurisdicción de Jaime Rasquin, externa a Chile. Rayas diagonales: zona de superposición según la tesis.",
+"fuentes": [
+[
+"Gobierno colonial",
+"Nómina de gobernadores de Chile · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-94305.html"
+],
+[
+"Documento · extracto",
+"Real cédula del 29 de agosto de 1563, citada por Enrique Baldivieso (p. 25)",
+"https://obtienearchivo.bcn.cl/obtieneimagen?4CKVOnow=T539Oiye&id=documentos%2F10221.1%2F75551%2F2%2F79050.pdf"
+],
+[
+"Interpretación · 1903",
+"Carlos Morla Vicuña · Estudio histórico sobre el descubrimiento y conquista de la Patagonia y de la Tierra del Fuego",
+"https://www.memoriachilena.gob.cl/602/w3-propertyvalue-129962.html"
+],
+[
+"Artículo · 2002",
+"Pablo Lacoste · La guerra de los mapas entre Argentina y Chile",
+"https://revistadelaconstruccion.uc.cl/index.php/rhis/article/download/11914/47435"
+]
+],
+"geo": "tucuman.geojson"
+},
+{
+"id": "documentos-1565",
+"anio": 1565,
+"fecha": "1565",
+"titulo": "Creación de la Real Audiencia de Concepción",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tucuman.geojson"
+},
+{
+"id": "documentos-1569",
+"anio": 1569,
+"fecha": "1569",
+"titulo": "Primera capitulación de Juan Ortiz de Zárate",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tucuman.geojson"
+},
+{
+"id": "tesis-1570",
+"anio": 1570,
+"fecha": "1570–1661",
+"titulo": "Superposición con Ortiz de Zárate",
+"nota": "Base de contexto: último estado cartográfico disponible (1563). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1570.geojson"
+},
+{
+"id": "documentos-1573",
+"anio": 1573,
+"fecha": "1573",
+"titulo": "Nombramiento de Rodrigo de Quiroga como gobernador de Chile",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1570.geojson"
+},
+{
+"id": "documentos-1581",
+"anio": 1581,
+"fecha": "1581",
+"titulo": "Nombramiento de Alonso de Sotomayor",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1570.geojson"
+},
+{
+"id": "tesis-1584",
+"anio": 1584,
+"fecha": "1584",
+"titulo": "Asentamientos de Sarmiento de Gamboa",
+"nota": "Base de contexto: último estado cartográfico disponible (1563). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "documentos-1591",
+"anio": 1591,
+"fecha": "1591",
+"titulo": "Nombramiento de Martín García Óñez de Loyola",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "documentos-1609",
+"anio": 1609,
+"fecha": "1609",
+"titulo": "Creación de la Real Audiencia de Santiago",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "documentos-1617",
+"anio": 1617,
+"fecha": "1617",
+"titulo": "División de la gobernación del Río de la Plata",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "documentos-1618",
+"anio": 1618,
+"fecha": "1618",
+"titulo": "Expedición de los hermanos Nodal al estrecho de Le Maire",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "documentos-1622",
+"anio": 1622,
+"fecha": "1622",
+"titulo": "Orden a Gonzalo Nodal de socorrer a Chile por Magallanes",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "documentos-1627",
+"anio": 1627,
+"fecha": "1627",
+"titulo": "Felipe IV · avisos de incursiones por los estrechos australes",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1584.geojson"
+},
+{
+"id": "tesis-1654",
+"anio": 1654,
+"fecha": "Desde 1654",
+"titulo": "Extensión al río Loa",
+"nota": "Base de contexto: último estado cartográfico disponible (1563). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1654.geojson"
+},
+{
+"id": "documentos-1655",
+"anio": 1655,
+"fecha": "1655",
+"titulo": "Nombramiento interino de Pedro Porter Casanate",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1654.geojson"
+},
+{
+"id": "documentos-1657",
+"anio": 1657,
+"fecha": "1657",
+"titulo": "Informe de Alonso de Solórzano y Velasco sobre Chile",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1654.geojson"
+},
+{
+"id": "documentos-1660",
+"anio": 1660,
+"fecha": "1660",
+"titulo": "Consulta sobre la posible agregación del obispado de Concepción",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1654.geojson"
+},
+{
+"id": "tesis-1661",
+"anio": 1661,
+"fecha": "1661–1680",
+"titulo": "Región de jurisdicción indeterminada",
+"nota": "Base de contexto: último estado cartográfico disponible (1654). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1668",
+"anio": 1668,
+"fecha": "1668",
+"titulo": "Nombramientos de Pedro de Morales Negrete en Cuyo",
+"region": "Chile y territorios relacionados",
+"nota": "El mapa anterior se conserva como contexto del documento.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1669",
+"anio": 1669,
+"fecha": "1669",
+"titulo": "Real cédula al gobernador del Río de la Plata · confines cordilleranos",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1675",
+"anio": 1675,
+"fecha": "1675",
+"titulo": "Orden a Juan Henríquez sobre asentamientos ingleses en cabo Deseado",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1680",
+"anio": 1680,
+"fecha": "1680",
+"titulo": "Carlos II · Recopilación de Leyes de Indias, libro II, título XV, ley XII",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1681",
+"anio": 1681,
+"fecha": "1681",
+"titulo": "Jurisdicción y administración territorial · 1681",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1683",
+"anio": 1683,
+"fecha": "1683",
+"titulo": "Jurisdicción y administración territorial · 1683",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1684",
+"anio": 1684,
+"fecha": "1684",
+"titulo": "Jurisdicción y administración territorial · 1684",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1697",
+"anio": 1697,
+"fecha": "1697",
+"titulo": "Actas de junta de misiones del Reino de Chile",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1744",
+"anio": 1744,
+"fecha": "1744",
+"titulo": "Relación del obispado y reino de Chile",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1760",
+"anio": 1760,
+"fecha": "1760",
+"titulo": "Historia geográfica e hidrográfica del Reino de Chile, de Manuel de Amat",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1766",
+"anio": 1766,
+"fecha": "1766",
+"titulo": "Orden de vigilancia de la costa atlántica patagónica",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "documentos-1768",
+"anio": 1768,
+"fecha": "1768",
+"titulo": "Separación provisional de Chiloé de la gobernación de Chile",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1661.geojson"
+},
+{
+"id": "tesis-1775",
+"anio": 1775,
+"fecha": "1775",
+"titulo": "Límite según Cano y Olmedilla",
+"nota": "Base de contexto: último estado cartográfico disponible (1654). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1775.geojson"
+},
+{
+"id": "tesis-1776",
+"anio": 1776,
+"fecha": "1776",
+"titulo": "Segregación de Cuyo",
+"nota": "Base de contexto: último estado cartográfico disponible (1776). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1776.geojson"
+},
+{
+"id": "documentos-1777",
+"anio": 1777,
+"fecha": "1777",
+"titulo": "Establecimiento permanente del Virreinato del Río de la Plata",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1778",
+"anio": 1778,
+"fecha": "1778",
+"titulo": "Órdenes de fundación de establecimientos en la costa atlántica patagónica",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1782",
+"anio": 1782,
+"fecha": "1782",
+"titulo": "Real Ordenanza de Intendentes del Río de la Plata",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1783",
+"anio": 1783,
+"fecha": "1783",
+"titulo": "Jurisdicción y administración territorial · 1783",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1784",
+"anio": 1784,
+"fecha": "1784",
+"titulo": "Jurisdicción y administración territorial · 1784",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1785",
+"anio": 1785,
+"fecha": "1785",
+"titulo": "Mapa de la gobernación de Chiloé, de Francisco Hurtado",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1786",
+"anio": 1786,
+"fecha": "1786",
+"titulo": "Implantación de las intendencias de Santiago y Concepción",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1787",
+"anio": 1787,
+"fecha": "1787",
+"titulo": "Jurisdicción y administración territorial · 1787",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1788",
+"anio": 1788,
+"fecha": "1788",
+"titulo": "Real orden sobre la dependencia de Chiloé",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1789",
+"anio": 1789,
+"fecha": "1789",
+"titulo": "Restablecimiento de Chiloé como gobernación",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1790",
+"anio": 1790,
+"fecha": "1790",
+"titulo": "Real cédula al virrey del Perú sobre prerrogativas de vicepatronato",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1793",
+"anio": 1793,
+"fecha": "1793",
+"titulo": "Jurisdicción y administración territorial · 1793",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "documentos-1796",
+"anio": 1796,
+"fecha": "1796",
+"titulo": "Modificación de los límites de la gobernación de Chiloé",
+"region": "Chile y territorios relacionados",
+"nota": "Chile después de la segregación de Cuyo. El área segregada ya no se muestra; se conserva el territorio de contexto para los documentos de este período.",
+"geo": "chile-desde-1777.geojson"
+},
+{
+"id": "tesis-1800",
+"anio": 1800,
+"fecha": "1800",
+"titulo": "Límite según Ibáñez y Bojons",
+"nota": "La línea argentina se conserva como referencia del siglo XIX; no se le atribuye una fecha exacta de 1800. Base de contexto: último estado cartográfico disponible (1776). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "paposo-1801",
+"anio": 1801,
+"fecha": "1801",
+"titulo": "Paposo · aprobación real del proyecto de población",
+"region": "Chile y territorios relacionados",
+"nota": "Se conserva el último mapa territorial como contexto.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "documentos-1802",
+"anio": 1802,
+"fecha": "1802",
+"titulo": "Autorización de reedición del mapa de Cano y Olmedilla",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "documentos-1803",
+"anio": 1803,
+"fecha": "1803",
+"titulo": "Descripción geográfica del Virreinato del Río de la Plata, de Andrés Baleato",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "documentos-1804",
+"anio": 1804,
+"fecha": "1804",
+"titulo": "Mapa de Miguel de Lastarria y Francisco Fernández",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "documentos-1805",
+"anio": 1805,
+"fecha": "1805",
+"titulo": "Coronicón sacro-imperial de Chile, de Francisco Xavier Ramírez",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "documentos-1806",
+"anio": 1806,
+"fecha": "1806",
+"titulo": "Informes de Luis de la Cruz, alcalde provincial de Concepción",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "documentos-1810",
+"anio": 1810,
+"fecha": "1810",
+"titulo": "Principio del uti possidetis iuris · antecedente jurídico",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "tesis-1800.geojson"
+},
+{
+"id": "valdivia-1820",
+"anio": 1820,
+"fecha": "1820",
+"titulo": "Incorporación de Valdivia",
+"region": "Valdivia",
+"resumen": "Incorporación de Valdivia a la república.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Historia de la frontera de facto en la Araucanía",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Historia_de_la_frontera_de_facto_en_la_Araucanía"
+]
+],
+"geo": "valdivia-1820.geojson"
+},
+{
+"id": "chiloe-1826",
+"anio": 1826,
+"fecha": "1826",
+"titulo": "Incorporación de Chiloé",
+"region": "Chiloé",
+"resumen": "Chiloé se incorpora a Chile.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Historia de la frontera de facto en la Araucanía",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Historia_de_la_frontera_de_facto_en_la_Araucanía"
+]
+],
+"geo": "chiloe-1826.geojson"
+},
+{
+"id": "tratado-1826",
+"anio": 1826,
+"fecha": "1826",
+"titulo": "Tratado con las Provincias Unidas del Río de la Plata",
+"region": "Chile · Provincias Unidas",
+"resumen": "Tratado sin ratificación chilena.",
+"nota": "Se conserva el mapa de contexto; este antecedente no introduce una nueva geometría.",
+"geo": "chiloe-1826.geojson"
+},
+{
+"id": "documentos-1831",
+"anio": 1831,
+"fecha": "1831",
+"titulo": "Carta de Bernardo O’Higgins al capitán Coghlan y bosquejo territorial",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "chiloe-1826.geojson"
+},
+{
+"id": "documentos-1856",
+"anio": 1856,
+"fecha": "1856",
+"titulo": "Tratado de paz, amistad, comercio y navegación entre Chile y la Confederación Argentina",
+"region": "Chile y territorios relacionados",
+"nota": "Se mantiene el último mapa disponible como contexto. Este documento no introduce por sí solo una nueva geometría.",
+"geo": "chiloe-1826.geojson"
+},
+{
+"id": "atacama",
+"anio": 1879,
+"fecha": "1879-02-14",
+"titulo": "Guerra del Pacífico",
+"region": "Chile · Bolivia · Perú",
+"resumen": "La ocupación de Antofagasta abrió la fase militar del conflicto entre Chile, Bolivia y Perú. Los acuerdos posteriores definieron por separado los cambios territoriales con cada país.",
+"nota": "Base de contexto: último estado cartográfico disponible (1776). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"fuentes": [
+[
+"Tratado · antecedente",
+"Tratado de límites con Bolivia de 1866",
+"https://www.bcn.cl/leychile/navegar?idNorma=400028"
+],
+[
+"Cartografía de referencia",
+"Disputa de Atacama · 1818–1879",
+"https://commons.wikimedia.org/wiki/Data:Dispute_over_the_Atacama_Desert_between_Bolivia_and_Chile.map"
+],
+[
+"Mapa de referencia",
+"Mapas interactivos de Historia Nostrum",
+"https://historianostrum.com/mapas/"
+]
+],
+"geo": "atacama.geojson"
+},
+{
+"id": "reclamaciones-1880",
+"anio": 1880,
+"fecha": "1880",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1880",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1880.map"
+]
+],
+"geo": "reclamaciones-1880.geojson"
+},
+{
+"id": "patagonia",
+"anio": 1881,
+"fecha": "1881-07-23",
+"titulo": "Tratado de Límites",
+"region": "Chile · Argentina",
+"resumen": "Chile y Argentina firmaron un tratado que definió criterios para el límite en los Andes y disposiciones específicas para el extremo austral, Tierra del Fuego y el estrecho de Magallanes.",
+"nota": "Tacna y Arica ya estaban bajo ocupación chilena desde 1880. Se utiliza como referencia geométrica el mapa de la siguiente diapositiva (Commons 1884–1893); no supone que su situación jurídica definitiva se hubiera resuelto en 1881.",
+"fuentes": [
+[
+"Documento original",
+"Tratado de Límites de 1881 · Diario Oficial",
+"https://www.bcn.cl/obtienearchivo?id=recursoslegales%2F10221.3%2F35115%2FTratado_de_limites_1881.pdf"
+],
+[
+"Lectura histórica",
+"El Tratado de Límites en la historia política de Chile · BCN",
+"https://www.bcn.cl/historiapolitica/efemerides/index.html?dia=23&mes=7"
+],
+[
+"Interpretación",
+"Carlos Morla Vicuña · Estudio histórico sobre la Patagonia y Tierra del Fuego",
+"https://www.memoriachilena.gob.cl/602/w3-propertyvalue-129962.html"
+],
+[
+"Campaña de 1880",
+"Operaciones militares · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-693.html"
+],
+[
+"Geometría de referencia",
+"Chile claims 1884–1893 · Commons",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1884-1893.map"
+]
+],
+"geo": "patagonia.geojson"
+},
+{
+"id": "ancon-1883",
+"anio": 1883,
+"fecha": "1883",
+"titulo": "Tratado de Ancón",
+"region": "Chile · Perú",
+"resumen": "Tarapacá pasa a Chile; Tacna y Arica quedan pendientes de plebiscito.",
+"nota": "Tacna y Arica ya estaban bajo ocupación chilena desde 1880. Se utiliza como referencia geométrica el mapa de la siguiente diapositiva (Commons 1884–1893); no supone que su situación jurídica definitiva se hubiera resuelto en 1881.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Guerra del Pacífico",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Guerra_del_Pacífico"
+],
+[
+"Campaña de 1880",
+"Operaciones militares · Memoria Chilena",
+"https://www.memoriachilena.gob.cl/602/w3-article-693.html"
+],
+[
+"Geometría de referencia",
+"Chile claims 1884–1893 · Commons",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1884-1893.map"
+]
+],
+"geo": "ancon-1883.geojson"
+},
+{
+"id": "reclamaciones-1884-1893",
+"anio": 1884,
+"fecha": "1884–1893",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones. La descripción interna del archivo dice 1893–1899. El título y el nombre de su entidad indican 1884–1893.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1884–1893",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1884-1893.map"
+]
+],
+"geo": "reclamaciones-1884-1893.geojson"
+},
+{
+"id": "rapanui-1888",
+"anio": 1888,
+"fecha": "1888-09-09",
+"titulo": "Acuerdo de Voluntades de Rapa Nui",
+"region": "Rapa Nui",
+"resumen": "Acuerdo entre representantes rapanui y Chile.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Isla de Pascua",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Isla_de_Pascua"
+]
+],
+"geo": "rapanui-1888.geojson"
+},
+{
+"id": "reclamaciones-1893-1899",
+"anio": 1893,
+"fecha": "1893–1899",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1893–1899",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1893-1899.map"
+],
+[
+"Contexto histórico",
+"Protocolo de límites de 1893",
+"https://www.bcn.cl/leychile/navegar?idNorma=21998"
+]
+],
+"geo": "reclamaciones-1893-1899.geojson"
+},
+{
+"id": "hielos-1898",
+"anio": 1898,
+"fecha": "1898",
+"titulo": "Campo de Hielo Sur · línea histórica de 1898",
+"region": "Chile y territorios relacionados",
+"nota": "Se conserva el último mapa territorial como contexto.",
+"geo": "reclamaciones-1893-1899.geojson"
+},
+{
+"id": "puna",
+"anio": 1899,
+"fecha": "1899-03-24",
+"titulo": "Puna de Atacama",
+"region": "Chile · Argentina",
+"resumen": "La disputa por la Puna de Atacama llegó a una comisión que resolvió el trazado en 1899. Los trabajos posteriores de demarcación precisaron hitos sobre el terreno.",
+"nota": "Base de contexto: último estado cartográfico disponible (1893). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"fuentes": [
+[
+"Documento · demarcación",
+"Acuerdo para la demarcación del límite en la Puna de Atacama",
+"https://www.bcn.cl/leychile/navegar?i=400122"
+],
+[
+"Cartografía de referencia",
+"Reclamaciones, laudos y demarcación · 1889–1904",
+"https://commons.wikimedia.org/wiki/Data:Puna_de_Atacama_dispute.map"
+],
+[
+"Mapa de referencia",
+"Mapas interactivos de Historia Nostrum",
+"https://historianostrum.com/mapas/"
+]
+],
+"geo": "puna.geojson"
+},
+{
+"id": "reclamaciones-1899-1902",
+"anio": 1899,
+"fecha": "1899–1902",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1899–1902",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1899-1902.map"
+],
+[
+"Contexto histórico",
+"Delimitación de la Puna de Atacama",
+"https://www.bcn.cl/leychile/navegar?i=400092"
+]
+],
+"geo": "reclamaciones-1899-1902.geojson"
+},
+{
+"id": "laudo-1902",
+"anio": 1902,
+"fecha": "1902-11-20",
+"titulo": "Laudo arbitral de 1902",
+"region": "Chile · Argentina",
+"resumen": "Arbitraje británico sobre sectores de la frontera patagónica.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Laudo de 1902",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Laudo_de_1902"
+]
+],
+"geo": "laudo-1902.geojson"
+},
+{
+"id": "reclamaciones-1903-1925",
+"anio": 1903,
+"fecha": "1903–1925",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1903–1925",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1903-1925.map"
+],
+[
+"Contexto histórico",
+"Laudo limítrofe de 1902",
+"https://www.bcn.cl/leychile/navegar?idNorma=400111"
+],
+[
+"Contexto histórico",
+"Demarcación en la Puna de Atacama",
+"https://www.bcn.cl/leychile/navegar?i=400122"
+]
+],
+"geo": "reclamaciones-1903-1925.geojson"
+},
+{
+"id": "bolivia",
+"anio": 1904,
+"fecha": "1904-10-20",
+"titulo": "Tratado de Paz y Amistad",
+"region": "Chile · Bolivia",
+"resumen": "El tratado fijó el límite entre Chile y Bolivia, reconoció el derecho boliviano de libre tránsito comercial y dispuso la construcción del ferrocarril entre Arica y La Paz.",
+"nota": "Base de contexto: último estado cartográfico disponible (1903). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"fuentes": [
+[
+"Documento oficial",
+"Tratado de Paz y Amistad de 1904",
+"https://www.bcn.cl/leychile/Navegar?idNorma=400123&idVersion=1905-03-27"
+],
+[
+"Documento · antecedente",
+"Pacto de Tregua de 1884",
+"https://www.bcn.cl/leychile/navegar?i=400056"
+],
+[
+"Mapa de referencia",
+"Mapas interactivos de Historia Nostrum",
+"https://historianostrum.com/mapas/"
+]
+],
+"geo": "bolivia.geojson"
+},
+{
+"id": "tarata-1925",
+"anio": 1925,
+"fecha": "1925",
+"titulo": "Entrega de Tarata al Perú",
+"region": "Tarata",
+"resumen": "Tarata deja la administración chilena.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Tacna y Arica",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Tacna_y_Arica"
+]
+],
+"geo": "tarata-1925.geojson"
+},
+{
+"id": "reclamaciones-1929-1966",
+"anio": 1929,
+"fecha": "1929–1966",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1929–1966",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1929-1966.map"
+],
+[
+"Contexto histórico",
+"Tratado de Lima de 1929",
+"https://www.bcn.cl/leychile/navegar?idNorma=220134"
+]
+],
+"geo": "reclamaciones-1929-1966.geojson"
+},
+{
+"id": "tacna-arica",
+"anio": 1929,
+"fecha": "1929-06-03",
+"titulo": "Tacna y Arica",
+"region": "Chile · Perú",
+"resumen": "El Tratado de Lima resolvió la controversia pendiente desde el Tratado de Ancón. Tacna quedó bajo soberanía peruana y Arica bajo soberanía chilena.",
+"nota": "Base de contexto: último estado cartográfico disponible (1903). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"fuentes": [
+[
+"Documento oficial",
+"Tratado de Lima y Protocolo Complementario",
+"https://www.bcn.cl/leychile/navegar?idNorma=220134"
+],
+[
+"Cartografía de referencia",
+"Límites en la provincia de Tacna · 1884–1929",
+"https://commons.wikimedia.org/wiki/Data:Tacna_Province%2C_Chile.map"
+],
+[
+"Mapa de referencia",
+"Mapas interactivos de Historia Nostrum",
+"https://historianostrum.com/mapas/"
+]
+],
+"geo": "tacna-arica.geojson"
+},
+{
+"id": "snipe-1958",
+"anio": 1958,
+"fecha": "1958",
+"titulo": "Incidente del islote Snipe",
+"region": "Canal Beagle",
+"resumen": "Incidente fronterizo por la instalación de faros.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Incidentes del Fournier e islote Snipe",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Incidentes_del_Fournier_e_islote_Snipe"
+]
+],
+"geo": "snipe-1958.geojson"
+},
+{
+"id": "laguna-1965",
+"anio": 1965,
+"fecha": "1965",
+"titulo": "Incidente de Laguna del Desierto",
+"region": "Laguna del Desierto",
+"resumen": "Enfrentamiento en el que murió Hernán Merino.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Laguna del Desierto",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Laguna_del_Desierto"
+]
+],
+"geo": "laguna-1965.geojson"
+},
+{
+"id": "palena-1966",
+"anio": 1966,
+"fecha": "1966-12-09",
+"titulo": "Laudo de Alto Palena",
+"region": "Alto Palena",
+"resumen": "El arbitraje británico fija la frontera disputada.",
+"nota": "Las tres líneas proceden de palena.kml: reclamaciones de Chile y Argentina y límite del laudo de 1966. El mapa nacional se mantiene como contexto.",
+"fuentes": [
+[
+"Laudo original",
+"Arbitraje de Palena · 9 de diciembre de 1966",
+"https://legal.un.org/riaa/cases/vol_XVI/109-182.pdf"
+]
+],
+"geo": "palena-1966.geojson"
+},
+{
+"id": "lectura-1968",
+"anio": 1968,
+"fecha": "1968",
+"titulo": "Lectura de 1968 sobre la correspondencia Sarmiento–Mitre",
+"region": "Chile y territorios relacionados",
+"nota": "Se conserva el último mapa territorial como contexto.",
+"geo": "palena-1966.geojson"
+},
+{
+"id": "charana-1975",
+"anio": 1975,
+"fecha": "1975-02-08",
+"titulo": "Acuerdo de Charaña",
+"region": "Chile · Bolivia",
+"resumen": "Negociaciones sobre una salida boliviana al mar; sin cesión territorial implementada.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Acuerdo de Charaña",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Acuerdo_de_Charaña"
+]
+],
+"geo": "charana-1975.geojson"
+},
+{
+"id": "beagle-1978",
+"anio": 1978,
+"fecha": "1978",
+"titulo": "Crisis del Beagle",
+"region": "Canal Beagle",
+"resumen": "Escalada del conflicto antes de la mediación papal.",
+"nota": "Hito documental: conserva la última geometría disponible como contexto. Aún no se ha incorporado un GeoJSON específico de este cambio.",
+"fuentes": [
+[
+"Lectura y referencias",
+"Fronteras de Chile · Crisis del Beagle",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Crisis_del_Beagle"
+]
+],
+"geo": "beagle-1978.geojson"
+},
+{
+"id": "beagle",
+"anio": 1984,
+"fecha": "1984-11-29",
+"titulo": "Canal Beagle y zona austral",
+"region": "Chile · Argentina",
+"resumen": "Tras la mediación papal, el Tratado de Paz y Amistad acordó la delimitación marítima desde el término del límite en el canal Beagle hacia el sur del cabo de Hornos.",
+"nota": "Base de contexto: último estado cartográfico disponible (1929). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"fuentes": [
+[
+"Documento oficial",
+"Tratado de Paz y Amistad de 1984",
+"https://www.bcn.cl/leychile/navegar?idNorma=13036"
+],
+[
+"Cartografía de referencia",
+"Conflicto del Beagle · 1904–1984",
+"https://commons.wikimedia.org/wiki/Data:Beagle_conflict.map"
+],
+[
+"Lectura institucional",
+"Relaciones bilaterales Chile–Argentina · BCN",
+"https://www.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F9830%2F1%2F87168_BCNINFORME_GRID_08-10-2010_TRATADOS-CON-ARGENTINA.pdf"
+]
+],
+"geo": "beagle.geojson"
+},
+{
+"id": "reclamaciones-1984-1994",
+"anio": 1984,
+"fecha": "1984–1994",
+"titulo": "Chile y sus reclamaciones",
+"region": "Chile",
+"resumen": "La geometría de Commons reúne Chile y los territorios reclamados en una sola capa. El archivo no distingue control efectivo, jurisdicción y reclamaciones.",
+"fuentes": [
+[
+"Geometría original · CC0 1.0",
+"Chile y territorios reclamados · 1984–1994",
+"https://commons.wikimedia.org/wiki/Data:Chile_claims_1984-1994.map"
+],
+[
+"Contexto histórico",
+"Laudo de 1966 sobre Palena",
+"https://www.bcn.cl/laborparlamentaria/documento?id=597295"
+],
+[
+"Contexto histórico",
+"Tratado de Paz y Amistad de 1984",
+"https://www.bcn.cl/leychile/navegar?idNorma=13036"
+]
+],
+"geo": "reclamaciones-1984-1994.geojson"
+},
+{
+"id": "tesis-1984",
+"anio": 1984,
+"fecha": "1984",
+"titulo": "Línea marítima A–F del artículo 7",
+"nota": "Base de contexto: último estado cartográfico disponible (1929). Las capas de este hito se muestran encima; la continuidad visual no acredita por sí sola su vigencia histórica.",
+"geo": "tesis-1984.geojson"
+},
+{
+"id": "reclamaciones-1994",
+"anio": 1994,
+"fecha": "Después de 1994",
+"titulo": "Chile posterior a 1994",
+"region": "Chile",
+"resumen": "Mapa Data:Chile.map de Commons, sin Laguna del Desierto dentro del polígono chileno. Es una referencia moderna, no una reconstrucción exacta del año 1994; contiene también otras diferencias de trazado, especialmente en Campo de Hielo Sur.",
+"fuentes": [
+[
+"Geometría original · CC0",
+"Data:Chile.map · Commons",
+"https://commons.wikimedia.org/wiki/Data:Chile.map"
+],
+[
+"Contexto histórico",
+"Laguna del Desierto · Fronteras de Chile",
+"https://es.wikipedia.org/wiki/Fronteras_de_Chile#Laguna_del_Desierto"
+]
+],
+"geo": "reclamaciones-1994.geojson"
+},
+{
+"id": "hielos-1998",
+"anio": 1998,
+"fecha": "1998-12-16",
+"titulo": "Acuerdo sobre Campo de Hielo Sur",
+"region": "Chile · Argentina",
+"resumen": "Acuerdo para precisar el recorrido del límite entre el monte Fitz Roy y el cerro Daudet.",
+"nota": "Se conserva la cartografía moderna de referencia; no se ha añadido una capa específica de las secciones del acuerdo.",
+"fuentes": [
+[
+"Documento parlamentario",
+"Acuerdo de 1998 · BCN",
+"https://www.bcn.cl/laborparlamentaria/documento?id=666343"
+]
+],
+"geo": "hielos-1998.geojson"
+},
+{
+"id": "maritimo-2014",
+"anio": 2014,
+"fecha": "2014-01-27",
+"titulo": "Fallo marítimo entre Perú y Chile",
+"region": "Chile · Perú",
+"resumen": "La Corte Internacional de Justicia dicta sentencia sobre la delimitación marítima entre Perú y Chile.",
+"nota": "La capa visible representa territorio terrestre. El límite marítimo del fallo todavía no tiene una capa propia en el atlas.",
+"fuentes": [
+[
+"Sentencia original",
+"Corte Internacional de Justicia · 27 de enero de 2014",
+"https://api.icj-cij.org/sites/default/files/case-related/137/137-20140127-JUD-01-00-EN.pdf"
+]
+],
+"geo": "maritimo-2014.geojson"
+}
+]

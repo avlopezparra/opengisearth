@@ -1,0 +1,750 @@
+{
+"fuente": "Wikidata (CC0): P39 con P580/P582 y P18",
+"cargos": {
+"Q61985935": "gobernador",
+"Q7155734": "director",
+"Q466956": "presidente"
+},
+"periodos": [
+{
+"qid": "Q203534",
+"cargo": "gobernador",
+"nombre": "Pedro de Valdivia",
+"name": "Pedro de Valdivia",
+"desde": "1540",
+"hasta": "1547",
+"imagen": "Pedro de Valdivia.jpg"
+},
+{
+"qid": "Q1442314",
+"cargo": "gobernador",
+"nombre": "Francisco de Villagra",
+"name": "Francisco de Villagra",
+"desde": "1547",
+"hasta": "1549",
+"imagen": "FranciscodeVillagra.jpg"
+},
+{
+"qid": "Q203534",
+"cargo": "gobernador",
+"nombre": "Pedro de Valdivia",
+"name": "Pedro de Valdivia",
+"desde": "1549",
+"hasta": "1553",
+"imagen": "Pedro de Valdivia.jpg"
+},
+{
+"qid": "Q1442314",
+"cargo": "gobernador",
+"nombre": "Francisco de Villagra",
+"name": "Francisco de Villagra",
+"desde": "1553",
+"hasta": "1555",
+"imagen": "FranciscodeVillagra.jpg"
+},
+{
+"qid": "Q941077",
+"cargo": "gobernador",
+"nombre": "Pedro de Villagra",
+"name": "Pedro de Villagra",
+"desde": "1563-06",
+"hasta": "1565-06",
+"imagen": "Mendoza Villagra Quiroga segun Ovalle.jpg"
+},
+{
+"qid": "Q1353329",
+"cargo": "gobernador",
+"nombre": "Martín Ruiz de Gamboa",
+"name": "Martín Ruiz de Gamboa",
+"desde": "1580-02",
+"hasta": "1583-07",
+"imagen": "Gamboa, Sarvia y sotomayor.JPG"
+},
+{
+"qid": "Q965246",
+"cargo": "gobernador",
+"nombre": "Martín García Óñez de Loyola",
+"name": "Martín García Óñez de Loyola",
+"desde": "1592-10",
+"hasta": "1598-12",
+"imagen": "Retrato Oñez de Loyola.jpg"
+},
+{
+"qid": "Q544577",
+"cargo": "gobernador",
+"nombre": "Luis Fernández de Córdoba y Arce",
+"name": "Luis Fernández de Córdoba y Arce",
+"desde": "1625",
+"hasta": "1629",
+"imagen": "Fdez de Cordova Baides y Laso de la Vega.jpg"
+},
+{
+"qid": "Q544029",
+"cargo": "gobernador",
+"nombre": "Francisco López de Zúñiga y Meneses",
+"name": "Francisco López de Zúñiga, 2nd Marquis of Baides",
+"desde": "1639-05",
+"hasta": "1646-05",
+"imagen": "Fdez de Cordova Baides y Laso de la Vega.jpg"
+},
+{
+"qid": "Q239994",
+"cargo": "gobernador",
+"nombre": "Alonso de Figueroa y Córdoba",
+"name": "Alonso de Figueroa y Córdoba",
+"desde": "1649-04",
+"hasta": "1650-05"
+},
+{
+"qid": "Q251971",
+"cargo": "gobernador",
+"nombre": "Ángel de Peredo",
+"name": "Ángel de Peredo",
+"desde": "1662-05",
+"hasta": "1664-01"
+},
+{
+"qid": "Q614029",
+"cargo": "gobernador",
+"nombre": "Francisco de Meneses Brito",
+"name": "Francisco de Meneses Brito",
+"desde": "1664-01",
+"hasta": "1667",
+"imagen": "FDeMeneses.JPG"
+},
+{
+"qid": "Q435052",
+"cargo": "gobernador",
+"nombre": "Juan Andrés de Ustáriz",
+"name": "Juan Andrés de Ustariz",
+"desde": "1709-02-27",
+"hasta": "1716-12-23"
+},
+{
+"qid": "Q1708955",
+"cargo": "gobernador",
+"nombre": "José Antonio Manso de Velasco",
+"name": "José Manso de Velasco, 1st Count of Superunda",
+"desde": "1737-11-15",
+"hasta": "1744-06",
+"imagen": "Conde de Superunda.jpg"
+},
+{
+"qid": "Q1891800",
+"cargo": "gobernador",
+"nombre": "Manuel de Amat y Junyent",
+"name": "Manuel d'Amat i de Junyent",
+"desde": "1755-12-28",
+"hasta": "1761-09-09",
+"imagen": "Pedro Díaz - Manuel d'Amat i de Junyent.jpg"
+},
+{
+"qid": "Q1479537",
+"cargo": "gobernador",
+"nombre": "Félix de Berroeta",
+"name": "Félix de Berroeta",
+"desde": "1761-09-11",
+"hasta": "1762-04-10"
+},
+{
+"qid": "Q463763",
+"cargo": "gobernador",
+"nombre": "Antonio de Guill y Gonzaga",
+"name": "Antonio de Guill y Gonzaga",
+"desde": "1762-10-03",
+"hasta": "1768-08-24"
+},
+{
+"qid": "Q399516",
+"cargo": "gobernador",
+"nombre": "Agustín de Jáuregui",
+"name": "Agustín de Jáuregui",
+"desde": "1772-03-06",
+"hasta": "1780-07-06",
+"imagen": "Pedro Díaz - Agustín de Jáuregui.jpg"
+},
+{
+"qid": "Q459536",
+"cargo": "gobernador",
+"nombre": "Ambrosio de Benavides Medina",
+"name": "Ambrosio de Benavides",
+"desde": "1780-12",
+"hasta": "1787-03-27",
+"imagen": "Ambrosio de Benavides.jpg"
+},
+{
+"qid": "Q1388469",
+"cargo": "gobernador",
+"nombre": "Ambrosio O'Higgins",
+"name": "Ambrosio O'Higgins, 1st Marquis of Osorno",
+"desde": "1788-05",
+"hasta": "1796-05-16",
+"imagen": "Portrait of Ambrosio O'Higgins.jpg"
+},
+{
+"qid": "Q1361879",
+"cargo": "gobernador",
+"nombre": "Gabriel de Avilés y del Fierro",
+"name": "Gabriel de Avilés, 2nd Marquis of Avilés",
+"desde": "1796-09-18",
+"hasta": "1799-01-21",
+"imagen": "Avilés1.jpg"
+},
+{
+"qid": "Q1442216",
+"cargo": "gobernador",
+"nombre": "Francisco Tadeo Díez de Medina",
+"name": "Francisco Tadeo Díez de Medina",
+"desde": "1801-12",
+"hasta": "1802-01"
+},
+{
+"qid": "Q462438",
+"cargo": "gobernador",
+"nombre": "Luis Muñoz de Guzmán",
+"name": "Luis Muñoz de Guzmán",
+"desde": "1802-01-30",
+"hasta": "1808-02-11",
+"imagen": "LuisMuñozDeGuzman.JPG"
+},
+{
+"qid": "Q961927",
+"cargo": "gobernador",
+"nombre": "Francisco Antonio García Carrasco",
+"name": "Francisco Antonio García Carrasco",
+"desde": "1808-04",
+"hasta": "1810-07",
+"imagen": "García Carrasco cropped.jpg"
+},
+{
+"qid": "Q935696",
+"cargo": "gobernador",
+"nombre": "Mateo de Toro Zambrano",
+"name": "Mateo de Toro Zambrano, 1st Count of La Conquista",
+"desde": "1810-07-16",
+"hasta": "1810-09-18",
+"imagen": "Mateo de Toro y Zambrano.jpg"
+},
+{
+"qid": "Q602627",
+"cargo": "director",
+"nombre": "Antonio José de Irisarri",
+"name": "Antonio José de Irisarri",
+"desde": "1814-03-07",
+"hasta": "1814-03-14",
+"imagen": "Antonio José de Irisarri.jpg"
+},
+{
+"qid": "Q322743",
+"cargo": "director",
+"nombre": "Francisco de la Lastra",
+"name": "Francisco de la Lastra",
+"desde": "1814-03-14",
+"hasta": "1814-07-23",
+"imagen": "Francisco de Lastra por Monvoisin.jpg"
+},
+{
+"qid": "Q734977",
+"cargo": "director",
+"nombre": "José Miguel Carrera",
+"name": "Jose Miguel Carrera",
+"desde": "1814-07-23",
+"hasta": "1817-02-16",
+"imagen": "Pintura José Miguel Carrera.jpg"
+},
+{
+"qid": "Q28930",
+"cargo": "director",
+"nombre": "Bernardo O'Higgins",
+"name": "Bernardo O'Higgins",
+"desde": "1817-02-16",
+"hasta": "1823-01-28",
+"imagen": "WLM 2013 - Monumento a Bernardo O'Higgins 5.jpg"
+},
+{
+"qid": "Q9025015",
+"cargo": "director",
+"nombre": "Luis De la Cruz",
+"name": "Luis de la Cruz",
+"desde": "1818",
+"hasta": "1818",
+"imagen": "Luis de la Cruz y Goyeneche.jpg"
+},
+{
+"qid": "Q9025015",
+"cargo": "director",
+"nombre": "Luis De la Cruz",
+"name": "Luis de la Cruz",
+"desde": "1823",
+"hasta": "1823",
+"imagen": "Luis de la Cruz y Goyeneche.jpg"
+},
+{
+"qid": "Q1332",
+"cargo": "director",
+"nombre": "Ramón Freire",
+"name": "Ramón Freire",
+"desde": "1823-09-01",
+"hasta": "1826-07-09",
+"imagen": "Ramón Freire color.jpg"
+},
+{
+"qid": "Q1331",
+"cargo": "presidente",
+"nombre": "Manuel Blanco Encalada",
+"name": "Manuel Blanco Encalada",
+"desde": "1826-07-09",
+"hasta": "1826-09-09",
+"imagen": "Blanco Encalada(2).jpeg"
+},
+{
+"qid": "Q1332",
+"cargo": "presidente",
+"nombre": "Ramón Freire",
+"name": "Ramón Freire",
+"desde": "1827-02-15",
+"hasta": "1827-05-08",
+"imagen": "Ramón Freire color.jpg"
+},
+{
+"qid": "Q1333",
+"cargo": "presidente",
+"nombre": "Francisco Antonio Pinto",
+"name": "Francisco Antonio Pinto",
+"desde": "1829-10-19",
+"hasta": "1829-11-02",
+"imagen": "FranciscoAntonioPinto.jpg"
+},
+{
+"qid": "Q646382",
+"cargo": "presidente",
+"nombre": "Francisco Ramón Vicuña",
+"name": "Francisco Ramón Vicuña",
+"desde": "1829-11-02",
+"hasta": "1829-12-07",
+"imagen": "Fcoramonvicuna.jpg"
+},
+{
+"qid": "Q1709663",
+"cargo": "presidente",
+"nombre": "José Tomás Ovalle",
+"name": "José Tomás Ovalle",
+"desde": "1830-04-01",
+"hasta": "1831-03-08",
+"imagen": "JTOvalle.jpg"
+},
+{
+"qid": "Q1330",
+"cargo": "presidente",
+"nombre": "José Joaquín Prieto",
+"name": "José Joaquín Prieto",
+"desde": "1831-09-18",
+"hasta": "1841-09-18",
+"imagen": "JJPrieto.JPG"
+},
+{
+"qid": "Q1329",
+"cargo": "presidente",
+"nombre": "Manuel Bulnes",
+"name": "Manuel Bulnes",
+"desde": "1841-09-18",
+"hasta": "1851-09-18",
+"imagen": "ManuelBulnes.JPG"
+},
+{
+"qid": "Q1328",
+"cargo": "presidente",
+"nombre": "Manuel Montt",
+"name": "Manuel Montt",
+"desde": "1851-09-18",
+"hasta": "1861-09-18",
+"imagen": "Manuel Montt presidente-2.jpg"
+},
+{
+"qid": "Q1327",
+"cargo": "presidente",
+"nombre": "José Joaquín Pérez",
+"name": "José Joaquín Pérez",
+"desde": "1861-09-18",
+"hasta": "1871-09-18",
+"imagen": "JoseJoaqPerez.JPG"
+},
+{
+"qid": "Q1326",
+"cargo": "presidente",
+"nombre": "Federico Errázuriz Zañartu",
+"name": "Federico Errázuriz Zañartu",
+"desde": "1871-09-18",
+"hasta": "1876-09-18",
+"imagen": "Pdte F.E.Zañartu.jpeg"
+},
+{
+"qid": "Q1324",
+"cargo": "presidente",
+"nombre": "Aníbal Pinto",
+"name": "Aníbal Pinto",
+"desde": "1876-09-18",
+"hasta": "1881-09-18",
+"imagen": "Anibal Pinto 3.jpg"
+},
+{
+"qid": "Q1323",
+"cargo": "presidente",
+"nombre": "Domingo Santa María",
+"name": "Domingo Santa María",
+"desde": "1881-09-18",
+"hasta": "1886-09-18",
+"imagen": "Domingo Santa María.jpeg"
+},
+{
+"qid": "Q1322",
+"cargo": "presidente",
+"nombre": "José Manuel Balmaceda",
+"name": "José Manuel Balmaceda",
+"desde": "1886-09-18",
+"hasta": "1891-08-29",
+"imagen": "JoseManuelBalmaceda.JPG"
+},
+{
+"qid": "Q1320",
+"cargo": "presidente",
+"nombre": "Jorge Montt",
+"name": "Jorge Montt",
+"desde": "1891-12-26",
+"hasta": "1896-09-18",
+"imagen": "MonttJorge01.jpg"
+},
+{
+"qid": "Q1319",
+"cargo": "presidente",
+"nombre": "Federico Errázuriz Echaurren",
+"name": "Federico Errázuriz Echaurren",
+"desde": "1896-09-18",
+"hasta": "1901-07-12",
+"imagen": "Federico Errázuriz Echaurren asume como parlamentario-2.jpg"
+},
+{
+"qid": "Q1318",
+"cargo": "presidente",
+"nombre": "Aníbal Zañartu",
+"name": "Aníbal Zañartu",
+"desde": "1901-07-12",
+"hasta": "1901-09-18",
+"imagen": "Anibal Zanartu.jpg"
+},
+{
+"qid": "Q1300",
+"cargo": "presidente",
+"nombre": "Germán Riesco",
+"name": "Germán Riesco",
+"desde": "1901-09-18",
+"hasta": "1906-09-18",
+"imagen": "Germán Riesco con banda presidencial-2.jpg"
+},
+{
+"qid": "Q1298",
+"cargo": "presidente",
+"nombre": "Pedro Montt",
+"name": "Pedro Montt",
+"desde": "1906-09-18",
+"hasta": "1910-08-16",
+"imagen": "Retrato de Pedro Montt.JPG"
+},
+{
+"qid": "Q557128",
+"cargo": "presidente",
+"nombre": "Elías Fernández Albano",
+"name": "Elías Fernández Albano",
+"desde": "1910-08-16",
+"hasta": "1910-09-06",
+"imagen": "Elías Fernández Albano.jpg"
+},
+{
+"qid": "Q887497",
+"cargo": "presidente",
+"nombre": "Emiliano Figueroa",
+"name": "Emiliano Figueroa",
+"desde": "1910-09-06",
+"hasta": "1910-12-23",
+"imagen": "Emiliano Figueroa Larraín-2.jpg"
+},
+{
+"qid": "Q1294",
+"cargo": "presidente",
+"nombre": "Ramón Barros",
+"name": "Ramón Barros Luco",
+"desde": "1910-12-23",
+"hasta": "1915-12-23",
+"imagen": "Barros Luco2.jpg"
+},
+{
+"qid": "Q857",
+"cargo": "presidente",
+"nombre": "Juan Luis Sanfuentes",
+"name": "Juan Luis Sanfuentes",
+"desde": "1915-12-23",
+"hasta": "1920-12-23",
+"imagen": "Jlsanfuentes.PNG"
+},
+{
+"qid": "Q848",
+"cargo": "presidente",
+"nombre": "Arturo Alessandri",
+"name": "Arturo Alessandri",
+"desde": "1920-12-23",
+"hasta": "1924-09-12",
+"imagen": "Arturo Alessandri Palma (1925).jpg"
+},
+{
+"qid": "Q520217",
+"cargo": "presidente",
+"nombre": "Luis Altamirano",
+"name": "Luis Altamirano",
+"desde": "1924-09-11",
+"hasta": "1925-01-23",
+"imagen": "Luis Altamirano.jpg"
+},
+{
+"qid": "Q1964672",
+"cargo": "presidente",
+"nombre": "Pedro Pablo Dartnell",
+"name": "Pedro Dartnell",
+"desde": "1925-01-23",
+"hasta": "1925-01-27",
+"imagen": "Pedro Pablo Dartnell 2.jpg"
+},
+{
+"qid": "Q3724339",
+"cargo": "presidente",
+"nombre": "Emilio Bello Codesido",
+"name": "Emilio Bello Codesido",
+"desde": "1925-01-27",
+"hasta": "1925-03-12",
+"imagen": "Emilio Bello Codesio 1925.JPG"
+},
+{
+"qid": "Q848",
+"cargo": "presidente",
+"nombre": "Arturo Alessandri",
+"name": "Arturo Alessandri",
+"desde": "1925-03-12",
+"hasta": "1925-10-01",
+"imagen": "Arturo Alessandri Palma (1925).jpg"
+},
+{
+"qid": "Q887497",
+"cargo": "presidente",
+"nombre": "Emiliano Figueroa",
+"name": "Emiliano Figueroa",
+"desde": "1925-12-23",
+"hasta": "1927-05-10",
+"imagen": "Emiliano Figueroa Larraín-2.jpg"
+},
+{
+"qid": "Q579",
+"cargo": "presidente",
+"nombre": "Carlos Ibáñez del Campo",
+"name": "Carlos Ibáñez del Campo",
+"desde": "1927-07-21",
+"hasta": "1931-07-26",
+"imagen": "Carlos Ibañez del Campo 1927.jpg"
+},
+{
+"qid": "Q561586",
+"cargo": "presidente",
+"nombre": "Pedro Opaso Letelier",
+"name": "Pedro Opaso",
+"desde": "1931-07-26",
+"hasta": "1931-07-27",
+"imagen": "Pedro Opazo.jpg"
+},
+{
+"qid": "Q879243",
+"cargo": "presidente",
+"nombre": "Juan Esteban Montero",
+"name": "Juan Esteban Montero",
+"desde": "1931-12-04",
+"hasta": "1932-06-04",
+"imagen": "Juan Esteban Montero.jpg"
+},
+{
+"qid": "Q11970",
+"cargo": "presidente",
+"nombre": "Carlos Dávila",
+"name": "Carlos Dávila",
+"desde": "1932-07-16",
+"hasta": "1932-09-13",
+"imagen": "Carlos Dávila Espinoza (1927).jpg"
+},
+{
+"qid": "Q560228",
+"cargo": "presidente",
+"nombre": "Bartolomé Blanche",
+"name": "Bartolomé Blanche",
+"desde": "1932-09-13",
+"hasta": "1932-10-02",
+"imagen": "Bartolomé Blanche.jpeg"
+},
+{
+"qid": "Q848",
+"cargo": "presidente",
+"nombre": "Arturo Alessandri",
+"name": "Arturo Alessandri",
+"desde": "1932-12-24",
+"hasta": "1938-12-24",
+"imagen": "Arturo Alessandri Palma (1925).jpg"
+},
+{
+"qid": "Q845",
+"cargo": "presidente",
+"nombre": "Pedro Aguirre Cerda",
+"name": "Pedro Aguirre Cerda",
+"desde": "1938-12-24",
+"hasta": "1941-11-25",
+"imagen": "Presidente Pedro Aguirre Cerda.jpg"
+},
+{
+"qid": "Q820",
+"cargo": "presidente",
+"nombre": "Juan Antonio Ríos",
+"name": "Juan Antonio Rios",
+"desde": "1942-04-02",
+"hasta": "1946-06-27",
+"imagen": "Retrato del Presidente Juan Antonio Ríos.jpg"
+},
+{
+"qid": "Q815",
+"cargo": "presidente",
+"nombre": "Gabriel González Videla",
+"name": "Gabriel Gonzáles Videla",
+"desde": "1946-11-03",
+"hasta": "1952-11-03",
+"imagen": "Gabriel Gonzalez Videla.jpg"
+},
+{
+"qid": "Q579",
+"cargo": "presidente",
+"nombre": "Carlos Ibáñez del Campo",
+"name": "Carlos Ibáñez del Campo",
+"desde": "1952-11-03",
+"hasta": "1958-11-03",
+"imagen": "Carlos Ibañez del Campo 1927.jpg"
+},
+{
+"qid": "Q576",
+"cargo": "presidente",
+"nombre": "Jorge Alessandri",
+"name": "Jorge Alessandri",
+"desde": "1958-11-03",
+"hasta": "1964-11-03",
+"imagen": "Jorge Alessandri Rodríguez.JPG"
+},
+{
+"qid": "Q475",
+"cargo": "presidente",
+"nombre": "Eduardo Frei Montalva",
+"name": "Eduardo Frei Montalva",
+"desde": "1964-11-03",
+"hasta": "1970-11-03",
+"imagen": "FreiMontalva.jpg"
+},
+{
+"qid": "Q440",
+"cargo": "presidente",
+"nombre": "Salvador Allende",
+"name": "Salvador Allende",
+"desde": "1970-11-03",
+"hasta": "1973-09-11",
+"imagen": "Salvador Allende, President of Chile, gtfy.00154.jpg"
+},
+{
+"qid": "Q368",
+"cargo": "presidente",
+"nombre": "Augusto Pinochet",
+"name": "Augusto Pinochet",
+"desde": "1981-03-11",
+"hasta": "1990-03-11",
+"imagen": "Augusto Pinochet foto oficial (cropped)(2).jpg"
+},
+{
+"qid": "Q335",
+"cargo": "presidente",
+"nombre": "Patricio Aylwin",
+"name": "Patricio Aylwin",
+"desde": "1990-03-11",
+"hasta": "1994-03-11",
+"imagen": "Patricio Aylwin (1990).jpg"
+},
+{
+"qid": "Q326",
+"cargo": "presidente",
+"nombre": "Eduardo Frei Ruiz-Tagle",
+"name": "Eduardo Frei Ruiz-Tagle",
+"desde": "1994-03-11",
+"hasta": "2000-03-11",
+"imagen": "Eduardo Frei Chiledebate.jpg"
+},
+{
+"qid": "Q331",
+"cargo": "presidente",
+"nombre": "Ricardo Lagos",
+"name": "Ricardo Lagos",
+"desde": "2000-03-11",
+"hasta": "2006-03-11",
+"imagen": "Retrato Oficial Presidente Ricardo Lagos Escobar, 2000 (cropped) 3 x 4.jpg"
+},
+{
+"qid": "Q320",
+"cargo": "presidente",
+"nombre": "Michelle Bachelet",
+"name": "Michelle Bachelet",
+"desde": "2006-03-11",
+"hasta": "2010-03-11",
+"imagen": "Retrato oficial Michelle Bachelet 2014-2018, segundo período.jpg"
+},
+{
+"qid": "Q306",
+"cargo": "presidente",
+"nombre": "Sebastián Piñera",
+"name": "Sebastián Piñera",
+"desde": "2010-03-11",
+"hasta": "2014-03-11",
+"imagen": "Retrato Oficial Presidente Piñera 2018.jpg"
+},
+{
+"qid": "Q320",
+"cargo": "presidente",
+"nombre": "Michelle Bachelet",
+"name": "Michelle Bachelet",
+"desde": "2014-03-11",
+"hasta": "2018-03-11",
+"imagen": "Retrato oficial Michelle Bachelet 2014-2018, segundo período.jpg"
+},
+{
+"qid": "Q306",
+"cargo": "presidente",
+"nombre": "Sebastián Piñera",
+"name": "Sebastián Piñera",
+"desde": "2018-03-11",
+"hasta": "2022-03-11",
+"imagen": "Retrato Oficial Presidente Piñera 2018.jpg"
+},
+{
+"qid": "Q16297876",
+"cargo": "presidente",
+"nombre": "Gabriel Boric",
+"name": "Gabriel Boric",
+"desde": "2022-03-11",
+"hasta": "2026-03-11",
+"imagen": "Retrato Oficial Presidente Boric Font.jpg"
+},
+{
+"qid": "Q5937916",
+"cargo": "presidente",
+"nombre": "José Antonio Kast",
+"name": "José Antonio Kast",
+"desde": "2026-03-11",
+"imagen": "Retrato Presidente José Antonio Kast.png"
+}
+]
+}
