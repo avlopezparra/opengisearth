@@ -1,0 +1,849 @@
+{
+  "hitos": [
+    {
+      "id": "descubrimiento-estrecho-1520",
+      "fecha": "1520-10-21",
+      "anio": 1520,
+      "titulo": "Magallanes descubre el estrecho",
+      "tipo": "exploración",
+      "resumen": "La expedición de Fernando de Magallanes, marino portugués al servicio de España, descubre el estrecho el 21 de octubre de 1520 y el 1 de noviembre encuentra el paso que buscaba hacia el mar del Sur, al que bautiza como Pacífico. La tesis recoge la opinión del contraalmirante Baasch de que el cabo que Magallanes llamó de las Mil Vírgenes corresponde a la actual punta Dungeness.",
+      "juridico": "El descubrimiento integra el estrecho a las reclamaciones de la Monarquía Hispánica; la identificación del cabo de las Mil Vírgenes con punta Dungeness será relevante en la discusión posterior sobre la boca oriental.",
+      "lugar": [
+        -68.43,
+        -52.4
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        15,
+        16,
+        17,
+        145,
+        146
+      ],
+      "cita": "El descubrimiento del estrecho de Magallanes se produce el 21 de octubre de 1520"
+    },
+    {
+      "id": "capitulaciones-1534",
+      "fecha": "1534-05-21",
+      "anio": 1534,
+      "titulo": "Capitulaciones de 1534: gobernaciones «hacia» el estrecho",
+      "tipo": "capitulación",
+      "resumen": "Carlos I divide Sudamérica en gobernaciones delimitadas por paralelos y leguas: Nueva Toledo (Almagro), Nueva Andalucía (Pedro de Mendoza) y Nueva León (Simón de Alcazaba), esta última la más cercana al estrecho. Según la tesis, las reales cédulas dicen que las leguas van «hacia» el estrecho, no «hasta» él.",
+      "juridico": "La tesis sostiene que el argumento de Vicente Quesada de que la gobernación de Mendoza llegaba «hasta» el estrecho deriva de un error de transcripción; además, entre esa gobernación y el estrecho estaba Nueva León.",
+      "lugar": null,
+      "paginas": [
+        19,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27
+      ],
+      "cita": "aparece mencionado que las leguas van «hacia» el estrecho de Magallanes"
+    },
+    {
+      "id": "nueva-leon-hasta-el-estrecho-1536",
+      "fecha": "1536",
+      "anio": 1536,
+      "titulo": "Nueva León se amplía hasta el estrecho",
+      "tipo": "capitulación",
+      "resumen": "Tras el fracaso y muerte de Alcazaba, el rey concede Nueva León a Francisco de Camargo y la amplía hasta el estrecho de Magallanes. En 1539 pasa a fray Francisco de la Ribera; la expedición financiada por el obispo de Plasencia llega al estrecho el 20 de enero de 1540, pero fracasa.",
+      "juridico": "Es la primera gobernación cuyo título llega al estrecho como tal; la tesis distingue a Francisco de Camargo de Alonso de Camargo, a menudo confundidos.",
+      "lugar": null,
+      "paginas": [
+        24,
+        25,
+        26
+      ],
+      "cita": "la amplía hasta el estrecho de Magallanes, más allá de solo las 200 leguas indicadas para Alcazaba"
+    },
+    {
+      "id": "terra-australis-sancho-de-la-hoz-1539",
+      "fecha": "1539",
+      "anio": 1539,
+      "titulo": "Pedro Sancho de la Hoz recibe la Terra Australis",
+      "tipo": "capitulación",
+      "resumen": "El rey asigna a Pedro Sancho de la Hoz los territorios al sur del estrecho, la teórica «Terra Australis», de la que se creía parte la Tierra del Fuego. En 1540 Valdivia obliga a Sancho de la Hoz a cederle su título de adelantado tras un intento de asesinato.",
+      "juridico": "Esta jurisdicción nominal al sur del estrecho será absorbida después por las reales cédulas de los gobernadores de Chile (1554-1555).",
+      "lugar": null,
+      "paginas": [
+        19,
+        25,
+        26,
+        36
+      ],
+      "cita": "Sancho de la Hoz de esa forma tuvo la jurisdicción nominal de aquellos territorios al sur del estrecho"
+    },
+    {
+      "id": "provision-la-gasca-valdivia-1548",
+      "fecha": "1548",
+      "anio": 1548,
+      "titulo": "La Gasca reconoce la gobernación de Valdivia",
+      "tipo": "otro",
+      "resumen": "El presidente de la Audiencia de Lima, Pedro de la Gasca, otorga a Pedro de Valdivia el título de gobernador de Chile, confirmado por Carlos I en 1552. La gobernación abarca del paralelo 27° al 41° sur con 100 leguas de ancho hacia el este desde la costa. En 1552 Valdivia envía una expedición naval al estrecho.",
+      "juridico": "Fija el ancho de 100 leguas que, según la tesis, se mantiene como límite oriental de Chile durante los siglos siguientes.",
+      "lugar": null,
+      "paginas": [
+        33,
+        153,
+        159
+      ],
+      "cita": "se le reconocía oficialmente a la gobernación de Chile una vasta extensión meridional entre el paralelo 27° sur hasta el 41° sur"
+    },
+    {
+      "id": "reales-cedulas-arras-1554",
+      "fecha": "1554-09-29",
+      "anio": 1554,
+      "titulo": "Chile se amplía hasta el estrecho",
+      "tipo": "real cédula",
+      "resumen": "A petición de Jerónimo de Alderete, enviado por Valdivia, Carlos I expide en Arrás dos reales cédulas: una amplía la jurisdicción de Chile hasta el estrecho de Magallanes y otra otorga a Alderete la gobernación de la tierra al otro lado del estrecho. El Consejo de Indias se mostró crítico con la ampliación.",
+      "juridico": "Es el título que, según la tesis, incorpora el estrecho a la gobernación de Chile; Amunátegui y Morla Vicuña la cuentan entre sus principales antecedentes.",
+      "lugar": null,
+      "paginas": [
+        9,
+        34,
+        35,
+        36,
+        153
+      ],
+      "cita": "el rey Carlos I expida dos reales cédulas de las cuáles una amplía la jurisdicción de Chile hasta el estrecho de Magallanes"
+    },
+    {
+      "id": "alderete-gobernador-1555",
+      "fecha": "1555-05-29",
+      "anio": 1555,
+      "titulo": "Alderete, gobernador de Chile y de la otra parte del estrecho",
+      "tipo": "real cédula",
+      "resumen": "Muerto Valdivia, Alderete es nombrado gobernador de Chile por real cédula firmada por la princesa Juana de Austria, que le recuerda su jurisdicción hasta el estrecho y le ordena reconocer y tomar posesión de las tierras de la otra parte. Alderete muere en Panamá camino a Chile.",
+      "juridico": "La tesis señala que desde entonces la Terra Australis se menciona en los títulos de los gobernadores de Chile, que reúnen ambas orillas del estrecho.",
+      "lugar": null,
+      "paginas": [
+        36,
+        37,
+        150,
+        153
+      ],
+      "cita": "«Al Gobernador de Chile para que, llegado que sea, envíe a tomar razón de la tierra de la otra parte del estrecho»"
+    },
+    {
+      "id": "capitulacion-rasquin-1557",
+      "fecha": "1557-12-30",
+      "anio": 1557,
+      "titulo": "Capitulación con Jaime Rasquin",
+      "tipo": "capitulación",
+      "resumen": "Felipe II capitula con Jaime Rasquin la fundación de cuatro pueblos y, como extra, 200 leguas desde el río de la Plata hasta el estrecho por la costa atlántica. Como se creía más ancho el extremo sur del continente, esta jurisdicción se superpone con las 100 leguas de Chile.",
+      "juridico": "Siguiendo a Ravest Mora, la tesis plantea una superposición de jurisdicciones; el autor la recalcula desde el paralelo 41° 38′ S hasta el estrecho, sin llegar al Pacífico.",
+      "lugar": null,
+      "paginas": [
+        20,
+        43,
+        44,
+        45,
+        46
+      ],
+      "cita": "Rasquin capituló una Provincia que llegaba al Estrecho por la costa atlántica"
+    },
+    {
+      "id": "ladrillero-toma-posesion-1558",
+      "fecha": "1558-08-09",
+      "anio": 1558,
+      "titulo": "Juan Ladrillero toma posesión del estrecho",
+      "tipo": "toma de posesión",
+      "resumen": "Enviado por el gobernador García Hurtado de Mendoza, Juan Ladrillero recorre el estrecho de mar a mar y toma posesión en la punta de la Posesión, cerca del Atlántico, ante el escribano Luis Mora. El acta registra una altura de cincuenta y dos grados y medio.",
+      "juridico": "Es una toma de posesión formal en nombre del rey y de la gobernación de Chile, con ministro de fe, sin contradicción alguna.",
+      "lugar": [
+        -69.0,
+        -52.25
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        19,
+        37,
+        38,
+        39,
+        40,
+        150,
+        159
+      ],
+      "cita": "Juan Ladrillero toma posesión del estrecho de Magallanes en el nombre del Rey de España y de la gobernación de Chile"
+    },
+    {
+      "id": "segregacion-tucuman-1563",
+      "fecha": "1563-08-29",
+      "anio": 1563,
+      "titulo": "Tucumán se separa de Chile",
+      "tipo": "real cédula",
+      "resumen": "La provincia de Tucumán es separada del reino de Chile y transferida a la jurisdicción de Charcas. La tesis indica que esta reestructuración no afectó la jurisdicción chilena en la Patagonia.",
+      "juridico": "Según la tesis, es una de las dos únicas segregaciones expresas del territorio de Chile (la otra es Cuyo en 1776), lo que refuerza que la Patagonia nunca fue segregada.",
+      "lugar": null,
+      "paginas": [
+        41,
+        135,
+        152,
+        153
+      ],
+      "cita": "la provincia de Tucumán fue separada del reino de Chile y transferida a la jurisdicción de Charcas"
+    },
+    {
+      "id": "real-cedula-ortiz-de-zarate-1570",
+      "fecha": "1570-06-01",
+      "anio": 1570,
+      "titulo": "Real cédula de 1570: Ortiz de Zárate hasta el estrecho",
+      "tipo": "real cédula",
+      "resumen": "El rey anula la capitulación de Rasquin y amplía la jurisdicción del adelantado del Río de la Plata, Juan Ortiz de Zárate, hasta el estrecho de Magallanes. La tesis repasa el debate: Lacoste la lee como límite en el paralelo 48 y sostiene que la Patagonia oriental quedó en el Río de la Plata; Ravest Mora, en cambio, sostiene que llegaba hasta el estrecho, pero que la superposición resultante perdió efecto en 1661 y 1680.",
+      "juridico": "Origina una superposición de jurisdicciones entre Chile y el Río de la Plata en la costa norte del estrecho, que según la tesis se revierte con la recopilación de 1680.",
+      "lugar": null,
+      "paginas": [
+        11,
+        20,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        153
+      ],
+      "cita": "entre 1570 y 1661 se produjo una superposición de jurisdicciones entre la gobernación de Chile y la del río de la Plata"
+    },
+    {
+      "id": "real-cedula-quiroga-1573",
+      "fecha": "1573-08-05",
+      "anio": 1573,
+      "titulo": "Rodrigo de Quiroga: Chile hasta el estrecho",
+      "tipo": "real cédula",
+      "resumen": "La real cédula de San Lorenzo nombra a Rodrigo de Quiroga gobernador de Chile y confirma los límites de sus antecesores, salvo Tucumán: del paralelo 27 al estrecho, con 100 leguas de ancho. En 1581 Alonso de Sotomayor lo sucede con los mismos límites.",
+      "juridico": "Mantiene la continuidad del título chileno sobre el estrecho después de 1570.",
+      "lugar": null,
+      "paginas": [
+        9,
+        51,
+        52,
+        153
+      ],
+      "cita": "la gobernación tenía como límite norte el paralelo 27 sur, al este las 100 leguas españolas proyectadas desde las costas"
+    },
+    {
+      "id": "expedicion-sarmiento-de-gamboa-1581",
+      "fecha": "1581-09-25",
+      "anio": 1581,
+      "titulo": "Zarpa la expedición de Sarmiento de Gamboa",
+      "tipo": "exploración",
+      "resumen": "Tras las incursiones de Francis Drake, Pedro Sarmiento de Gamboa propone fortificar y poblar el estrecho. Veintitrés naves con 800 tripulantes salen de Sanlúcar de Barrameda; a bordo va Alonso de Sotomayor, nuevo gobernador de Chile.",
+      "juridico": "La tesis sostiene que la misión de Sarmiento no fue en detrimento de la jurisdicción chilena, ya que en su contingente iba el gobernador de Chile.",
+      "lugar": null,
+      "paginas": [
+        20,
+        56,
+        57,
+        150,
+        151
+      ],
+      "cita": "«capitán general del estrecho de Magallanes y gobernador de lo que en él se poblare»"
+    },
+    {
+      "id": "nombre-de-jesus-1584",
+      "fecha": "1584-02-11",
+      "anio": 1584,
+      "titulo": "Fundación de Nombre de Jesús",
+      "tipo": "fundación",
+      "resumen": "Sarmiento de Gamboa desembarca en la boca oriental, realiza el 4 de febrero la toma de posesión del estrecho erigiendo una cruz y el día 11 funda la «Ciudad del Nombre de Jesús» en el valle de las Fuentes, cerca del cabo Vírgenes y punta Dungeness.",
+      "juridico": "Para Morla Vicuña, citado en la tesis, los asentamientos de Sarmiento no alteraban la jurisdicción chilena, pues su misión se limitaba a poblaciones comarcanas del estrecho.",
+      "lugar": [
+        -68.4,
+        -52.35
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        57,
+        58,
+        59
+      ],
+      "cita": "se realiza la ceremonia de fundación de la «Ciudad del Nombre de Jesús» en el valle de las Fuentes"
+    },
+    {
+      "id": "rey-don-felipe-1584",
+      "fecha": "1584-03-25",
+      "anio": 1584,
+      "titulo": "Fundación de Rey Don Felipe",
+      "tipo": "fundación",
+      "resumen": "Sarmiento de Gamboa funda la «Ciudad del Rey Don Felipe» en la península de Brunswick. El plano original del asentamiento fue hallado en 1993 en la biblioteca del Institut de France.",
+      "juridico": "",
+      "lugar": [
+        -70.93,
+        -53.61
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        56,
+        57
+      ],
+      "cita": "El 25 de marzo Sarmiento de Gamboa funda la «Ciudad del Rey Don Felipe» en la península de Brunswick."
+    },
+    {
+      "id": "cavendish-puerto-del-hambre-1587",
+      "fecha": "1587-02-06",
+      "anio": 1587,
+      "titulo": "Cavendish y el «Puerto del Hambre»",
+      "tipo": "otro",
+      "resumen": "El corsario Thomas Cavendish llega al estrecho, encuentra a tres sobrevivientes de los asentamientos de Sarmiento y rescata solo a Tomé Hernández. Al ver que los pobladores habían muerto de hambre, apoda el sitio «Port Famine». Más tarde, una expedición dispuesta por la gobernación de Chile busca sobrevivientes sin éxito.",
+      "juridico": "",
+      "lugar": [
+        -70.93,
+        -53.61
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        58
+      ],
+      "cita": "Cavendish apodó el sitio como «Port Famine» o en español «Puerto del Hambre»"
+    },
+    {
+      "id": "real-audiencia-santiago-1609",
+      "fecha": "1609-02-17",
+      "anio": 1609,
+      "titulo": "Real Audiencia de Santiago",
+      "tipo": "real cédula",
+      "resumen": "Una real cédula asigna a la real audiencia de Santiago todo el territorio de la gobernación de Chile, tanto lo poblado como lo por poblar; queda constituida el 8 de septiembre de 1609. Amunátegui responde a Trelles y Quesada que esa jurisdicción era estable y no transitoria.",
+      "juridico": "Iguala el distrito judicial de la audiencia con el de la gobernación, base de la real cédula de 1661 y de la recopilación de 1680.",
+      "lugar": null,
+      "paginas": [
+        60,
+        61,
+        62,
+        63,
+        153
+      ],
+      "cita": "Quedó explicitado de que la jurisdicción de la real audiencia era la misma que la de la gobernación."
+    },
+    {
+      "id": "real-cedula-nodal-1618",
+      "fecha": "1618-08-16",
+      "anio": 1618,
+      "titulo": "Expedición Nodal bajo el gobernador de Chile",
+      "tipo": "real cédula",
+      "resumen": "Tras el descubrimiento neerlandés del estrecho de Le Maire y del cabo de Hornos (1616), el rey envía a los hermanos Nodal a explorarlos y comunica a la gobernación de Chile que deben ponerse a órdenes de su gobernador. La expedición reconoce también el estrecho de Magallanes.",
+      "juridico": "La real cédula afirma que esos mares y costas australes dependen del gobierno de Chile.",
+      "lugar": null,
+      "paginas": [
+        63,
+        64,
+        154
+      ],
+      "cita": "porque de acuerdo con nuestros documentos expuestos tales mares y costas dependen del gobierno de Chile"
+    },
+    {
+      "id": "real-cedula-1661",
+      "fecha": "1661-11-01",
+      "anio": 1661,
+      "titulo": "Real cédula de 1661: el estrecho en la Audiencia de Chile",
+      "tipo": "real cédula",
+      "resumen": "La real cédula reafirma que el distrito de la audiencia de Chile llega al estrecho de Magallanes e incluye Cuyo. Ese mismo año se crea la audiencia de Buenos Aires, cuyo distrito (Río de la Plata, Paraguay y Tucumán) no menciona la Patagonia ni el estrecho.",
+      "juridico": "Según la tesis, con este documento queda sin efecto la superposición generada en 1570 y se consolida la jurisdicción chilena sobre el estrecho.",
+      "lugar": null,
+      "paginas": [
+        60,
+        64,
+        65,
+        66,
+        151,
+        154
+      ],
+      "cita": "en el interior y exterior del estrecho de Magallanes y en el territorio interior inclusive hasta la provincia de Cuyo"
+    },
+    {
+      "id": "real-cedula-1679",
+      "fecha": "1679-05-15",
+      "anio": 1679,
+      "titulo": "La real cédula de 1679 y los «confines de la cordillera»",
+      "tipo": "real cédula",
+      "resumen": "Este documento, citado a veces como de 1669, menciona a indios serranos y pampas entre los términos del Río de la Plata y los confines de la cordillera de Chile. Lacoste y autores argentinos la leen como un límite en los Andes; Amunátegui sostiene que solo describe el territorio de esos indígenas.",
+      "juridico": "La tesis concluye que la frase no fija deslinde alguno ni podía derogar las disposiciones vigentes sobre límites.",
+      "lugar": null,
+      "paginas": [
+        66,
+        67,
+        68,
+        154
+      ],
+      "cita": "no han hecho la debida distinción entre dos significados diferentes de la palabra término"
+    },
+    {
+      "id": "recopilacion-leyes-indias-1680",
+      "fecha": "1680-05-18",
+      "anio": 1680,
+      "titulo": "Recopilación de leyes de Indias",
+      "tipo": "ley",
+      "resumen": "Carlos II encabeza la recopilación con una real cédula que deja sin autoridad las disposiciones no recopiladas; su publicación se autoriza el 1 de noviembre de 1681. La ley 12, título 15, libro 2 reproduce casi textual la real cédula de 1661 sobre la audiencia de Chile, sin mención de la cordillera de los Andes.",
+      "juridico": "La capitulación de Ortiz de Zárate de 1570 no fue recopilada y pierde efecto; para la tesis, esto pone fin a la superposición y consolida el estrecho en la jurisdicción chilena.",
+      "lugar": null,
+      "paginas": [
+        9,
+        60,
+        65,
+        68,
+        69,
+        70,
+        71,
+        151,
+        154
+      ],
+      "cita": "dentro y fuera del estrecho de Magallanes y la tierra adentro hasta la provincia de Cuyo inclusive"
+    },
+    {
+      "id": "real-cedula-ingleses-tierra-del-fuego-1681",
+      "fecha": "1681-02-26",
+      "anio": 1681,
+      "titulo": "Informe sobre ingleses en Tierra del Fuego",
+      "tipo": "real cédula",
+      "resumen": "El rey pide al gobernador de Chile, y no al de Buenos Aires, informar sobre la supuesta población inglesa en la Tierra del Fuego. Ya en 1675 había ordenado al gobernador Juan Henríquez desalojar a ingleses del cabo de la Deseada, en el estrecho.",
+      "juridico": "Para Amunátegui, citado en la tesis, estas órdenes reconocen la jurisdicción del gobernador de Chile en esas regiones.",
+      "lugar": null,
+      "paginas": [
+        68,
+        71,
+        73,
+        154,
+        155
+      ],
+      "cita": "«reconoce expresamente la jurisdicción del presidente-gobernador de Chile en esas regiones»"
+    },
+    {
+      "id": "real-cedula-mayo-1684",
+      "fecha": "1684-05-21",
+      "anio": 1684,
+      "titulo": "Real cédula de 1684 y la «cordillera nevada»",
+      "tipo": "real cédula",
+      "resumen": "La real cédula dirigida al gobernador del Río de la Plata menciona que Mascardi «dio vuelta a la cordillera nevada que divide el reino de esas provincias». Lacoste y autores argentinos la invocan como límite andino; la tesis, siguiendo a Morla Vicuña y Amunátegui, la considera el resumen del memorial del jesuita Altamirano y no una disposición del rey.",
+      "juridico": "Para la tesis, una mención incidental en la parte expositiva no puede derogar las leyes recopiladas.",
+      "lugar": null,
+      "paginas": [
+        74,
+        75,
+        76,
+        79,
+        155
+      ],
+      "cita": "una mención incidental en la parte expositiva de una real cédula no puede derogar lo dispuesto por las leyes recopiladas"
+    },
+    {
+      "id": "nahuel-huapi-partido-del-reino-1684",
+      "fecha": "1684-07-02",
+      "anio": 1684,
+      "titulo": "Nahuel Huapi, «partido» del reino de Chile",
+      "tipo": "real cédula",
+      "resumen": "Una real cédula trata la misión de Nahuel Huapi, al este de los Andes, como uno de los partidos del reino de Chile para el socorro de sus misioneros. Las juntas de misiones de Chile (1697-1703) proyectan la evangelización hasta el estrecho.",
+      "juridico": "La tesis la lee como confirmación de la jurisdicción chilena sobre los territorios trasandinos patagónicos, sin los Andes como límite.",
+      "lugar": null,
+      "paginas": [
+        80,
+        81,
+        93,
+        94,
+        155
+      ],
+      "cita": "habla de Nahuel Huapi, que está al este de los Andes, como un «partido del reino» de Chile"
+    },
+    {
+      "id": "relacion-oficiales-reales-1744",
+      "fecha": "1744",
+      "anio": 1744,
+      "titulo": "Relación de los oficiales reales de Santiago",
+      "tipo": "otro",
+      "resumen": "Por orden del Consejo de Indias, los oficiales reales de Santiago describen el reino de Chile desde el cabo de Hornos hasta el cerro de San Benito, incluyendo la pampa hasta el Atlántico en la bahía Sin Fondo y la costa hasta el estrecho. El autor calcula que las 100 leguas desembocan en el golfo de San Matías, en el punto que se indica en el mapa.",
+      "juridico": "Según la tesis, confirma la continuidad del ancho de 100 leguas de Chile en el siglo XVIII.",
+      "lugar": [
+        -65.0241,
+        -41.6407
+      ],
+      "lugarAprox": false,
+      "paginas": [
+        70,
+        81,
+        82,
+        151,
+        160
+      ],
+      "cita": "Incluye toda la Pampa hasta el mar del Norte rematando en la bahía sin Fondo"
+    },
+    {
+      "id": "amat-historia-geografica-1761",
+      "fecha": "1761-04-26",
+      "anio": 1761,
+      "titulo": "Historia geográfica de Amat y Junyent",
+      "tipo": "otro",
+      "resumen": "El gobernador Manuel de Amat y Junyent envía al rey su descripción del reino de Chile con coordenadas, que fija como punto más septentrional de la costa atlántica chilena la boca del río Desaguadero y la bahía de San Matías, y describe el estrecho y las islas australes. Morla Vicuña lo califica de documento oficial.",
+      "juridico": "La tesis lo presenta como otra confirmación de las 100 leguas de Chile hasta el Atlántico.",
+      "lugar": null,
+      "paginas": [
+        83,
+        84,
+        151,
+        160
+      ],
+      "cita": "especificando como punto más al norte de la costa atlántica bajo su jurisdicción a la boca del «río Desaguadero», 41° 04’ latitud sur"
+    },
+    {
+      "id": "vigilancia-costa-buenos-aires-1766",
+      "fecha": "1766-12-29",
+      "anio": 1766,
+      "titulo": "Buenos Aires vigila la costa patagónica",
+      "tipo": "real cédula",
+      "resumen": "Ante el riesgo de asentamientos británicos tras el episodio de la fragata «Wager», el rey encarga al gobernador de Buenos Aires vigilar la costa atlántica patagónica hasta el estrecho, con apoyo del gobernador de Malvinas.",
+      "juridico": "La tesis sostiene que encargar vigilancia no implicaba ceder jurisdicción, ya que la Corona empleó a distintas gobernaciones en ese plan.",
+      "lugar": null,
+      "paginas": [
+        86,
+        87,
+        88,
+        155
+      ],
+      "cita": "El rey al mandar la vigilancia de aquellas costas no le estaba cediendo aquellos territorios a su jurisdicción"
+    },
+    {
+      "id": "mapa-cano-y-olmedilla-1775",
+      "fecha": "1775",
+      "anio": 1775,
+      "titulo": "Mapa de Cano y Olmedilla",
+      "tipo": "otro",
+      "resumen": "El mapa oficial de Juan de la Cruz Cano y Olmedilla inscribe «Chile Moderno» al este de los Andes, sinónimo de Tierra Magallánica. Fue usado al crear el virreinato del Río de la Plata, retirado de circulación en 1776 y reautorizado en 1802, con Cuyo ya segregado y la Patagonia intacta.",
+      "juridico": "Fue central en la argumentación chilena del siglo XIX, aunque la tesis recuerda que los mapas están por debajo de las reales cédulas.",
+      "lugar": null,
+      "paginas": [
+        9,
+        60,
+        116,
+        117,
+        118,
+        135,
+        158
+      ],
+      "cita": "inscribió, a la altura de Bahía San Jorge y al este de la cordillera de los Andes, la expresión «Chile Moderno»"
+    },
+    {
+      "id": "virreinato-rio-de-la-plata-1776",
+      "fecha": "1776-08-01",
+      "anio": 1776,
+      "titulo": "Creación del virreinato del Río de la Plata",
+      "tipo": "real cédula",
+      "resumen": "Carlos III crea provisionalmente el virreinato del Río de la Plata y le transfiere de Chile solo los territorios de las ciudades de Mendoza y San Juan, sin mencionar la Patagonia ni el estrecho; se hace permanente en 1777-1778. La tesis rebate la tesis de Vélez Sarsfield y Angelis de que la Patagonia pertenecía a Cuyo, cuyo límite sur era el río Diamante.",
+      "juridico": "Al ser la segregación expresa y limitada a Mendoza y San Juan, la tesis concluye que la Patagonia y el estrecho siguieron en la jurisdicción de Chile.",
+      "lugar": null,
+      "paginas": [
+        60,
+        94,
+        95,
+        96,
+        97,
+        155
+      ],
+      "cita": "es bien específica en señalar a los territorios de las ciudades de Mendoza y San Juan"
+    },
+    {
+      "id": "establecimientos-patagonicos-1778",
+      "fecha": "1778-06-08",
+      "anio": 1778,
+      "titulo": "Instrucciones para los establecimientos patagónicos",
+      "tipo": "otro",
+      "resumen": "Ante la amenaza inglesa, la Corona ordena fundar establecimientos en la bahía Sin Fondo y en San Julián, con comisarios superintendentes nombrados por el rey y apoyo de Buenos Aires; de ahí surgen Carmen de Patagones, San José, Puerto Deseado y Floridablanca. Los títulos de los comisarios hablan de la costa «del Virreinato», argumento central de la historiografía argentina.",
+      "juridico": "Siguiendo a Morla Vicuña, la tesis los considera una comisión ad hoc dependiente de la Corona, que no traspasó la costa patagónica a Buenos Aires.",
+      "lugar": null,
+      "paginas": [
+        60,
+        97,
+        98,
+        99,
+        100,
+        107,
+        108,
+        109,
+        160
+      ],
+      "cita": "la creación de los asentamientos no modificó la jurisdicción chilena sobre la costa atlántica de la Patagonia"
+    },
+    {
+      "id": "abandono-establecimientos-1783",
+      "fecha": "1783-08-01",
+      "anio": 1783,
+      "titulo": "Abandono de los establecimientos patagónicos",
+      "tipo": "otro",
+      "resumen": "Una real orden dispone abandonar los establecimientos de la costa patagónica, salvo Carmen de Patagones en el río Negro; se desmantelan Floridablanca, Puerto Deseado y San José de la Candelaria. Quesada la presenta como una real cédula que anexaba el distrito hasta el cabo de Hornos, lo que el historiador argentino Gorla no pudo documentar.",
+      "juridico": "La orden solo manda dejar pilastras con las armas reales, sin traspaso de jurisdicción, según la tesis.",
+      "lugar": null,
+      "paginas": [
+        60,
+        101,
+        102,
+        104,
+        157
+      ],
+      "cita": "dejando en los sitios pilastras indicando la pertenencia a los dominios del rey"
+    },
+    {
+      "id": "coronicon-sacro-imperial-1805",
+      "fecha": "1805",
+      "anio": 1805,
+      "titulo": "El «Coronicón sacro-imperial de Chile»",
+      "tipo": "otro",
+      "resumen": "La obra de fray Francisco Xavier Ramírez describe el reino de Chile hasta el estrecho de Magallanes y vuelve a mencionar explícitamente el ancho de cien leguas. También llama a Sarmiento de Gamboa «superintendente» subordinado al gobernador de Chile.",
+      "juridico": "La tesis lo considera coherente con los documentos de 1744 y 1761 sobre las 100 leguas de Chile.",
+      "lugar": null,
+      "paginas": [
+        57,
+        59,
+        111,
+        112,
+        151,
+        163
+      ],
+      "cita": "y su mayor anchura, o longitud de Poniente a Levante, o de mar a cordillera será de cien leguas"
+    },
+    {
+      "id": "uti-possidetis-1810",
+      "fecha": "1810",
+      "anio": 1810,
+      "titulo": "Emancipación y uti possidetis iuris",
+      "tipo": "doctrina",
+      "resumen": "Con la emancipación iniciada en 1810, las repúblicas hispanoamericanas adoptan el uti possidetis iuris, que convierte los límites jurisdiccionales indianos de ese año en fronteras internacionales. La tesis concluye que en 1810 Chile tenía la jurisdicción nominal sobre todo el estrecho.",
+      "juridico": "La tesis atiende a los títulos jurídicos (uti possidetis iuris) y no a la ocupación de hecho, y no encuentra ninguna real cédula que traspasara la Patagonia o el estrecho al Río de la Plata.",
+      "lugar": null,
+      "paginas": [
+        113,
+        114,
+        128,
+        129,
+        130,
+        163
+      ],
+      "cita": "Chile mantenía su jurisdicción nominal sobre aquellas, incluido el estrecho de Magallanes en su totalidad."
+    },
+    {
+      "id": "fuerte-bulnes-1843",
+      "fecha": "1843-09-21",
+      "anio": 1843,
+      "titulo": "Toma de posesión y Fuerte Bulnes",
+      "tipo": "toma de posesión",
+      "resumen": "Por orden del presidente Manuel Bulnes, la goleta Ancud, al mando de Juan Guillermos, zarpa desde Chiloé y toma posesión formal del estrecho; se comienza a edificar el Fuerte Bulnes, cerca del antiguo Puerto del Hambre. Días después, Chile protesta ante el vapor francés «Phaeton» por desembarcar con su bandera; Gran Bretaña había señalado que Chile tenía derecho a ocupar el estrecho.",
+      "juridico": "Según la tesis, Chile ejerce sobre la base del uti possidetis el derecho heredado y comienza a convertir su dominio nominal en posesión efectiva.",
+      "lugar": [
+        -70.92,
+        -53.63
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        5,
+        130,
+        131,
+        132,
+        133,
+        134,
+        152
+      ],
+      "cita": "toma posesión formal del estrecho de Magallanes por parte del Estado chileno el 21 de septiembre de 1843"
+    },
+    {
+      "id": "reclamo-argentino-1847",
+      "fecha": "1847",
+      "anio": 1847,
+      "titulo": "Primer reclamo argentino por el Fuerte Bulnes",
+      "tipo": "otro",
+      "resumen": "Argentina reclama diplomáticamente por la instalación del Fuerte Bulnes, que considera dentro de su territorio nominal. El canciller chileno Manuel Vial responde que Chile tenía derecho a ocupar todo el estrecho y sus tierras adyacentes.",
+      "juridico": "Abre la controversia diplomática chileno-argentina sobre el estrecho, en la que ambos países buscarán títulos coloniales.",
+      "lugar": null,
+      "paginas": [
+        5,
+        134
+      ],
+      "cita": "Chile tenía el derecho de ocupar no solo el área del fuerte, sino que todo el estrecho y sus tierras adyacentes"
+    },
+    {
+      "id": "fundacion-punta-arenas-1848",
+      "fecha": "1848-12-18",
+      "anio": 1848,
+      "titulo": "Fundación de Punta Arenas",
+      "tipo": "fundación",
+      "resumen": "Se funda la ciudad de Punta Arenas en la península de Brunswick y se traslada a ella la población del Fuerte Bulnes. Desde 1853 la zona forma parte oficialmente de las divisiones administrativas de Chile como territorio de Magallanes.",
+      "juridico": "Consolida la ocupación efectiva chilena del estrecho mediante un asentamiento permanente.",
+      "lugar": [
+        -70.91,
+        -53.16
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        134,
+        142,
+        143,
+        152
+      ],
+      "cita": "El 18 de diciembre de 1848 se funda la ciudad de Punta Arenas en la misma península, trasladándose la población desde el fuerte Bulnes."
+    },
+    {
+      "id": "tratado-1856",
+      "fecha": "1856",
+      "anio": 1856,
+      "titulo": "Tratado de 1856 entre Chile y Argentina",
+      "tipo": "tratado",
+      "resumen": "Firmado en 1855 y ratificado en 1856, el tratado de paz, amistad, comercio y navegación consagra el uti possidetis de 1810 como base de los límites, pero no fija una línea y deja las controversias a negociación directa o arbitraje. En paralelo se desarrolla la disputa historiográfica entre Amunátegui y Morla Vicuña, por Chile, y Angelis, Vélez Sarsfield, Trelles, Frías y Quesada, por Argentina.",
+      "juridico": "Según la tesis, Chile lo invocó para sostener que el límite lo definía el uti possidetis y no sus constituciones.",
+      "lugar": null,
+      "paginas": [
+        8,
+        129,
+        134,
+        135,
+        136,
+        137,
+        138,
+        164
+      ],
+      "cita": "reconocían como fronteras legítimas aquellas que poseían «al tiempo de separarse de la dominación española, el año 1810»"
+    },
+    {
+      "id": "piedrabuena-san-gregorio-1864",
+      "fecha": "1864",
+      "anio": 1864,
+      "titulo": "Intento de Piedrabuena en bahía San Gregorio",
+      "tipo": "otro",
+      "resumen": "El comerciante argentino Luis Piedrabuena convence al presidente Mitre de fundar un asentamiento en la bahía San Gregorio con apoyo del cacique Casimiro Biguá, pero el material nunca llega. El gobernador chileno Benavides le advierte que no plantará un palo en el estrecho y en 1868 el presidente Sarmiento le aconseja prudencia; la colonia se cierra en 1869.",
+      "juridico": "La tesis lo presenta como un intento fallido de presencia argentina en el estrecho frente a la ocupación chilena.",
+      "lugar": null,
+      "paginas": [
+        136,
+        137
+      ],
+      "cita": "«porque ese territorio más bien le correspondía a los chilenos por ser el paso hacia el Pacífico"
+    },
+    {
+      "id": "tratado-limites-1881",
+      "fecha": "1881-07-23",
+      "anio": 1881,
+      "titulo": "Tratado de límites de 1881",
+      "tipo": "tratado",
+      "resumen": "En plena guerra del Pacífico y tras la «conquista del Desierto», Chile y Argentina fijan el límite en los Andes hasta el paralelo 52° S y desde allí por líneas rectas, dejando todo el estrecho en Chile y dividiendo la Tierra del Fuego. Chile abandona su reclamo sobre la Patagonia oriental a cambio de la exclusividad sobre el estrecho, que queda con libre tránsito y sin fortificaciones en sus costas.",
+      "juridico": "La tesis subraya que la neutralización es un régimen de navegación, no una pérdida de soberanía, y que la libre navegación ya había sido declarada unilateralmente por Chile en 1873.",
+      "lugar": null,
+      "paginas": [
+        10,
+        128,
+        141,
+        142,
+        143,
+        144,
+        145,
+        152,
+        164
+      ],
+      "cita": "dejando la totalidad del estrecho de Magallanes en Chile"
+    },
+    {
+      "id": "protocolo-1893",
+      "fecha": "1893-12-23",
+      "anio": 1893,
+      "titulo": "Protocolo de límites de 1893",
+      "tipo": "tratado",
+      "resumen": "El protocolo adicional al tratado de 1881 establece que el litoral del Pacífico es chileno y el del Atlántico argentino. Enrique Pascal sostuvo después que esa regla no se aplica al sur del paralelo 52, por lo que Chile tendría proyección marítima al este del estrecho.",
+      "juridico": "La tesis lo vincula con la discusión sobre el principio bioceánico y la proyección marítima desde la boca oriental.",
+      "lugar": null,
+      "paginas": [
+        146,
+        147,
+        164
+      ],
+      "cita": "Chile no puede pretender punto alguno hacia el Atlántico, como la República Argentina no puede pretenderlo hacia el Pacífico"
+    },
+    {
+      "id": "laudo-beagle-1977",
+      "fecha": "1977",
+      "anio": 1977,
+      "titulo": "Laudo arbitral del canal Beagle",
+      "tipo": "laudo",
+      "resumen": "El laudo de 1977 rechaza el «principio bioceánico» formulado por Argentina, y la junta argentina lo declara «insanablemente nulo». Mientras tanto, Argentina había planteado, con el vicealmirante Storni, que el estrecho comenzaba en el cabo Vírgenes y no en punta Dungeness, para presentarlo como binacional.",
+      "juridico": "Según la tesis, implica que el protocolo de 1893 no se aplica al sur del paralelo 52 y que Chile podía reclamar la zona económica exclusiva proyectada desde el estrecho hacia el Atlántico.",
+      "lugar": null,
+      "paginas": [
+        145,
+        147
+      ],
+      "cita": "rechaza la aplicación del «principio bioceánico» o «principio Atlántico-Pacífico» formulado por Argentina"
+    },
+    {
+      "id": "tratado-paz-amistad-1984",
+      "fecha": "1984",
+      "anio": 1984,
+      "titulo": "Tratado de Paz y Amistad de 1984",
+      "tipo": "tratado",
+      "resumen": "Tras la mediación papal, el artículo 10 del tratado delimita la boca oriental del estrecho con una línea desde punta Dungeness hasta el cabo del Espíritu Santo. Argentina se obliga a garantizar la navegación expedita de buques de todas las banderas por sus aguas hacia y desde el estrecho.",
+      "juridico": "Argentina reconoce que el estrecho comienza en punta Dungeness y Chile reconoce la jurisdicción argentina sobre las aguas al este de esa línea.",
+      "lugar": [
+        -68.43,
+        -52.4
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        7,
+        147,
+        148,
+        152,
+        164
+      ],
+      "cita": "Con esto oficialmente Argentina renuncia a la idea de que posee una parte del estrecho de Magallanes al reconocer su inicio en punta Dungeness"
+    },
+    {
+      "id": "decreto-argentino-256-2010",
+      "fecha": "2010-02-16",
+      "anio": 2010,
+      "titulo": "Decreto argentino 256/2010",
+      "tipo": "ley",
+      "resumen": "El decreto exige autorización previa a los buques que transiten entre el continente argentino y las Malvinas, Georgias y Sandwich del Sur, o que crucen aguas argentinas hacia ellas. La tesis advierte que puede afectar el tránsito hacia y desde el estrecho, que pasa por aguas argentinas al este de la línea de 1984.",
+      "juridico": "La tesis lo considera contrario a la obligación de navegación «expedita y sin obstáculos» del tratado de 1984.",
+      "lugar": null,
+      "paginas": [
+        149
+      ],
+      "cita": "Esto puede causar problemas al tránsito desde y hacia el estrecho de Magallanes"
+    },
+    {
+      "id": "decreto-argentino-457-2021",
+      "fecha": "2021-07-19",
+      "anio": 2021,
+      "titulo": "Decreto argentino 457/2021",
+      "tipo": "ley",
+      "resumen": "La directiva de política de defensa nacional argentina menciona la exploración, estudio y control conjunto del estrecho de Magallanes. Según la tesis, la administración argentina posterior se comprometió a dictar una nueva directiva sin esa mención.",
+      "juridico": "La tesis afirma que contradice los entendimientos de 1881 y 1984 al buscar una administración compartida del estrecho.",
+      "lugar": null,
+      "paginas": [
+        149,
+        150
+      ],
+      "cita": "desafía los entendimientos entre ambos países de 1881 y 1984 buscando una administración compartida del estrecho"
+    },
+    {
+      "id": "paneles-hito-1-2024",
+      "fecha": "2024-06",
+      "anio": 2024,
+      "titulo": "Paneles solares junto al hito 1",
+      "tipo": "otro",
+      "resumen": "La planimetría en el hito 1 del cabo del Espíritu Santo no seguía la diagonal hacia punta Dungeness, por lo que paneles solares de un puesto argentino traspasaron el límite. Tras un ultimátum chileno fueron retirados; en 2026 se informa que la planimetría ya fue corregida.",
+      "juridico": "",
+      "lugar": [
+        -68.61,
+        -52.66
+      ],
+      "lugarAprox": true,
+      "paginas": [
+        150
+      ],
+      "cita": "en junio de 2024 el gobierno chileno diera un ultimátum que provocó el retiro inmediato de los paneles por parte de Argentina"
+    }
+  ],
+  "conclusiones": [
+    "Según la tesis, el estrecho de Magallanes se incorporó a la gobernación de Chile por las reales cédulas de 1554 y 1555, que además le dieron la tierra al sur del estrecho, y Juan Ladrillero tomó posesión de él para Chile en 1558.",
+    "La superposición con el Río de la Plata generada por las capitulaciones de Rasquin (1557) y Ortiz de Zárate (1570) quedó sin efecto con la real cédula de 1661 y la recopilación de leyes de Indias de 1680, que mencionan el estrecho solo en el distrito de la audiencia de Chile.",
+    "Las únicas segregaciones expresas del territorio chileno fueron Tucumán (1563) y Mendoza y San Juan (1776); ninguna real cédula traspasó la Patagonia ni el estrecho al Río de la Plata, y los establecimientos patagónicos de 1778 fueron comisiones extraordinarias de la Corona.",
+    "Los mapas e informes contradictorios de fines del siglo XVIII están por debajo de las reales cédulas, por lo que, bajo el uti possidetis iuris, en 1810 la jurisdicción nominal del estrecho recaía en Chile.",
+    "Con ese derecho Chile fundó el Fuerte Bulnes en 1843 y Punta Arenas en 1848; el tratado de 1881 le reconoció todo el estrecho, con libre tránsito y costas sin fortificar, y el tratado de 1984 fijó su boca oriental en la línea punta Dungeness-cabo del Espíritu Santo.",
+    "La tesis concluye que el estrecho de Magallanes está íntegramente bajo jurisdicción de Chile, en la región de Magallanes y Antártica Chilena."
+  ],
+  "referencia": "López Parra, Alejandro Víctor. «El principio histórico del uti possidetis iuris, análisis del caso del estrecho de Magallanes y su soberanía desde la conquista hasta la actualidad». Versión ampliada de la tesis (trabajo de fin de máster) de 2025 del Máster de Estudios Avanzados e Investigación en Historia (Sociedades, Poderes, Identidades), Universidad de Salamanca, España, titulada «El principio histórico del uti possidetis iuris, análisis del caso del estrecho de Magallanes y su soberanía desde la conquista hasta el tratado de 1881»; profesor guía: Mariano Esteban de Vega. Prólogo de Mario Arnello Romo."
+}

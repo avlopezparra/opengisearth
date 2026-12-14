@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrecho de Magallanes · OpenGISEarth</title>
+<meta name="description" content="Los hechos del estrecho de Magallanes y la evolución jurídica de su soberanía, de 1520 a hoy, según la tesis sobre el uti possidetis iuris.">
+<meta name="author" content="Alejandro Víctor López Parra">
+<link rel="canonical" href="https://opengisearth.com/chile/estrecho/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Estrecho de Magallanes · OpenGISEarth">
+<meta property="og:description" content="Los hechos del estrecho y la evolución jurídica de su soberanía.">
+<meta property="og:url" content="https://opengisearth.com/chile/estrecho/">
+<meta property="og:image" content="https://opengisearth.com/og-image.png">
+<script src="../../i18n_en.js?v=20261214b"></script>
+<script src="../../i18n.js?v=20261214b"></script>
+<script src="../../cesium/Cesium.js"></script>
+<link href="../../cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="../comun.css?v=20261214b" rel="stylesheet">
+</head>
+<body>
+<div id="globe"></div>
+<div id="panel">
+  <nav id="tabs"></nav>
+  <div id="hito"></div>
+  <ul id="capas" class="legend"></ul>
+  <details><summary>Conclusiones de la tesis</summary><ul id="conclusiones" class="src"></ul></details>
+  <h3>Fuentes</h3>
+  <ul class="src">
+    <li id="referencia"></li>
+    <li>Mapa de contexto: el territorio de Chile en el hito más cercano de la historia de sus fronteras. Los lugares marcados como aproximados se ubicaron por su nombre; la tesis no da sus coordenadas.</li>
+    <li>Fondo: Sentinel-2 cloudless 2016 de EOX (CC BY 4.0).</li>
+  </ul>
+</div>
+<div id="bar">
+  <button id="prev" title="Hecho anterior">◀</button><span id="year">—</span><button id="next" title="Hecho siguiente">▶</button>
+  <input id="slider" type="range" min="0" step="1" value="0" aria-label="Hecho">
+  <button id="play" title="Reproducir: avanza solo">Reproducir</button>
+  <span id="busy" hidden>Cargando…</span>
+</div>
+<script src="../comun.js?v=20261214b"></script>
+<script src="estrecho.js?v=20261214b"></script>
+</body>
+</html>

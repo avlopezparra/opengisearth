@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conflictos limítrofes de Chile · OpenGISEarth</title>
+<meta name="description" content="Las disputas de límites de Chile con Argentina, Bolivia y el Perú, con las líneas y zonas de cada posición.">
+<meta name="author" content="Alejandro Víctor López Parra">
+<link rel="canonical" href="https://opengisearth.com/chile/conflictos/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Conflictos limítrofes de Chile · OpenGISEarth">
+<meta property="og:url" content="https://opengisearth.com/chile/conflictos/">
+<meta property="og:image" content="https://opengisearth.com/og-image.png">
+<script src="../../i18n_en.js?v=20261214b"></script>
+<script src="../../i18n.js?v=20261214b"></script>
+<script src="../../cesium/Cesium.js"></script>
+<link href="../../cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="../comun.css?v=20261214b" rel="stylesheet">
+<style>#globe .cesium-viewer-bottom { bottom: 3px; } #panel { max-height: calc(100% - 40px); } #busy { position: absolute; right: 10px; top: 10px; color: #fff; background: #10202fcc; padding: 4px 8px; border-radius: 4px; }</style>
+</head>
+<body>
+<div id="globe"></div>
+<div id="panel">
+  <nav id="tabs"></nav>
+  <select id="conflicto" aria-label="Conflicto"></select>
+  <div id="info"></div>
+  <ul id="capas" class="legend"></ul>
+  <p class="muted">Haz clic en una línea, zona o hito del mapa para ver su descripción.</p>
+  <div id="elemento"></div>
+  <h3>Fuentes</h3>
+  <ul class="src">
+    <li>Mapas: Alejandro López Parra, <a href="https://historianostrum.com/mapas/" target="_blank" rel="noopener">Historia Nostrum, mapas interactivos</a> (CC BY 4.0), con sus nombres, colores y descripciones.</li>
+    <li>Fondo: Sentinel-2 cloudless 2016 de EOX (CC BY 4.0).</li>
+  </ul>
+</div>
+<span id="busy" hidden>Cargando…</span>
+<script src="../comun.js?v=20261214b"></script>
+<script src="conflictos.js?v=20261214b"></script>
+</body>
+</html>
