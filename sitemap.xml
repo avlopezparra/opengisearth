@@ -4,4 +4,8 @@
   <url><loc>https://opengisearth.com/starship/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://opengisearth.com/history/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://opengisearth.com/chile/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opengisearth.com/chile/historia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opengisearth.com/chile/regiones/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opengisearth.com/chile/conflictos/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opengisearth.com/chile/estrecho/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

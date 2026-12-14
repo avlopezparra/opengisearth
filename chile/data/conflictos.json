@@ -1,0 +1,68 @@
+[
+{
+"id": "atacama",
+"titulo": "Disputa del desierto de Atacama entre Bolivia y Chile (1818-1879)",
+"descripcion": "https://historianostrum.com/mapas",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1pNTDTaz5q5CI_e1pWTdnsP1ksT9OE4Y"
+},
+{
+"id": "tacna",
+"titulo": "Límite norte de Chile en la provincia de Tacna (1884-1929)",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1gdG7xI82yLK3ENpXnSGmYXZ_JZaFK1Q"
+},
+{
+"id": "puna",
+"titulo": "Litigio de la Puna de Atacama entre Argentina y Chile",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1o1HnHhMqeTwOrddqQ9khOyWWGE2Q7Kw"
+},
+{
+"id": "tierra-del-fuego-1893",
+"titulo": "Protocolo de 1893 de Argentina y Chile en Tierra del Fuego",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=17gOeeX1t45i-aKTg4EFgkizuu20himE"
+},
+{
+"id": "laudo-1902",
+"titulo": "Laudo de 1902 entre Argentina y Chile",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1PGv-7TVxpKqy4p_u-yDEoAuDmR3BgXw"
+},
+{
+"id": "alto-palena",
+"titulo": "Disputa limítrofe del río Encuentro-Alto Palena",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1rRqNQAqglHXPpkWmCDxm67g5EURZGZ0"
+},
+{
+"id": "laguna-del-desierto",
+"titulo": "Disputa de la laguna del Desierto entre Argentina y Chile",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=12oYn8ZbaeWYE49Ozf-w4KNC4l0Qpqw0"
+},
+{
+"id": "beagle",
+"titulo": "Conflicto del Beagle entre Argentina y Chile",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1KEfKE2DWL4Ybh90tDVMi-unAHVpRhhc"
+},
+{
+"id": "campo-de-hielo-sur",
+"titulo": "Cuestión limítrofe del Campo de Hielo Patagónico Sur entre Argentina y Chile",
+"descripcion": "https://historianostrum.com/mapas/\nCréditos a la investigación de la ubicación de los hitos de 1898: Cedomir Marangunic y Juan Ignacio Ipinza",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1D_ikk4fBa9n7NxatM4irmh4gRoZ6SiI"
+},
+{
+"id": "plataforma-austral",
+"titulo": "Disputa por la plataforma continental extendida en el Mar de la Zona Austral entre Argentina y Chile",
+"descripcion": "https://historianostrum.com/mapas",
+"mapa": "https://www.google.com/maps/d/viewer?mid=1j3-6MnMfcZIDO3QhVM5b6ommdN31Kss"
+},
+{
+"id": "antartica",
+"titulo": "Territorio Chileno Antártico",
+"descripcion": "https://historianostrum.com/mapas/",
+"mapa": "https://www.google.com/maps/d/viewer?mid=15BriD6AJmTqngq24c7RRDRfAycxEjhs"
+}
+]

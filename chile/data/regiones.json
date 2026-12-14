@@ -1,0 +1,599 @@
+[
+{
+"id": "CL-AP",
+"qid": "Q2109",
+"nombre": "Región de Arica y Parinacota",
+"name": "Arica y Parinacota Region",
+"color": "#e57373",
+"capital": {
+"qid": "Q2203",
+"es": "Arica",
+"en": "Arica"
+},
+"poblacion": {
+"valor": 244569,
+"fecha": "2024"
+},
+"superficie": 16873,
+"bandera": "Flag of Arica y Parinacota, Chile.svg",
+"creacion": "2007",
+"wikipedia": {
+"es": {
+"titulo": "Región de Arica y Parinacota",
+"extracto": "La región de Arica y Parinacota es una de dieciséis regiones en que se divide la República de Chile. Se encuentra en el extremo norte del país, limitando al norte con el departamento de Tacna (Perú), al este con los departamentos de La Paz y Oruro (Bolivia), al sur con la región de Tarapacá y al oeste con el océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Arica_y_Parinacota"
+},
+"en": {
+"titulo": "Arica y Parinacota Region",
+"extracto": "The Arica y Parinacota Region is the northernmost of Chile's 16 first order administrative divisions. It comprises two provinces, Arica and Parinacota. It borders Peru's Department of Tacna to the north, Bolivia's La Paz and Oruro departments to the east and Chile's Tarapacá Region to the south. Arica y Parinacota is the 5th smallest, the 3rd least populous and the 6th least densely populated of the regions of Chile. Arica is the region's capital and largest city.",
+"url": "https://en.wikipedia.org/wiki/Arica_y_Parinacota_Region"
+}
+}
+},
+{
+"id": "CL-TA",
+"qid": "Q2114",
+"nombre": "Región de Tarapacá",
+"name": "Tarapacá Region",
+"color": "#f06292",
+"capital": {
+"qid": "Q14440",
+"es": "Iquique",
+"en": "Iquique"
+},
+"poblacion": {
+"valor": 369806,
+"fecha": "2024"
+},
+"superficie": 42226,
+"gobernador": [
+{
+"qid": "Q107302807",
+"es": "José Miguel Carvajal Gallardo",
+"en": "José Miguel Carvajal Gallardo"
+}
+],
+"bandera": "Flag of Tarapaca, Chile.svg",
+"escudo": "Coat of arms of Tarapaca, Chile.svg",
+"creacion": "1883",
+"wikipedia": {
+"es": {
+"titulo": "Región de Tarapacá",
+"extracto": "La región de Tarapacá es una de las dieciséis regiones en que se divide la República de Chile. Su capital es Iquique. Ubicada en el extremo norte del país —norte grande—, limita al norte con la región de Arica y Parinacota, al este con los departamentos de Oruro y Potosí pertenecientes a Bolivia, al sur con la región de Antofagasta y al oeste con el océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Tarapac%C3%A1"
+},
+"en": {
+"titulo": "Tarapacá Region",
+"extracto": "The Tarapacá Region is one of Chile's 16 first-order administrative divisions. It comprises two provinces, Iquique and Tamarugal. It borders the Chilean Arica y Parinacota Region to the north, Bolivia's Oruro Department and Potosí Department on the east, Chile's Antofagasta Region to the south and the Pacific Ocean to the west. The port city of Iquique is the region's capital.",
+"url": "https://en.wikipedia.org/wiki/Tarapac%C3%A1_Region"
+}
+}
+},
+{
+"id": "CL-AN",
+"qid": "Q2118",
+"nombre": "Región de Antofagasta",
+"name": "Antofagasta Region",
+"color": "#ba68c8",
+"capital": {
+"qid": "Q3612",
+"es": "Antofagasta",
+"en": "Antofagasta"
+},
+"poblacion": {
+"valor": 635416,
+"fecha": "2024"
+},
+"superficie": 126049,
+"gobernador": [
+{
+"qid": "Q107302823",
+"es": "Ricardo Díaz Cortés",
+"en": "Ricardo Díaz Cortés"
+}
+],
+"bandera": "Flag of Antofagasta Region, Chile.svg",
+"escudo": "Coat of arms of Antofagasta Region, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de Antofagasta",
+"extracto": "La región de Antofagasta es una de las dieciséis regiones en que se divide Chile que limita con Argentina y con Bolivia al este. Su capital es la homónima Antofagasta. Ubicada en el extremo norte del país —norte grande—, limita al norte con la región de Tarapacá, al este con el departamento de Potosí en Bolivia y con las provincias de Jujuy, Salta y Catamarca pertenecientes a Argentina, al sur con la Región de Atacama y al oeste con el océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Antofagasta"
+},
+"en": {
+"titulo": "Antofagasta Region",
+"extracto": "The Antofagasta Region is one of Chile's sixteen first-order administrative divisions. Being the second-largest region of Chile in area, it comprises three provinces, Antofagasta, El Loa and Tocopilla. It is bordered to the north by Tarapacá, by Atacama to the south, and to the east by Bolivia and Argentina. The region's capital is the port city of Antofagasta; another one of its important cities is Calama. The region's main economic activity is copper mining in its giant inland porphyry copper systems.",
+"url": "https://en.wikipedia.org/wiki/Antofagasta_Region"
+}
+}
+},
+{
+"id": "CL-AT",
+"qid": "Q2120",
+"nombre": "Región de Atacama",
+"name": "Atacama Region",
+"color": "#9575cd",
+"capital": {
+"qid": "Q3868",
+"es": "Copiapó",
+"en": "Copiapó"
+},
+"poblacion": {
+"valor": 299180,
+"fecha": "2024"
+},
+"superficie": 75176,
+"gobernador": [
+{
+"qid": "Q18630583",
+"es": "Miguel Vargas Correa",
+"en": "Miguel Vargas Correa"
+}
+],
+"bandera": "Flag of Atacama, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de Atacama",
+"extracto": "La Región de Atacama es una de las dieciséis regiones en que se divide Chile. Su capital es la ciudad de Copiapó.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Atacama"
+},
+"en": {
+"titulo": "Atacama Region",
+"extracto": "The Atacama Region is one of Chile's 16 first order administrative divisions. It comprises three provinces: Chañaral, Copiapó and Huasco. It is bordered to the north by Antofagasta, to the south by Coquimbo, to the east by the provinces of Catamarca, La Rioja and San Juan of Argentina, and to the west by the Pacific Ocean. The regional capital Copiapó is located 806 km (501 mi) north of the country's capital of Santiago. The region occupies the southern portion of the Atacama Desert, the rest of the desert is mainly distributed among the other regions of Norte Grande. As a generalization south of Copiapó River the region is mostly semi-arid and north of it is a true desert. The inland north also differs from the south by hosting active volcanoes, part of the Central Volcanic Zone of the Andean Volcanic Belt.",
+"url": "https://en.wikipedia.org/wiki/Atacama_Region"
+}
+}
+},
+{
+"id": "CL-CO",
+"qid": "Q2121",
+"nombre": "Región de Coquimbo",
+"name": "Coquimbo Region",
+"color": "#7986cb",
+"capital": {
+"qid": "Q14467",
+"es": "La Serena",
+"en": "La Serena"
+},
+"poblacion": {
+"valor": 832864,
+"fecha": "2024"
+},
+"superficie": 40580,
+"gobernador": [
+{
+"qid": "Q131923475",
+"es": "Cristóbal Juliá",
+"en": "Cristóbal Juliá"
+}
+],
+"bandera": "Flag of Coquimbo Region, Chile.svg",
+"escudo": "Coat of arms of Coquimbo Region, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de Coquimbo",
+"extracto": "La Región de Coquimbo es una de las dieciséis Regiones que conforman Chile. La capital de la región es La Serena, pero a diferencia de lo que ocurre en casi todas las otras regiones chilenas, en la Región de Coquimbo la ciudad más poblada no es su capital regional, si no que la vecina, Ciudad de Coquimbo. La región está ubicada en el norte del país, específicamente en la zona fitogeoclimática llamada, Norte Chico de Chile. La Región limita al norte con la Región de Atacama, al este con la provincia de San Juan en Argentina, al sur con la Región de Valparaíso y al oeste con el Océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Coquimbo"
+},
+"en": {
+"titulo": "Coquimbo Region",
+"extracto": "The Coquimbo Region is one of Chile's 16 administrative regions. It is located approximately 400 kilometres (250 mi) north of the national capital, Santiago. The region is bordered by the Atacama Region to the north, the Valparaíso Region to the south, Argentina to the east, and the Pacific Ocean to the west.",
+"url": "https://en.wikipedia.org/wiki/Coquimbo_Region"
+}
+}
+},
+{
+"id": "CL-VS",
+"qid": "Q219458",
+"nombre": "Región de Valparaíso",
+"name": "Valparaíso Region",
+"color": "#64b5f6",
+"capital": {
+"qid": "Q33986",
+"es": "Valparaíso",
+"en": "Valparaíso"
+},
+"poblacion": {
+"valor": 1896053,
+"fecha": "2024"
+},
+"superficie": 16396,
+"gobernador": [
+{
+"qid": "Q57875785",
+"es": "Rodrigo Mundaca",
+"en": "Rodrigo Mundaca"
+}
+],
+"bandera": "Flag of Valparaiso Region, Chile.svg",
+"escudo": "Coat of arms of Valparaiso Region, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de Valparaíso",
+"extracto": "La región de Valparaíso es una de las dieciséis regiones administrativas de Chile, cuya capital es la ciudad de Valparaíso, sede del Congreso Nacional y uno de los principales puertos de Chile. Ubicada en el centro del país, limita al norte con la región de Coquimbo, al este con las provincias de San Juan y Mendoza pertenecientes a la República Argentina, al sureste con la región Metropolitana de Santiago, al sur con la región de O'Higgins y al oeste con el océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Valpara%C3%ADso"
+},
+"en": {
+"titulo": "Valparaíso Region",
+"extracto": "The Valparaíso Region is one of Chile's 16 first order administrative divisions. With the country's second-highest population of 1,896,053 as of 2024, and fourth-smallest area of 16,396.1 km2 (6,331 sq mi), the region is Chile's second most densely populated after the Santiago Metropolitan Region to the southeast. The region also includes Chile's remote islands of the Pacific Ocean, including Rapa Nui and the Juan Fernandez Islands.",
+"url": "https://en.wikipedia.org/wiki/Valpara%C3%ADso_Region"
+}
+}
+},
+{
+"id": "CL-RM",
+"qid": "Q2131",
+"nombre": "Región Metropolitana de Santiago",
+"name": "Santiago Metropolitan Region",
+"color": "#4fc3f7",
+"capital": {
+"qid": "Q2887",
+"es": "Santiago de Chile",
+"en": "Santiago"
+},
+"poblacion": {
+"valor": 7400741,
+"fecha": "2024"
+},
+"superficie": 15403,
+"gobernador": [
+{
+"qid": "Q5772063",
+"es": "Claudio Orrego",
+"en": "Claudio Orrego"
+}
+],
+"bandera": "Flag of the Metropolitan Region, Chile.svg",
+"escudo": "Coat of arms of the Metropolitan Region Government, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región Metropolitana de Santiago",
+"extracto": "La región Metropolitana de Santiago, abreviada RM, es una de las dieciséis regiones en que se divide Chile. Su capital es Santiago, que es también la capital y ciudad más poblada nacional. Ubicada en el centro del país, limita al norte y al oeste con la región de Valparaíso, al este con la provincia de Mendoza en Argentina y al sur con la región de O'Higgins.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_Metropolitana_de_Santiago"
+},
+"en": {
+"titulo": "Santiago Metropolitan Region",
+"extracto": "Santiago Metropolitan Region is one of Chile's 16 first-order administrative divisions. It is the country's only landlocked administrative region and contains the nation's capital, Santiago. Most commercial and administrative centers are located in the region, including Chile's main international airport, Arturo Merino Benítez International Airport.",
+"url": "https://en.wikipedia.org/wiki/Santiago_Metropolitan_Region"
+}
+}
+},
+{
+"id": "CL-LI",
+"qid": "Q2133",
+"nombre": "Región de O'Higgins",
+"name": "O'Higgins Region",
+"color": "#4dd0e1",
+"capital": {
+"qid": "Q4582",
+"es": "Rancagua",
+"en": "Rancagua"
+},
+"poblacion": {
+"valor": 987228,
+"fecha": "2024"
+},
+"superficie": 16387,
+"gobernador": [
+{
+"qid": "Q24827209",
+"es": "Pablo Silva Amaya",
+"en": "Pablo Silva Amaya"
+}
+],
+"bandera": "Flag of O'Higgins Region, Chile.svg",
+"escudo": "Coat of arms of O'Higgins Region, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región del Libertador General Bernardo O'Higgins",
+"extracto": "La región del Libertador General Bernardo O'Higgins, también denominada simplemente región de O'Higgins, es una de las dieciséis regiones en que se divide la República de Chile. Su capital es Rancagua. Ubicada en el centro del país, limita al noroeste con la región de Valparaíso, al noreste con la región Metropolitana de Santiago, al este con la provincia de Mendoza en Argentina, al sur con la región del Maule y al oeste con el Océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_del_Libertador_General_Bernardo_O'Higgins"
+},
+"en": {
+"titulo": "O'Higgins Region",
+"extracto": "The Libertador General Bernardo O'Higgins Region, often shortened to O'Higgins Region, is one of Chile's 16 first order administrative divisions. It is subdivided into three provinces. It is named in honour of Bernardo O'Higgins Riquelme, one of Chile's founding fathers.",
+"url": "https://en.wikipedia.org/wiki/O'Higgins_Region"
+}
+}
+},
+{
+"id": "CL-ML",
+"qid": "Q2166",
+"nombre": "Región del Maule",
+"name": "Maule Region",
+"color": "#4db6ac",
+"capital": {
+"qid": "Q31947291",
+"es": "Talca",
+"en": "Talca"
+},
+"poblacion": {
+"valor": 1123008,
+"fecha": "2024"
+},
+"superficie": 30296,
+"gobernador": [
+{
+"qid": "Q16297362",
+"es": "Pedro Álvarez-Salamanca Ramírez",
+"en": "Pedro Álvarez-Salamanca Ramírez"
+}
+],
+"bandera": "Flag of Maule, Chile.svg",
+"escudo": "Coat of arms of Maule Region, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región del Maule",
+"extracto": "La región del Maule corresponde a la séptima de las dieciséis regiones en que se divide la República de Chile. Su capital es Talca, ciudad ubicada en el centro de la región. Ubicada en el centro del país, limita al norte con la región de O'Higgins, al este con las provincias de Mendoza y Neuquén pertenecientes a Argentina, al sur con la región de Ñuble y al oeste con el océano Pacífico. Con 1.123.008 habitantes es la cuarta región más poblada del país, por detrás de las regiones Metropolitana de Santiago, Valparaíso y Biobío.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_del_Maule"
+},
+"en": {
+"titulo": "Maule Region",
+"extracto": "The Maule Region is one of Chile's 16 first order administrative divisions. Its capital is Talca. The region derives its name from the Maule River, which, running westward from the Andes, bisects the region and spans a basin of about 20,600 km2. The Maule River marked the southern limit of the Inca Empire.",
+"url": "https://en.wikipedia.org/wiki/Maule_Region"
+}
+}
+},
+{
+"id": "CL-NB",
+"qid": "Q24076693",
+"nombre": "Región de Ñuble",
+"name": "Ñuble Region",
+"color": "#81c784",
+"capital": {
+"qid": "Q3774",
+"es": "Chillán",
+"en": "Chillán"
+},
+"poblacion": {
+"valor": 512289,
+"fecha": "2024"
+},
+"superficie": 13178,
+"gobernador": [
+{
+"qid": "Q107303060",
+"es": "Óscar Crisóstomo",
+"en": "Óscar Crisóstomo"
+}
+],
+"bandera": "Flag of Ñuble Region, Chile.svg",
+"escudo": "Coat of arms of Ñuble, Chile.svg",
+"creacion": "2018",
+"wikipedia": {
+"es": {
+"titulo": "Región de Ñuble",
+"extracto": "La región de Ñuble es una de las dieciséis regiones en que se divide administrativamente Chile. Con una superficie total de 13 178,5 km² y administrativamente constituida por 3 provincias y 21 comunas, Ñuble posee una población de 480 609 habitantes. Su capital es la ciudad de Chillán.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_%C3%91uble"
+},
+"en": {
+"titulo": "Ñuble Region",
+"extracto": "The Ñuble Region officially the Region of Ñuble, is one of Chile's sixteen regions. It spans an area of 13,178.5 km2 (5,088 sq mi), making it the smallest region in Chile in terms of area, and is administratively constituted by 21 communes. It has a population of 512,289 inhabitants. Its capital is the city of Chillán.",
+"url": "https://en.wikipedia.org/wiki/%C3%91uble_Region"
+}
+}
+},
+{
+"id": "CL-BI",
+"qid": "Q2170",
+"nombre": "Región del Biobío",
+"name": "Biobío Region",
+"color": "#aed581",
+"capital": {
+"qid": "Q1880",
+"es": "Concepción",
+"en": "Concepción"
+},
+"poblacion": {
+"valor": 1613059,
+"fecha": "2024"
+},
+"superficie": 23890,
+"gobernador": [
+{
+"qid": "Q63426509",
+"es": "Sergio Giacaman García",
+"en": "Sergio Giacaman García"
+}
+],
+"bandera": "Flag of Biobío Region, Chile.svg",
+"escudo": "Coat of arms of Biobío Region, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región del Biobío",
+"extracto": "La región del Biobío es una de las dieciséis regiones en que se divide la República de Chile. Su capital es Concepción. Ubicada en el centro geográfico del país, y distribuida entre la zona central y la zona sur, limita al norte con la región de Ñuble, al este con la provincia del Neuquén en Argentina, al sur con la región de La Araucanía y al oeste con el océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_del_Biob%C3%ADo"
+},
+"en": {
+"titulo": "Biobío Region",
+"extracto": "The Biobío Region is one of Chile's sixteen regions. With a population of 1.5 million, thus being the third most populated region in Chile, it is divided into three provinces: Arauco, Biobío and Concepción. The latter contains its capital and largest city, Concepción, a major city and metro area in the country. Los Ángeles, capital of the Biobío Province, is another important city in the region.",
+"url": "https://en.wikipedia.org/wiki/Biob%C3%ADo_Region"
+}
+}
+},
+{
+"id": "CL-AR",
+"qid": "Q2176",
+"nombre": "Región de La Araucanía",
+"name": "Araucanía Region",
+"color": "#dce775",
+"capital": {
+"qid": "Q82128",
+"es": "Temuco",
+"en": "Temuco"
+},
+"poblacion": {
+"valor": 1010423,
+"fecha": "2024"
+},
+"superficie": 31842,
+"gobernador": [
+{
+"qid": "Q6105765",
+"es": "René Saffirio",
+"en": "René Saffirio"
+}
+],
+"bandera": "Flag of La Araucanía Region.svg",
+"escudo": "Coat of arms of La Araucania, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de La Araucanía",
+"extracto": "La región de La Araucanía es una de las dieciséis regiones en que se divide Chile. Su capital es la ciudad de Temuco. Es la puerta de entrada a la zona Sur del país. Limita al noroeste y norte con la región del Biobío, al este con la provincia del Neuquén en Argentina, al sur con la región de Los Ríos y al oeste con el océano Pacífico. Cuenta con una superficie de 31 858 km² y una población de 1 010 423 habs. según el censo del año 2024, siendo la novena región con la mayor extensión regional en Chile y la quinta más poblada, por detrás de las regiones Metropolitana de Santiago, de Valparaíso, del Biobío y del Maule.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_La_Araucan%C3%ADa"
+},
+"en": {
+"titulo": "Araucanía Region",
+"extracto": "The Araucanía, La Araucanía Region is one of Chile's 16 first-order administrative divisions, and comprises two provinces: Malleco in the north and Cautín in the south. Its capital and largest city is Temuco; other important cities include Angol and Villarrica.",
+"url": "https://en.wikipedia.org/wiki/Araucan%C3%ADa_Region"
+}
+}
+},
+{
+"id": "CL-LR",
+"qid": "Q2177",
+"nombre": "Región de Los Ríos",
+"name": "Los Ríos Region",
+"color": "#fff176",
+"capital": {
+"qid": "Q160687",
+"es": "Valdivia",
+"en": "Valdivia"
+},
+"poblacion": {
+"valor": 398230,
+"fecha": "2024"
+},
+"superficie": 18430,
+"gobernador": [
+{
+"qid": "Q107303072",
+"es": "Luis Cuvertino Gómez",
+"en": "Luis Cuvertino Gómez"
+}
+],
+"bandera": "Flag of Los Ríos, Chile.svg",
+"escudo": "Coat of arms of Los Ríos, Chile.svg",
+"creacion": "2007",
+"wikipedia": {
+"es": {
+"titulo": "Región de Los Ríos",
+"extracto": "La región de Los Ríos es una de las dieciséis regiones en que se divide la República de Chile. Su capital es Valdivia. Ubicada al sur del país, limita al norte con la región de La Araucanía, al este con la provincia de Neuquén en Argentina, al sur con la región de Los Lagos y al oeste con el océano Pacífico.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Los_R%C3%ADos"
+},
+"en": {
+"titulo": "Los Ríos Region",
+"extracto": "The Los Ríos Region  is one of Chile's 16 regions, the country's first-order administrative divisions. Its capital is Valdivia. It began to operate as a region on October 2, 2007, having been created by subdividing the Los Lagos Region in southern Chile. It consists of two provinces: Valdivia and the newly created El Ranco Province, which was formerly part of Valdivia Province.",
+"url": "https://en.wikipedia.org/wiki/Los_R%C3%ADos_Region"
+}
+}
+},
+{
+"id": "CL-LL",
+"qid": "Q2178",
+"nombre": "Región de Los Lagos",
+"name": "Los Lagos Region",
+"color": "#ffd54f",
+"capital": {
+"qid": "Q36214",
+"es": "Puerto Montt",
+"en": "Puerto Montt"
+},
+"poblacion": {
+"valor": 890284,
+"fecha": "2024"
+},
+"superficie": 48584,
+"gobernador": [
+{
+"qid": "Q28846115",
+"es": "Alejandro Santana",
+"en": "Alejandro Santana"
+}
+],
+"bandera": "Flag of Los Lagos Region, Chile.svg",
+"escudo": "Coat of arms of Los Lagos Region, Chile.svg",
+"creacion": "1978",
+"wikipedia": {
+"es": {
+"titulo": "Región de Los Lagos",
+"extracto": "La región de Los Lagos es una de las dieciséis regiones en que se divide la República de Chile. Su capital es la ciudad de Puerto Montt.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Los_Lagos"
+},
+"en": {
+"titulo": "Los Lagos Region",
+"extracto": "Los Lagos Region is one of Chile's 16 regions, which are first order administrative divisions, and comprises four provinces: Chiloé, Llanquihue, Osorno and Palena. The region contains the country's second-largest island, Chiloé, and the second-largest lake, Llanquihue. Its capital is Puerto Montt; other important cities include Osorno, Castro, Ancud, and Puerto Varas. Los Lagos Region is considered part of Patagonia.",
+"url": "https://en.wikipedia.org/wiki/Los_Lagos_Region"
+}
+}
+},
+{
+"id": "CL-AI",
+"qid": "Q2181",
+"nombre": "Región de Aysén del General Carlos Ibáñez del Campo",
+"name": "Aysén Region",
+"color": "#ffb74d",
+"capital": {
+"qid": "Q3810",
+"es": "Coyhaique",
+"en": "Coyhaique"
+},
+"poblacion": {
+"valor": 100745,
+"fecha": "2024"
+},
+"superficie": 108494,
+"bandera": "Flag of Aysen, Chile.svg",
+"escudo": "Coat of arms of Aysen, Chile.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de Aysén del General Carlos Ibáñez del Campo",
+"extracto": "La región de Aysén del General Carlos Ibáñez del Campo o simplemente región de Aysén es una de las dieciséis regiones en que se divide la República de Chile. Es la puerta de entrada a la Patagonia chilena o la llamada Zona austral del país. Su capital es Coyhaique. Ubicada en la Patagonia chilena, limita al norte con la región de Los Lagos, al este con las provincias de Chubut y Santa Cruz pertenecientes a Argentina, al sur con la región de Magallanes y de la Antártica Chilena y al oeste con el océano Pacífico. Con 108 328 habitantes en 2015 es la región menos poblada del país, y con 108 494 km², la tercera más extensa, por detrás de Magallanes y Antofagasta.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Ays%C3%A9n_del_General_Carlos_Ib%C3%A1%C3%B1ez_del_Campo"
+},
+"en": {
+"titulo": "Aysén Region",
+"extracto": "The Aysén del General Carlos Ibáñez del Campo Region, often shortened to Aysén Region or Aisén, is one of Chile's 16 regions. It is the third-largest region in area and the least populous, with a population of 102,317 as of 2017. The capital of the region is Coyhaique, the region's former namesake. The region's current namesake is the former President of Chile, General Carlos Ibáñez del Campo.",
+"url": "https://en.wikipedia.org/wiki/Ays%C3%A9n_Region"
+}
+}
+},
+{
+"id": "CL-MA",
+"qid": "Q2189",
+"nombre": "Región de Magallanes y de la Antártica Chilena",
+"name": "Magellan and the Chilean Antarctic Region",
+"color": "#ff8a65",
+"capital": {
+"qid": "Q51599",
+"es": "Punta Arenas",
+"en": "Punta Arenas"
+},
+"poblacion": {
+"valor": 166537,
+"fecha": "2024"
+},
+"superficie": 132291,
+"gobernador": [
+{
+"qid": "Q63185570",
+"es": "Jorge Flies",
+"en": "Jorge Flies"
+}
+],
+"bandera": "Flag of Magallanes y la Antártica Chilena, Chile.svg",
+"escudo": "Coat of Arms of Magallanes Region.svg",
+"wikipedia": {
+"es": {
+"titulo": "Región de Magallanes y de la Antártica Chilena",
+"extracto": "La región de Magallanes y de la Antártica Chilena, también denominada simplemente región de Magallanes, es una de las dieciséis regiones en que se divide Chile. Se ubica en el extremo austral del continente americano, en la parte sur de la Patagonia. Su capital y centro urbano con mayor población es Punta Arenas.",
+"url": "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Magallanes_y_de_la_Ant%C3%A1rtica_Chilena"
+},
+"en": {
+"titulo": "Magallanes Region",
+"extracto": "The Magallanes Region, officially the Magallanes and the Chilean Antarctica Region is one of Chile's 16 first order administrative divisions. It is the southernmost, largest, and second least populated region of Chile. It comprises four provinces: Última Esperanza, Magallanes, Tierra del Fuego, and Antártica Chilena. The region takes its name from the Strait of Magellan which runs through it, which was in turn named after Ferdinand Magellan, the leader of the European expedition that discovered it.",
+"url": "https://en.wikipedia.org/wiki/Magallanes_Region"
+}
+}
+}
+]

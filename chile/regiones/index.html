@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas regional de Chile · OpenGISEarth</title>
+<meta name="description" content="Las dieciséis regiones de Chile, con el Campo de Hielo Sur en Magallanes, y sus datos de Wikidata y Wikipedia.">
+<meta name="author" content="Alejandro Víctor López Parra">
+<link rel="canonical" href="https://opengisearth.com/chile/regiones/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Atlas regional de Chile · OpenGISEarth">
+<meta property="og:url" content="https://opengisearth.com/chile/regiones/">
+<meta property="og:image" content="https://opengisearth.com/og-image.png">
+<script src="../../i18n_en.js?v=20261214b"></script>
+<script src="../../i18n.js?v=20261214b"></script>
+<script src="../../cesium/Cesium.js"></script>
+<link href="../../cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="../comun.css?v=20261214b" rel="stylesheet">
+<style>#globe .cesium-viewer-bottom { bottom: 3px; } #panel { max-height: calc(100% - 40px); }</style>
+</head>
+<body>
+<div id="globe"></div>
+<div id="panel">
+  <nav id="tabs"></nav>
+  <select id="region" aria-label="Región"></select>
+  <p class="muted">Haz clic en una región del mapa o elígela en la lista.</p>
+  <div id="ficha"></div>
+  <h3>Fuentes</h3>
+  <ul class="src">
+    <li>Límites: fork de Natural Earth 10m de Alejandro Víctor López Parra, con la frontera Chile–Argentina rehecha con LSIB v11.4 (dominio público). Magallanes y Aysén según el Acuerdo de 1998 y la posición chilena en la sección B del Campo de Hielo Sur, que queda en Magallanes.</li>
+    <li>Datos: Wikidata (CC0) y Wikipedia (CC BY-SA 4.0), consultados al generar el atlas.</li>
+    <li>Fondo: Sentinel-2 cloudless 2016 de EOX (CC BY 4.0).</li>
+  </ul>
+</div>
+<script src="../comun.js?v=20261214b"></script>
+<script src="regiones.js?v=20261214b"></script>
+</body>
+</html>
