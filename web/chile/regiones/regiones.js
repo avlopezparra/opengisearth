@@ -27,8 +27,9 @@
       + (r.superficie ? `<dt>${esc(T('Superficie'))}</dt><dd>${num(r.superficie)} km²</dd>` : '')
       + (r.gobernador ? `<dt>${esc(T('Gobernador regional'))}</dt><dd>${r.gobernador.map(wd).join(', ')}</dd>` : '')
       + (r.creacion ? `<dt>${esc(T('Creación'))}</dt><dd>${esc(r.creacion)}</dd>` : '') + '</dl>'
-      + (w ? `<p>${esc(w.extracto)}</p><p class="muted"><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(T('Seguir leyendo en Wikipedia'))}</a></p>` : '');
-    if (fly) { const b = turfBox(f.geometry); v.camera.flyTo({ destination: C.Rectangle.fromDegrees(b[0] - 1, b[1] - 1, b[2] + 1, b[3] + 1), duration: 1.2 }); }
+      + (w ? (w.historia ? `<h3>${esc(T('Historia'))}</h3>` + w.historia.split('\n').map((l) => l.startsWith('### ') ? `<h4>${esc(l.slice(4))}</h4>` : `<p>${esc(l)}</p>`).join('') : `<p>${esc(w.extracto || '')}</p>`)
+        + `<p class="muted"><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(T('Seguir leyendo en Wikipedia'))}</a></p>` : '');
+    if (fly) { const b = turfBox(f.geometry); if (b[1] < -75) b[1] = -62; /* Magallanes reaches the pole with the Antarctic Territory: frame its American part and the Peninsula */ v.camera.flyTo({ destination: C.Rectangle.fromDegrees(b[0] - 1, b[1] - 1, b[2] + 1, b[3] + 1), duration: 1.2 }); }
   };
   const turfBox = (g) => { let b = [180, 90, -180, -90]; for (const poly of g.coordinates) for (const [x, y] of poly[0]) b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)]; return b; };
   sel.onchange = () => show(sel.value);
