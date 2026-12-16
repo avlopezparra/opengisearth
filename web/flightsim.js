@@ -977,6 +977,7 @@
     if (SPLIT) { useMouse = false; useTut = false; } // a half of a split screen has no mouse: keys and pad only
     if (OGE.body === 'sky') return OGE.toast(T('El cielo es para mirar: elige la Tierra, la Luna o Marte para volar.'), true);
     calm = useCalm;
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'openstarship-start', title: 'OpenStarshipEarth: partida iniciada', event: true }); // a game started, for the usage stats (no cookies, no personal data)
     A = PLANES[plane];
     landing = null;
     tut = null;
