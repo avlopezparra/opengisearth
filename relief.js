@@ -626,7 +626,7 @@
   const cbP = $('layerPlanes');
   if (!window.__TAURI__) { cbP.checked = false; cbP.parentElement.lastChild.textContent = ' ' + T('Aviones en vivo (AvioADSB)'); } // on the web the layer is off until asked for (its feed has a daily limit)
   OGE.livePlanes = async (lon, lat, km = 250) => { // the aircraft around a point (the flight game uses them too)
-    const url = `https://opendata.adsb.fi/api/v2/lat/${lat.toFixed(3)}/lon/${lon.toFixed(3)}/dist/${Math.min(250, Math.round(km))}`;
+    const url = `https://opendata.adsb.fi/api/v2/lat/${lat.toFixed(3)}/lon/${lon.toFixed(3)}/dist/${Math.min(250, Math.round(km / 1.852))}`; // adsb.fi measures in nautical miles
     const tauri = window.__TAURI__ && window.__TAURI__.core; // the open flight feeds refuse browsers (no CORS): the desktop program fetches them itself
     if (!tauri) { // the web page: AvioADSB, the one open feed that lets browsers read it (same readsb fields; fewer receivers; 1 request every 10 s and 100 a day per network)
       const res = await fetch(`https://avioadsb.org/v1/point/${lat.toFixed(3)}/${lon.toFixed(3)}/100`);
